@@ -29,7 +29,7 @@ const router = express.Router();
 router.post(
   "/",
   requireAuth,
-  requireRole("ADMIN", "INSTITUTION"),
+  requireRole("ADMIN"),
   validateStudent,
   registerStudent
 );

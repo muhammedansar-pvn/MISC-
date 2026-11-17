@@ -51,10 +51,10 @@ export default function AdminPaymentsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E3EAE5] shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-portal-border shadow-xs">
         <div>
           <div className="flex items-center space-x-2">
-            <h1 className="text-2xl font-serif font-bold text-[#171D19]">Payment & Financial Ledger</h1>
+            <h1 className="text-2xl font-serif font-bold text-portal-foreground">Payment & Financial Ledger</h1>
             <span className="px-2.5 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-full">
               {payments.length} Transactions
             </span>
@@ -66,45 +66,45 @@ export default function AdminPaymentsPage() {
       {/* Financial Overview Cards */}
       {overview && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white p-5 rounded-2xl border border-[#E3EAE5] shadow-xs space-y-1">
+          <div className="bg-white p-5 rounded-2xl border border-portal-border shadow-xs space-y-1">
             <div className="flex items-center justify-between text-slate-500">
               <span className="text-xs font-semibold uppercase tracking-wider">Total Revenue</span>
-              <DollarSign className="w-4 h-4 text-[#23804A]" />
+              <DollarSign className="w-4 h-4 text-portal-primary" />
             </div>
-            <p className="text-2xl font-bold font-serif text-[#171D19]">
+            <p className="text-2xl font-bold font-serif text-portal-foreground">
               ₹{overview.totalRevenue?.toLocaleString()}
             </p>
             <p className="text-[11px] text-emerald-700 font-medium">Verified gateway & offline collections</p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#E3EAE5] shadow-xs space-y-1">
+          <div className="bg-white p-5 rounded-2xl border border-portal-border shadow-xs space-y-1">
             <div className="flex items-center justify-between text-slate-500">
               <span className="text-xs font-semibold uppercase tracking-wider">Success</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             </div>
-            <p className="text-2xl font-bold font-serif text-[#171D19]">
+            <p className="text-2xl font-bold font-serif text-portal-foreground">
               {overview.successfulPayments}
             </p>
             <p className="text-[11px] text-slate-400">Captured & reconciled transactions</p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#E3EAE5] shadow-xs space-y-1">
+          <div className="bg-white p-5 rounded-2xl border border-portal-border shadow-xs space-y-1">
             <div className="flex items-center justify-between text-slate-500">
               <span className="text-xs font-semibold uppercase tracking-wider">Pending</span>
               <Clock className="w-4 h-4 text-amber-500" />
             </div>
-            <p className="text-2xl font-bold font-serif text-[#171D19]">
+            <p className="text-2xl font-bold font-serif text-portal-foreground">
               {overview.pendingPayments}
             </p>
             <p className="text-[11px] text-slate-400">Initiated or awaiting confirmation</p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#E3EAE5] shadow-xs space-y-1">
+          <div className="bg-white p-5 rounded-2xl border border-portal-border shadow-xs space-y-1">
             <div className="flex items-center justify-between text-slate-500">
               <span className="text-xs font-semibold uppercase tracking-wider">Failed</span>
               <XCircle className="w-4 h-4 text-rose-500" />
             </div>
-            <p className="text-2xl font-bold font-serif text-[#171D19]">
+            <p className="text-2xl font-bold font-serif text-portal-foreground">
               {overview.failedPayments}
             </p>
             <p className="text-[11px] text-slate-400">Declined attempts</p>
@@ -124,12 +124,12 @@ export default function AdminPaymentsPage() {
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-[#E3EAE5] shadow-xs flex flex-col sm:flex-row gap-4 justify-between">
+      <div className="bg-white p-4 rounded-2xl border border-portal-border shadow-xs flex flex-col sm:flex-row gap-4 justify-between">
         <div className="flex flex-wrap gap-3">
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-[#E3EAE5] text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-[#23804A] cursor-pointer"
+            className="px-3 py-2 rounded-xl border border-portal-border text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-portal-primary cursor-pointer"
           >
             <option value="">All Statuses</option>
             <option value="SUCCESS">SUCCESS</option>
@@ -141,7 +141,7 @@ export default function AdminPaymentsPage() {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-[#E3EAE5] text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-[#23804A] cursor-pointer"
+            className="px-3 py-2 rounded-xl border border-portal-border text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-portal-primary cursor-pointer"
           >
             <option value="">All Payment Types</option>
             <option value="EXAM_FEE">EXAM FEE</option>
@@ -153,7 +153,7 @@ export default function AdminPaymentsPage() {
         {(statusFilter || typeFilter) && (
           <button
             onClick={() => { setStatusFilter(''); setTypeFilter(''); }}
-            className="text-xs font-bold text-[#23804A] hover:underline cursor-pointer"
+            className="text-xs font-bold text-portal-primary hover:underline cursor-pointer"
           >
             Clear Filters
           </button>
@@ -161,30 +161,30 @@ export default function AdminPaymentsPage() {
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-2xl border border-[#E3EAE5] shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-portal-border shadow-xs overflow-hidden">
         {loading ? (
           <div className="p-12 text-center space-y-3">
-            <div className="w-8 h-8 border-4 border-[#23804A] border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="w-8 h-8 border-4 border-portal-primary border-t-transparent rounded-full animate-spin mx-auto" />
             <p className="text-sm font-semibold text-slate-600">Loading payment ledger...</p>
           </div>
         ) : error ? (
           <div className="p-12 text-center space-y-4">
             <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
             <p className="text-sm font-semibold text-rose-700">{error}</p>
-            <button onClick={fetchPaymentRecords} className="px-4 py-2 bg-[#23804A] text-white font-bold text-xs rounded-lg uppercase cursor-pointer">
+            <button onClick={fetchPaymentRecords} className="px-4 py-2 bg-portal-primary text-white font-bold text-xs rounded-lg uppercase cursor-pointer">
               <RefreshCw className="w-4 h-4 mr-2 inline" /> Retry
             </button>
           </div>
         ) : payments.length === 0 ? (
           <div className="p-12 text-center space-y-3">
             <CreditCard className="w-12 h-12 text-slate-300 mx-auto" />
-            <h3 className="text-base font-bold text-[#171D19]">No transactions found</h3>
+            <h3 className="text-base font-bold text-portal-foreground">No transactions found</h3>
             <p className="text-sm text-slate-500">No payment transactions match the filter criteria.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#FBFCFB] text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-[#E3EAE5]">
+              <thead className="bg-portal-page text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-portal-border">
                 <tr>
                   <th className="px-6 py-4">Transaction ID</th>
                   <th className="px-6 py-4">Candidate / Payer</th>
@@ -195,14 +195,14 @@ export default function AdminPaymentsPage() {
                   <th className="px-6 py-4 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3EAE5]">
+              <tbody className="divide-y divide-portal-border">
                 {payments.map((tx) => {
                   const student = tx.studentId as any;
                   const exam = (tx.examRegistrationId as any)?.examId as any;
 
                   return (
                     <tr key={tx._id} className="hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4 font-mono font-bold text-[#171D19]">{tx.transactionId}</td>
+                      <td className="px-6 py-4 font-mono font-bold text-portal-foreground">{tx.transactionId}</td>
                       <td className="px-6 py-4">
                         <p className="font-semibold text-slate-900">
                           {student?.nameEnglish || (tx.userId as any)?.name || 'Candidate'}
@@ -217,7 +217,7 @@ export default function AdminPaymentsPage() {
                         </span>
                         <span className="text-[10px] text-slate-400 uppercase tracking-wider">{tx.paymentType}</span>
                       </td>
-                      <td className="px-6 py-4 font-bold text-[#171D19]">
+                      <td className="px-6 py-4 font-bold text-portal-foreground">
                         ₹{tx.amount} <span className="text-xs text-slate-400 font-normal">{tx.currency || 'INR'}</span>
                       </td>
                       <td className="px-6 py-4 font-mono text-xs text-slate-600">{tx.gateway}</td>
@@ -244,7 +244,7 @@ export default function AdminPaymentsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
           <div className="bg-white max-w-md w-full rounded-2xl p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between border-b pb-3">
-              <h3 className="text-lg font-bold text-[#171D19]">Transaction Details</h3>
+              <h3 className="text-lg font-bold text-portal-foreground">Transaction Details</h3>
               <button onClick={() => setSelectedTx(null)} className="text-slate-400 hover:text-slate-600 cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
 

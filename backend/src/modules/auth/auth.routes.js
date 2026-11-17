@@ -57,7 +57,14 @@ const passwordResetLimiter = createRateLimiter({
   message: "Too many password reset attempts. Please try again later.",
 });
 
-router.post("/register", registerLimiter, validateRegister, register);
+router.post("/register", (req, res) => {
+  return res.status(403).json({
+    success: false,
+    message:
+      "Public registration is disabled. Please contact your administrator.",
+  });
+});
+
 router.post("/verify-email-otp", otpLimiter, verifyEmailOtp);
 router.post("/resend-email-otp", otpLimiter, validateResendEmailOtp, resendEmailOtp);
 

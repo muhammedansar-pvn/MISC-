@@ -122,7 +122,7 @@ export default function InstitutionDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Welcome Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#132238] via-[#1a3354] to-[#2F7C7A] text-white p-6 sm:p-8 shadow-md">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-portal-primary via-portal-primary to-portal-secondary text-white p-6 sm:p-8 shadow-md">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 text-teal-200 text-xs font-semibold backdrop-blur-xs border border-white/10">
@@ -160,20 +160,20 @@ export default function InstitutionDashboardPage() {
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1: Students */}
-        <div className="bg-white p-5 rounded-xl border border-[#E2E8E0] shadow-2xs hover:shadow-sm transition-shadow">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Students</span>
-            <div className="w-10 h-10 rounded-lg bg-teal-50 text-[#2F7C7A] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-teal-50 text-portal-secondary flex items-center justify-center">
               <GraduationCap className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-3">
-            <p className="text-2xl sm:text-3xl font-bold text-[#132238]">{students.length}</p>
+            <p className="text-2xl sm:text-3xl font-bold text-portal-foreground">{students.length}</p>
             <p className="text-xs text-slate-500 mt-0.5">Enrolled candidates</p>
           </div>
           <Link
             href="/institution/students"
-            className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#2F7C7A] hover:underline"
+            className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-portal-secondary hover:underline"
           >
             <span>Manage Students</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -181,7 +181,7 @@ export default function InstitutionDashboardPage() {
         </div>
 
         {/* Metric 2: Faculty */}
-        <div className="bg-white p-5 rounded-xl border border-[#E2E8E0] shadow-2xs hover:shadow-sm transition-shadow">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Faculty</span>
             <div className="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center">
@@ -189,7 +189,7 @@ export default function InstitutionDashboardPage() {
             </div>
           </div>
           <div className="mt-3">
-            <p className="text-2xl sm:text-3xl font-bold text-[#132238]">{faculty.length}</p>
+            <p className="text-2xl sm:text-3xl font-bold text-portal-foreground">{faculty.length}</p>
             <p className="text-xs text-slate-500 mt-0.5">Academic instructors</p>
           </div>
           <Link
@@ -202,7 +202,7 @@ export default function InstitutionDashboardPage() {
         </div>
 
         {/* Metric 3: Classes */}
-        <div className="bg-white p-5 rounded-xl border border-[#E2E8E0] shadow-2xs hover:shadow-sm transition-shadow">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Classes</span>
             <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
@@ -210,7 +210,7 @@ export default function InstitutionDashboardPage() {
             </div>
           </div>
           <div className="mt-3">
-            <p className="text-2xl sm:text-3xl font-bold text-[#132238]">{classes.length}</p>
+            <p className="text-2xl sm:text-3xl font-bold text-portal-foreground">{classes.length}</p>
             <p className="text-xs text-slate-500 mt-0.5">Assigned cohort divisions</p>
           </div>
           <Link
@@ -223,7 +223,7 @@ export default function InstitutionDashboardPage() {
         </div>
 
         {/* Metric 4: Exam Schedules & Registrations */}
-        <div className="bg-white p-5 rounded-xl border border-[#E2E8E0] shadow-2xs hover:shadow-sm transition-shadow">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Exam Papers</span>
             <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
@@ -231,7 +231,7 @@ export default function InstitutionDashboardPage() {
             </div>
           </div>
           <div className="mt-3">
-            <p className="text-2xl sm:text-3xl font-bold text-[#132238]">{schedules.length}</p>
+            <p className="text-2xl sm:text-3xl font-bold text-portal-foreground">{schedules.length}</p>
             <p className="text-xs text-slate-500 mt-0.5">{registrations.length} registered candidates</p>
           </div>
           <Link
@@ -248,28 +248,28 @@ export default function InstitutionDashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Link
           href="/institution/students"
-          className="bg-white p-6 rounded-xl border border-[#E2E8E0] hover:border-[#2F7C7A] transition-all duration-200 group shadow-2xs hover:shadow-sm"
+          className="bg-white p-6 rounded-xl border border-portal-border hover:border-portal-secondary transition-all duration-200 group shadow-2xs hover:shadow-sm"
         >
-          <div className="w-10 h-10 rounded-lg bg-[#E6F2F1] text-[#2F7C7A] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+          <div className="w-10 h-10 rounded-lg bg-portal-page text-portal-secondary flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
             <GraduationCap className="w-5 h-5" />
           </div>
-          <h2 className="font-bold text-base text-[#132238] mb-1">Student Management</h2>
+          <h2 className="font-bold text-base text-portal-foreground mb-1">Student Management</h2>
           <p className="text-xs text-slate-500 leading-relaxed">
             Search, inspect, and register candidate profiles enrolled in your campus.
           </p>
-          <span className="mt-4 inline-flex items-center text-xs font-semibold text-[#2F7C7A] group-hover:translate-x-1 transition-transform">
+          <span className="mt-4 inline-flex items-center text-xs font-semibold text-portal-secondary group-hover:translate-x-1 transition-transform">
             Go to Students <ArrowRight className="w-3.5 h-3.5 ml-1" />
           </span>
         </Link>
 
         <Link
           href="/institution/examinations"
-          className="bg-white p-6 rounded-xl border border-[#E2E8E0] hover:border-[#2F7C7A] transition-all duration-200 group shadow-2xs hover:shadow-sm"
+          className="bg-white p-6 rounded-xl border border-portal-border hover:border-portal-secondary transition-all duration-200 group shadow-2xs hover:shadow-sm"
         >
           <div className="w-10 h-10 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
             <FileCheck className="w-5 h-5" />
           </div>
-          <h2 className="font-bold text-base text-[#132238] mb-1">Exam Registrations</h2>
+          <h2 className="font-bold text-base text-portal-foreground mb-1">Exam Registrations</h2>
           <p className="text-xs text-slate-500 leading-relaxed">
             Review timetables and register your candidates for upcoming board evaluations.
           </p>
@@ -280,12 +280,12 @@ export default function InstitutionDashboardPage() {
 
         <Link
           href="/institution/results"
-          className="bg-white p-6 rounded-xl border border-[#E2E8E0] hover:border-[#2F7C7A] transition-all duration-200 group shadow-2xs hover:shadow-sm"
+          className="bg-white p-6 rounded-xl border border-portal-border hover:border-portal-secondary transition-all duration-200 group shadow-2xs hover:shadow-sm"
         >
           <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
             <Award className="w-5 h-5" />
           </div>
-          <h2 className="font-bold text-base text-[#132238] mb-1">Results & Moderation</h2>
+          <h2 className="font-bold text-base text-portal-foreground mb-1">Results & Moderation</h2>
           <p className="text-xs text-slate-500 leading-relaxed">
             View declared candidate scores, board grades, and performance transcripts.
           </p>
@@ -298,15 +298,15 @@ export default function InstitutionDashboardPage() {
       {/* Bottom Grid: Recent Students & Upcoming Exam Schedules */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left: Enrolled Students Overview */}
-        <div className="bg-white rounded-xl border border-[#E2E8E0] p-6 shadow-2xs">
-          <div className="flex items-center justify-between border-b border-[#E2E8E0] pb-4 mb-4">
+        <div className="bg-white rounded-xl border border-portal-border p-6 shadow-2xs">
+          <div className="flex items-center justify-between border-b border-portal-border pb-4 mb-4">
             <div className="flex items-center space-x-2">
-              <GraduationCap className="w-5 h-5 text-[#2F7C7A]" />
-              <h2 className="font-bold text-base text-[#132238]">Recently Enrolled Students</h2>
+              <GraduationCap className="w-5 h-5 text-portal-secondary" />
+              <h2 className="font-bold text-base text-portal-foreground">Recently Enrolled Students</h2>
             </div>
             <Link
               href="/institution/students"
-              className="text-xs font-semibold text-[#2F7C7A] hover:underline"
+              className="text-xs font-semibold text-portal-secondary hover:underline"
             >
               View all ({students.length})
             </Link>
@@ -340,15 +340,15 @@ export default function InstitutionDashboardPage() {
         </div>
 
         {/* Right: Upcoming Exam Papers */}
-        <div className="bg-white rounded-xl border border-[#E2E8E0] p-6 shadow-2xs">
-          <div className="flex items-center justify-between border-b border-[#E2E8E0] pb-4 mb-4">
+        <div className="bg-white rounded-xl border border-portal-border p-6 shadow-2xs">
+          <div className="flex items-center justify-between border-b border-portal-border pb-4 mb-4">
             <div className="flex items-center space-x-2">
-              <Calendar className="w-5 h-5 text-[#2F7C7A]" />
-              <h2 className="font-bold text-base text-[#132238]">Active Examination Timetables</h2>
+              <Calendar className="w-5 h-5 text-portal-secondary" />
+              <h2 className="font-bold text-base text-portal-foreground">Active Examination Timetables</h2>
             </div>
             <Link
               href="/institution/examinations"
-              className="text-xs font-semibold text-[#2F7C7A] hover:underline"
+              className="text-xs font-semibold text-portal-secondary hover:underline"
             >
               View all ({schedules.length})
             </Link>
@@ -377,7 +377,7 @@ export default function InstitutionDashboardPage() {
                       <span className="text-[11px] font-mono text-slate-600 block">
                         {sch.examDate ? new Date(sch.examDate).toLocaleDateString('en-GB') : 'TBA'}
                       </span>
-                      <span className="text-[10px] text-[#2F7C7A] font-semibold">
+                      <span className="text-[10px] text-portal-secondary font-semibold">
                         Max: {sch.maxMarks}
                       </span>
                     </div>

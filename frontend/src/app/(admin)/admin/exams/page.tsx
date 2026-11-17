@@ -325,15 +325,15 @@ export default function AdminExamsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E3EAE5] shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-portal-border shadow-xs">
         <div>
-          <h1 className="text-2xl font-serif font-bold text-[#171D19]">Examination Management</h1>
+          <h1 className="text-2xl font-serif font-bold text-portal-foreground">Examination Management</h1>
           <p className="text-sm text-slate-500 mt-1">Configure exams, timetables, hall tickets, mark submissions & verification</p>
         </div>
         {(activeTab === 'exams' || activeTab === 'schedules') && (
           <button
             onClick={() => handleOpenModal()}
-            className="inline-flex items-center justify-center px-4 py-2.5 bg-[#23804A] text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-[#1B6F41] cursor-pointer"
+            className="inline-flex items-center justify-center px-4 py-2.5 bg-portal-primary text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-portal-secondary cursor-pointer"
           >
             <Plus className="w-4 h-4 mr-2" /> Add {activeTab === 'exams' ? 'Exam' : 'Schedule'}
           </button>
@@ -341,7 +341,7 @@ export default function AdminExamsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex space-x-2 border-b border-[#E3EAE5] pb-1 overflow-x-auto">
+      <div className="flex space-x-2 border-b border-portal-border pb-1 overflow-x-auto">
         {[
           { id: 'exams' as ExamTab, label: 'Exams', icon: FileCheck, count: exams.length },
           { id: 'schedules' as ExamTab, label: 'Exam Schedules', icon: Calendar, count: schedules.length },
@@ -355,8 +355,8 @@ export default function AdminExamsPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === tab.id
-                  ? 'bg-[#23804A] text-white shadow-xs'
-                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-[#E3EAE5]'
+                  ? 'bg-portal-primary text-white shadow-xs'
+                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-portal-border'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -370,24 +370,24 @@ export default function AdminExamsPage() {
       </div>
 
       {/* Data Table */}
-      <div className="bg-white rounded-2xl border border-[#E3EAE5] shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-portal-border shadow-xs overflow-hidden">
         {loading ? (
           <div className="p-12 text-center space-y-3">
-            <div className="w-8 h-8 border-4 border-[#23804A] border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="w-8 h-8 border-4 border-portal-primary border-t-transparent rounded-full animate-spin mx-auto" />
             <p className="text-sm font-semibold text-slate-600">Loading examination data...</p>
           </div>
         ) : error ? (
           <div className="p-12 text-center space-y-4">
             <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
             <p className="text-sm font-semibold text-rose-700">{error}</p>
-            <button onClick={fetchExamData} className="px-4 py-2 bg-[#23804A] text-white font-bold text-xs rounded-lg uppercase cursor-pointer">
+            <button onClick={fetchExamData} className="px-4 py-2 bg-portal-primary text-white font-bold text-xs rounded-lg uppercase cursor-pointer">
               <RefreshCw className="w-4 h-4 mr-2 inline" /> Retry
             </button>
           </div>
         ) : activeTab === 'exams' ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#FBFCFB] text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
+              <thead className="bg-portal-page text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
                 <tr>
                   <th className="px-6 py-4">Examination</th>
                   <th className="px-6 py-4">Academic Year & Eligibility</th>
@@ -400,7 +400,7 @@ export default function AdminExamsPage() {
                   <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3EAE5]">
+              <tbody className="divide-y divide-portal-border">
                 {exams.map((ex) => {
                   const ay = (ex.academicYearId as any);
                   const ayName = ay?.yearName || ay?.name || ay?.yearCode || 'Current Academic Year';
@@ -445,7 +445,7 @@ export default function AdminExamsPage() {
                   return (
                     <tr key={ex._id} className="hover:bg-slate-50">
                       <td className="px-6 py-4">
-                        <p className="font-bold text-[#171D19]">{ex.title || ex.name}</p>
+                        <p className="font-bold text-portal-foreground">{ex.title || ex.name}</p>
                         <p className="font-mono text-xs text-slate-500">{ex.code}</p>
                         {ex.description && (
                           <p className="text-xs text-slate-500 line-clamp-1 max-w-xs mt-0.5">{ex.description}</p>
@@ -528,7 +528,7 @@ export default function AdminExamsPage() {
                           className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                             ex.status === 'PUBLISHED'
                               ? 'border border-amber-300 text-amber-800 hover:bg-amber-50'
-                              : 'bg-[#23804A] text-white hover:bg-[#1B6F41]'
+                              : 'bg-portal-primary text-white hover:bg-portal-secondary'
                           }`}
                         >
                           {ex.status === 'PUBLISHED' ? (
@@ -552,7 +552,7 @@ export default function AdminExamsPage() {
         ) : activeTab === 'schedules' ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#FBFCFB] text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
+              <thead className="bg-portal-page text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
                 <tr>
                   <th className="px-6 py-4">Exam / Subject</th>
                   <th className="px-6 py-4">Class</th>
@@ -563,14 +563,14 @@ export default function AdminExamsPage() {
                   <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3EAE5]">
+              <tbody className="divide-y divide-portal-border">
                 {schedules.map((sch) => {
                   const cl = (sch.classId as any);
                   const clName = cl?.name || cl?.className || cl?.code || 'Class N/A';
                   return (
                     <tr key={sch._id} className="hover:bg-slate-50">
                       <td className="px-6 py-4">
-                        <p className="font-bold text-[#171D19]">{(sch.examId as any)?.title || (sch.examId as any)?.name || 'Exam Record'}</p>
+                        <p className="font-bold text-portal-foreground">{(sch.examId as any)?.title || (sch.examId as any)?.name || 'Exam Record'}</p>
                         <p className="text-xs text-slate-500">{(sch.subjectId as any)?.name || 'Subject N/A'}</p>
                       </td>
                       <td className="px-6 py-4 text-xs font-semibold text-slate-700">{clName}</td>
@@ -582,7 +582,7 @@ export default function AdminExamsPage() {
                         <button onClick={() => handleOpenModal(sch)} className="px-3 py-1.5 border rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
                           <Edit3 className="w-3.5 h-3.5 inline mr-1" /> Edit
                         </button>
-                        <button onClick={() => handleVerifyMarks(sch._id)} className="px-3 py-1.5 bg-[#23804A] text-white rounded-lg text-xs font-semibold hover:bg-[#1B6F41] cursor-pointer">
+                        <button onClick={() => handleVerifyMarks(sch._id)} className="px-3 py-1.5 bg-portal-primary text-white rounded-lg text-xs font-semibold hover:bg-portal-secondary cursor-pointer">
                           <CheckCircle className="w-3.5 h-3.5 inline mr-1" /> Verify Marks
                         </button>
                       </td>
@@ -595,7 +595,7 @@ export default function AdminExamsPage() {
         ) : activeTab === 'registrations' ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#FBFCFB] text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
+              <thead className="bg-portal-page text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
                 <tr>
                   <th className="px-6 py-4">Candidate / Roll Number</th>
                   <th className="px-6 py-4">Examination</th>
@@ -605,7 +605,7 @@ export default function AdminExamsPage() {
                   <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3EAE5]">
+              <tbody className="divide-y divide-portal-border">
                 {registrations.map((reg) => {
                   const stu = (reg.studentId as any);
                   const ex = (reg.examId as any);
@@ -617,7 +617,7 @@ export default function AdminExamsPage() {
                   return (
                     <tr key={reg._id} className="hover:bg-slate-50">
                       <td className="px-6 py-4">
-                        <div className="font-bold text-[#171D19]">{stu?.nameEnglish || stu?.name || 'Student Candidate'}</div>
+                        <div className="font-bold text-portal-foreground">{stu?.nameEnglish || stu?.name || 'Student Candidate'}</div>
                         <div className="text-xs font-mono text-emerald-800 font-semibold">{reg.rollNumber || 'Under Generation'}</div>
                         {stu?.registrationNumber && (
                           <div className="text-[11px] font-mono text-slate-400">Reg: {stu.registrationNumber}</div>
@@ -674,7 +674,7 @@ export default function AdminExamsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#FBFCFB] text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
+              <thead className="bg-portal-page text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
                 <tr>
                   <th className="px-6 py-4">Student</th>
                   <th className="px-6 py-4">Marks Obtained</th>
@@ -682,10 +682,10 @@ export default function AdminExamsPage() {
                   <th className="px-6 py-4">Verified By Admin</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3EAE5]">
+              <tbody className="divide-y divide-portal-border">
                 {markEntries.map((mk) => (
                   <tr key={mk._id} className="hover:bg-slate-50">
-                    <td className="px-6 py-4 font-bold text-[#171D19]">{(mk.studentId as any)?.name || 'Student Record'}</td>
+                    <td className="px-6 py-4 font-bold text-portal-foreground">{(mk.studentId as any)?.name || 'Student Record'}</td>
                     <td className="px-6 py-4 font-bold text-emerald-700">{mk.marksObtained}</td>
                     <td className="px-6 py-4"><StatusBadge status={mk.status} /></td>
                     <td className="px-6 py-4 text-xs font-semibold">{mk.verifiedBy ? 'VERIFIED' : 'PENDING VERIFICATION'}</td>
@@ -700,10 +700,10 @@ export default function AdminExamsPage() {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-white max-w-2xl w-full rounded-2xl shadow-xl border border-[#E3EAE5] p-6 space-y-4 max-h-[92vh] flex flex-col">
+          <div className="bg-white max-w-2xl w-full rounded-2xl shadow-xl border border-portal-border p-6 space-y-4 max-h-[92vh] flex flex-col">
             <div className="flex items-center justify-between border-b pb-3 shrink-0">
               <div>
-                <h3 className="text-lg font-bold text-[#171D19]">
+                <h3 className="text-lg font-bold text-portal-foreground">
                   {editingItem ? 'Edit' : 'Create'} {activeTab === 'exams' ? 'Examination' : 'Exam Schedule'}
                 </h3>
                 {activeTab === 'exams' && (
@@ -740,7 +740,7 @@ export default function AdminExamsPage() {
                         value={formData.title || formData.name || ''}
                         onChange={(e) => setFormData({ ...formData, title: e.target.value, name: e.target.value })}
                         placeholder="Term 1 Sanaviyya Board Examination 2026"
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-[#23804A] outline-none"
+                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-portal-primary outline-none"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
@@ -752,7 +752,7 @@ export default function AdminExamsPage() {
                           value={formData.code || ''}
                           onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
                           placeholder="EXAM-2026-T1"
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg uppercase font-mono focus:ring-1 focus:ring-[#23804A] outline-none"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg uppercase font-mono focus:ring-1 focus:ring-portal-primary outline-none"
                         />
                       </div>
                       <div>
@@ -761,7 +761,7 @@ export default function AdminExamsPage() {
                           required
                           value={formData.academicYearId || ''}
                           onChange={(e) => setFormData({ ...formData, academicYearId: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg cursor-pointer focus:ring-1 focus:ring-[#23804A] outline-none"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg cursor-pointer focus:ring-1 focus:ring-portal-primary outline-none"
                         >
                           <option value="">Select Academic Year</option>
                           {academicYears.map((ay) => (
@@ -778,7 +778,7 @@ export default function AdminExamsPage() {
                         <select
                           value={formData.term || 'FIRST_TERM'}
                           onChange={(e) => setFormData({ ...formData, term: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg cursor-pointer focus:ring-1 focus:ring-[#23804A] outline-none"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg cursor-pointer focus:ring-1 focus:ring-portal-primary outline-none"
                         >
                           <option value="FIRST_TERM">First Term</option>
                           <option value="MID_TERM">Mid Term</option>
@@ -791,7 +791,7 @@ export default function AdminExamsPage() {
                         <select
                           value={formData.examType || 'ANNUAL'}
                           onChange={(e) => setFormData({ ...formData, examType: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg cursor-pointer focus:ring-1 focus:ring-[#23804A] outline-none"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg cursor-pointer focus:ring-1 focus:ring-portal-primary outline-none"
                         >
                           <option value="ANNUAL">Annual</option>
                           <option value="SEMESTER">Semester</option>
@@ -807,7 +807,7 @@ export default function AdminExamsPage() {
                         value={formData.description || ''}
                         onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                         placeholder="Comprehensive annual examination guidelines, syllabus scope, or announcements..."
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-[#23804A] outline-none"
+                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-portal-primary outline-none"
                       />
                     </div>
                   </div>
@@ -822,7 +822,7 @@ export default function AdminExamsPage() {
                         <button
                           type="button"
                           onClick={() => setFormData({ ...formData, eligibleClassIds: classes.map((c) => c._id) })}
-                          className="text-[#23804A] font-semibold hover:underline cursor-pointer"
+                          className="text-portal-primary font-semibold hover:underline cursor-pointer"
                         >
                           Select All
                         </button>
@@ -861,7 +861,7 @@ export default function AdminExamsPage() {
                                   : current.filter((id: string) => id !== cls._id);
                                 setFormData({ ...formData, eligibleClassIds: updated });
                               }}
-                              className="rounded text-[#23804A] focus:ring-[#23804A] h-3.5 w-3.5"
+                              className="rounded text-portal-primary focus:ring-portal-primary h-3.5 w-3.5"
                             />
                             <span className="truncate">{cls.name || cls.className || cls.code}</span>
                           </label>
@@ -880,7 +880,7 @@ export default function AdminExamsPage() {
                         <button
                           type="button"
                           onClick={() => setFormData({ ...formData, subjectIds: subjects.map((s) => s._id) })}
-                          className="text-[#23804A] font-semibold hover:underline cursor-pointer"
+                          className="text-portal-primary font-semibold hover:underline cursor-pointer"
                         >
                           Select All
                         </button>
@@ -916,7 +916,7 @@ export default function AdminExamsPage() {
                                   : current.filter((id: string) => id !== sub._id);
                                 setFormData({ ...formData, subjectIds: updated });
                               }}
-                              className="rounded text-[#23804A] focus:ring-[#23804A] h-3.5 w-3.5"
+                              className="rounded text-portal-primary focus:ring-portal-primary h-3.5 w-3.5"
                             />
                             <span className="truncate">{sub.name} ({sub.code})</span>
                           </label>
@@ -928,7 +928,7 @@ export default function AdminExamsPage() {
                   {/* Registration Window */}
                   <div className="bg-emerald-50/50 p-3.5 rounded-xl border border-emerald-200/80 space-y-3">
                     <div className="flex items-center space-x-2">
-                      <Clock className="w-4 h-4 text-[#23804A]" />
+                      <Clock className="w-4 h-4 text-portal-primary" />
                       <h4 className="text-xs font-bold text-emerald-950 uppercase tracking-wider">
                         Student Registration Window *
                       </h4>
@@ -945,7 +945,7 @@ export default function AdminExamsPage() {
                           type="datetime-local"
                           value={formData.registrationStartDate || ''}
                           onChange={(e) => setFormData({ ...formData, registrationStartDate: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-[#23804A] outline-none text-xs"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-portal-primary outline-none text-xs"
                         />
                       </div>
                       <div>
@@ -956,7 +956,7 @@ export default function AdminExamsPage() {
                           type="datetime-local"
                           value={formData.registrationEndDate || ''}
                           onChange={(e) => setFormData({ ...formData, registrationEndDate: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-[#23804A] outline-none text-xs"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-portal-primary outline-none text-xs"
                         />
                       </div>
                     </div>
@@ -973,7 +973,7 @@ export default function AdminExamsPage() {
                           required
                           value={formData.startDate || ''}
                           onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-[#23804A] outline-none text-xs"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-portal-primary outline-none text-xs"
                         />
                       </div>
                       <div>
@@ -983,7 +983,7 @@ export default function AdminExamsPage() {
                           required
                           value={formData.endDate || ''}
                           onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-[#23804A] outline-none text-xs"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-portal-primary outline-none text-xs"
                         />
                       </div>
                       <div>
@@ -994,7 +994,7 @@ export default function AdminExamsPage() {
                           value={formData.fee != null ? formData.fee : 0}
                           onChange={(e) => setFormData({ ...formData, fee: Number(e.target.value) })}
                           placeholder="0"
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-[#23804A] outline-none text-xs"
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-portal-primary outline-none text-xs"
                         />
                       </div>
                     </div>
@@ -1019,7 +1019,7 @@ export default function AdminExamsPage() {
                         type="datetime-local"
                         value={formData.resultPublicationDate || ''}
                         onChange={(e) => setFormData({ ...formData, resultPublicationDate: e.target.value })}
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-[#23804A] outline-none text-xs"
+                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg focus:ring-1 focus:ring-portal-primary outline-none text-xs"
                       />
                     </div>
                   </div>
@@ -1176,7 +1176,7 @@ export default function AdminExamsPage() {
                     type="button"
                     disabled={formLoading}
                     onClick={() => handleSaveExam('PUBLISHED')}
-                    className="px-5 py-2 bg-[#23804A] text-white rounded-lg text-xs font-bold uppercase hover:bg-[#1B6F41] cursor-pointer shadow-xs transition-colors flex items-center"
+                    className="px-5 py-2 bg-portal-primary text-white rounded-lg text-xs font-bold uppercase hover:bg-portal-secondary cursor-pointer shadow-xs transition-colors flex items-center"
                   >
                     <Globe className="w-3.5 h-3.5 mr-1.5" />
                     {formLoading ? 'Publishing...' : editingItem?.status === 'PUBLISHED' ? 'Save & Keep Published' : 'Publish Examination'}
@@ -1187,7 +1187,7 @@ export default function AdminExamsPage() {
                   type="submit"
                   form="schedule-form"
                   disabled={formLoading}
-                  className="px-5 py-2 bg-[#23804A] text-white rounded-lg text-xs font-bold uppercase hover:bg-[#1B6F41] cursor-pointer shadow-xs"
+                  className="px-5 py-2 bg-portal-primary text-white rounded-lg text-xs font-bold uppercase hover:bg-portal-secondary cursor-pointer shadow-xs"
                 >
                   {formLoading ? 'Saving...' : editingItem ? 'Update Schedule' : 'Create Schedule'}
                 </button>

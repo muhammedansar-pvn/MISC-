@@ -1,7 +1,6 @@
 require("dotenv").config({ path: require("path").resolve(__dirname, "../.env") });
 const mongoose = require("mongoose");
 const http = require("http");
-const env = require("../src/config/env");
 const app = require("../src/app");
 
 const User = require("../src/modules/users/user.model");
@@ -25,7 +24,7 @@ async function runPhase2DeepeningTests() {
   console.log("SANAVIYYA PHASE 2: FACULTY / ASATITHA PORTAL DEEPENING TEST SUITE");
   console.log("==================================================================");
 
-  await mongoose.connect(env.MONGODB_URI);
+  await mongoose.connect((process.env.MONGODB_URI || "mongodb://localhost:27017/misc"));
   console.log("[1/4] Connected to MongoDB Atlas.");
 
   const server = http.createServer(app);

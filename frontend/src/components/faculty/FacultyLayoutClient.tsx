@@ -44,6 +44,7 @@ export const FacultyLayoutClient: React.FC<FacultyLayoutClientProps> = ({ childr
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
+  const [openCategory, setOpenCategory] = useState<string | null>(null);
 
   // Real-time Dynamic Clock
   useEffect(() => {
@@ -81,7 +82,7 @@ export const FacultyLayoutClient: React.FC<FacultyLayoutClientProps> = ({ childr
       ],
     },
     {
-      title: 'STUDENT CARE & MENTORSHIP',
+      title: 'Vision',
       items: [
         { label: 'Student Directory', path: '/faculty/students', icon: User, exact: false },
         { label: 'Mentorship Workspace', path: '/faculty/mentorship', icon: HeartHandshake, exact: false },
@@ -108,7 +109,7 @@ export const FacultyLayoutClient: React.FC<FacultyLayoutClientProps> = ({ childr
 
   return (
     <ProtectedRoute allowedRoles={['FACULTY']}>
-      <div className="misc-portal-theme min-h-screen bg-[#FBFCFB] text-slate-900 flex">
+      <div className="misc-portal-theme min-h-screen bg-portal-page text-portal-foreground flex">
         {/* Mobile Sidebar Overlay */}
         {sidebarOpen && (
           <div
@@ -119,28 +120,28 @@ export const FacultyLayoutClient: React.FC<FacultyLayoutClientProps> = ({ childr
 
         {/* Sidebar */}
         <aside
-          className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-white border-r border-[#E3EAE5] transition-all duration-300 ease-in-out ${
+          className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-white border-r border-portal-border transition-all duration-300 ease-in-out ${
             sidebarOpen ? 'translate-x-0' : '-translate-x-full'
           } lg:translate-x-0 ${
             sidebarCollapsed ? 'w-20' : 'w-64'
           }`}
         >
           {/* Brand Header */}
-          <div className="h-16 px-4 flex items-center justify-between border-b border-[#E3EAE5]">
+          <div className="h-16 px-4 flex items-center justify-between border-b border-portal-border">
             <Link
               href="/faculty"
               className="flex items-center space-x-3 overflow-hidden"
               onClick={() => setSidebarOpen(false)}
             >
-              <div className="w-10 h-10 rounded-xl bg-[#EAF2EC] border border-[#D8E5DA] flex items-center justify-center shrink-0">
-                <GraduationCap className="w-5 h-5 text-[#23804A]" />
+              <div className="w-10 h-10 rounded-xl bg-portal-page border border-portal-border flex items-center justify-center shrink-0">
+                <GraduationCap className="w-5 h-5 text-portal-primary" />
               </div>
               {!sidebarCollapsed && (
                 <div className="flex flex-col">
-                  <span className="font-serif font-bold text-lg text-[#171D19] tracking-wider leading-tight">
+                  <span className="font-serif font-bold text-lg text-portal-foreground tracking-wider leading-tight">
                     MISC
                   </span>
-                  <span className="text-[10px] uppercase font-semibold text-[#5E7D67] tracking-wider">
+                  <span className="text-[10px] uppercase font-semibold text-portal-success tracking-wider">
                     Faculty Portal
                   </span>
                 </div>
@@ -150,7 +151,7 @@ export const FacultyLayoutClient: React.FC<FacultyLayoutClientProps> = ({ childr
             {/* Mobile close */}
             <button
               onClick={() => setSidebarOpen(false)}
-              className="p-1.5 rounded-lg text-slate-500 hover:text-[#171D19] hover:bg-slate-100 lg:hidden"
+              className="p-1.5 rounded-lg text-slate-500 hover:text-portal-foreground hover:bg-slate-100 lg:hidden"
             >
               <X className="w-5 h-5" />
             </button>
@@ -161,11 +162,29 @@ export const FacultyLayoutClient: React.FC<FacultyLayoutClientProps> = ({ childr
             {navCategories.map((group, idx) => (
               <div key={idx} className="space-y-1">
                 {group.title && !sidebarCollapsed && (
-                  <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                    {group.title}
-                  </div>
-                )}
-                {group.items.map((item) => {
+  <button
+    type="button"
+    onClick={() =>
+      setOpenCategory(
+        openCategory === group.title ? null : group.title
+      )
+    }
+    className="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 hover:text-portal-secondary transition-colors"
+    aria-expanded={openCategory === group.title}
+  >
+    <span>{group.title}</span>
+
+    <ChevronDown
+      className={`w-4 h-4 transition-transform duration-200 ${
+        openCategory === group.title ? 'rotate-180' : ''
+      }`}
+    />
+  </button>
+)}
+                {(!group.title ||
+  sidebarCollapsed ||
+  openCategory === group.title) &&
+  group.items.map((item) => {
                   const Icon = item.icon;
                   const active = isLinkActive(item.path, item.exact);
 
@@ -176,12 +195,12 @@ export const FacultyLayoutClient: React.FC<FacultyLayoutClientProps> = ({ childr
                       onClick={() => setSidebarOpen(false)}
                       className={`flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
                         active
-                          ? 'bg-[#EAF2EC] text-[#23804A] border border-[#D8E5DA] font-semibold'
-                          : 'text-slate-700 hover:bg-[#F3F6F3] hover:text-[#171D19]'
+                          ? 'bg-portal-primary text-white border border-portal-primary font-semibold'
+                          : 'text-slate-700 hover:bg-portal-page hover:text-portal-foreground'
                       }`}
                       title={sidebarCollapsed ? item.label : undefined}
                     >
-                      <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#23804A]' : 'text-slate-500'}`} />
+                      <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-slate-500'}`} />
                       {!sidebarCollapsed && <span>{item.label}</span>}
                     </Link>
                   );
@@ -191,21 +210,21 @@ export const FacultyLayoutClient: React.FC<FacultyLayoutClientProps> = ({ childr
           </div>
 
           {/* Faculty Portal Status Footer */}
-          <div className="p-3 border-t border-[#E3EAE5]">
+          <div className="p-3 border-t border-portal-border">
             {!sidebarCollapsed ? (
-              <div className="bg-[#F3F6F3] p-3 rounded-lg border border-[#E3EAE5] flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-[#EAF2EC] border border-[#D8E5DA] flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-4 h-4 text-[#23804A]" />
+              <div className="bg-portal-page p-3 rounded-lg border border-portal-border flex items-center space-x-3">
+                <div className="w-8 h-8 rounded-full bg-portal-page border border-portal-border flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-4 h-4 text-portal-primary" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-[#171D19] truncate">Authorized Faculty</p>
-                  <p className="text-[10px] text-[#23804A] truncate">Evaluator Access Active</p>
+                  <p className="text-xs font-semibold text-portal-foreground truncate">Authorized Faculty</p>
+                  <p className="text-[10px] text-portal-primary truncate">Evaluator Access Active</p>
                 </div>
               </div>
             ) : (
               <div className="flex justify-center">
-                <div className="w-8 h-8 rounded-full bg-[#EAF2EC] border border-[#D8E5DA] flex items-center justify-center">
-                  <ShieldCheck className="w-4 h-4 text-[#23804A]" />
+                <div className="w-8 h-8 rounded-full bg-portal-page border border-portal-border flex items-center justify-center">
+                  <ShieldCheck className="w-4 h-4 text-portal-primary" />
                 </div>
               </div>
             )}
@@ -219,7 +238,7 @@ export const FacultyLayoutClient: React.FC<FacultyLayoutClientProps> = ({ childr
           }`}
         >
           {/* Top Bar Header */}
-          <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-xs border-b border-[#E3EAE5] px-4 sm:px-6 flex items-center justify-between shadow-xs">
+          <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-xs border-b border-portal-border px-4 sm:px-6 flex items-center justify-between shadow-xs">
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => setSidebarOpen(true)}
@@ -238,7 +257,7 @@ export const FacultyLayoutClient: React.FC<FacultyLayoutClientProps> = ({ childr
               </button>
 
               <div className="hidden md:flex items-center space-x-2 text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-200">
-                <Clock className="w-3.5 h-3.5 text-[#23804A]" />
+                <Clock className="w-3.5 h-3.5 text-portal-primary" />
                 <span className="font-mono" suppressHydrationWarning>
                   {currentTime.toLocaleDateString('en-GB', {
                     weekday: 'short',
@@ -262,11 +281,11 @@ export const FacultyLayoutClient: React.FC<FacultyLayoutClientProps> = ({ childr
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
                   className="flex items-center space-x-3 p-1.5 rounded-lg hover:bg-slate-100 transition-all text-left"
                 >
-                  <div className="w-9 h-9 rounded-full bg-[#EAF2EC] text-[#23804A] font-bold text-sm flex items-center justify-center border border-[#23804A]/20">
+                  <div className="w-9 h-9 rounded-full bg-portal-page text-portal-primary font-bold text-sm flex items-center justify-center border border-portal-primary/20">
                     {user?.name ? user.name[0].toUpperCase() : 'F'}
                   </div>
                   <div className="hidden sm:flex flex-col">
-                    <span className="text-xs font-bold text-[#171D19] leading-tight">
+                    <span className="text-xs font-bold text-portal-foreground leading-tight">
                       {user?.name || user?.username || 'Faculty Member'}
                     </span>
                     <span className="text-[10px] font-semibold text-green-700 uppercase tracking-wider">

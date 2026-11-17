@@ -60,7 +60,6 @@ const { requireAuth } = require("../middleware/auth.middleware");
 const { requireRole } = require("../middleware/role.middleware");
 const { generateFileAccessToken } = require("../shared/utils/jwt");
 const path = require("path");
-const env = require("../config/env");
 
 const { canAccessUploadedFile } = require("../shared/utils/file-access");
 
@@ -94,7 +93,7 @@ router.get("/uploads/signed-url", requireAuth, async (req, res) => {
 });
 
 // Dev/Test Email Endpoint (Restricted to non-production and ADMIN only)
-if (env.NODE_ENV !== "production") {
+if (process.env.NODE_ENV !== "production") {
   router.get("/test-email", requireAuth, requireRole("ADMIN"), async (req, res) => {
     try {
       const recipient = req.query.to || process.env.SMTP_USER || process.env.SMTP_FROM_EMAIL;

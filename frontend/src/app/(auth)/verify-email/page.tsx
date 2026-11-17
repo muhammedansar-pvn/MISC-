@@ -184,28 +184,28 @@ function VerifyEmailForm() {
   };
 
   return (
-    <div className="max-w-md w-full space-y-6 bg-white p-8 sm:p-10 rounded-2xl border border-[#E2E8E0] shadow-xs">
+    <div className="max-w-md w-full space-y-6 bg-white p-8 sm:p-10 rounded-2xl border border-portal-border shadow-xs">
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#2F7C7A]/10 text-[#2F7C7A] mb-1">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-portal-secondary/10 text-portal-secondary mb-1">
           <ShieldCheck className="w-7 h-7" />
         </div>
-        <h2 className="font-serif text-2xl font-bold text-[#132238] tracking-tight">
+        <h2 className="font-serif text-2xl font-bold text-portal-foreground tracking-tight">
           Verify Your Email
         </h2>
-        <p className="text-xs text-[#475569]">
+        <p className="text-xs text-portal-muted">
           Markaz Sanaviyya — Student Portal Verification
         </p>
 
         {email && !isEditingEmail ? (
           <div className="flex items-center justify-center gap-2 pt-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F7F8F5] rounded-full border border-[#E2E8E0] text-xs font-semibold text-[#132238]">
-              <Mail className="w-3.5 h-3.5 text-[#2F7C7A]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-portal-page rounded-full border border-portal-border text-xs font-semibold text-portal-foreground">
+              <Mail className="w-3.5 h-3.5 text-portal-secondary" />
               {email}
             </div>
             <button
               type="button"
               onClick={() => setIsEditingEmail(true)}
-              className="text-[11px] text-[#2F7C7A] font-semibold hover:underline cursor-pointer"
+              className="text-[11px] text-portal-secondary font-semibold hover:underline cursor-pointer"
             >
               Change
             </button>
@@ -234,10 +234,10 @@ function VerifyEmailForm() {
         requiresPasswordSetup ? (
           <div className="text-center py-4 space-y-5">
             <div className="p-4 bg-teal-50 border border-teal-200 rounded-xl text-center space-y-2">
-              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#2F7C7A]/10 text-[#2F7C7A] mx-auto">
+              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-portal-secondary/10 text-portal-secondary mx-auto">
                 <KeyRound className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-[#132238]">Next: Set Up Your Account Password</h3>
+              <h3 className="text-sm font-bold text-portal-foreground">Next: Set Up Your Account Password</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 A secure password setup invitation has been dispatched to <strong>{email}</strong>.
                 Please check your inbox (and spam folder) and click the link to configure your password and complete your registration.
@@ -257,7 +257,7 @@ function VerifyEmailForm() {
 
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center gap-2 w-full bg-[#2F7C7A] text-white py-3 px-4 rounded-xl font-bold hover:bg-[#256361] transition-all text-xs tracking-wider uppercase cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 w-full bg-portal-secondary text-white py-3 px-4 rounded-xl font-bold hover:bg-portal-secondary transition-all text-xs tracking-wider uppercase cursor-pointer"
               >
                 GO TO LOGIN <ArrowRight className="w-4 h-4" />
               </Link>
@@ -268,7 +268,7 @@ function VerifyEmailForm() {
             <p className="text-sm text-slate-600">Redirecting to login portal...</p>
             <Link
               href="/login"
-              className="inline-flex items-center justify-center gap-2 w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] transition-all text-xs tracking-wider uppercase cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary transition-all text-xs tracking-wider uppercase cursor-pointer"
             >
               PROCEED TO LOGIN <ArrowRight className="w-4 h-4" />
             </Link>
@@ -279,7 +279,7 @@ function VerifyEmailForm() {
           {(!email || isEditingEmail) && (
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[#132238]">
+                <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-portal-foreground">
                   Email Address *
                 </label>
                 {isEditingEmail && email && (
@@ -299,13 +299,13 @@ function VerifyEmailForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your registered email"
                 required
-                className="w-full px-3 py-2.5 rounded-xl border border-[#E2E8E0] bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent"
+                className="w-full px-3 py-2.5 rounded-xl border border-portal-border bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#132238] text-center mb-3">
+            <label className="block text-xs font-bold uppercase tracking-wider text-portal-foreground text-center mb-3">
               Enter 6-Digit Code
             </label>
             <div className="flex justify-center gap-2 sm:gap-3" onPaste={handlePaste}>
@@ -321,7 +321,7 @@ function VerifyEmailForm() {
                   value={digit}
                   onChange={(e) => handleChange(idx, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(idx, e)}
-                  className="w-11 h-12 text-center text-lg font-bold rounded-xl border border-[#E2E8E0] bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all shadow-xs"
+                  className="w-11 h-12 text-center text-lg font-bold rounded-xl border border-portal-border bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all shadow-xs"
                 />
               ))}
             </div>
@@ -331,18 +331,18 @@ function VerifyEmailForm() {
             <button
               type="submit"
               disabled={loading || otp.join('').length !== 6}
-              className="w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:ring-offset-2 transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer"
+              className="w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:ring-offset-2 transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer"
             >
               {loading ? 'VERIFYING CODE...' : 'VERIFY EMAIL'}
             </button>
 
-            <div className="flex items-center justify-between text-xs text-[#64748B] pt-2">
+            <div className="flex items-center justify-between text-xs text-portal-muted pt-2">
               <span>Didn't receive code?</span>
               <button
                 type="button"
                 onClick={handleResend}
                 disabled={timer > 0 || resending}
-                className="inline-flex items-center gap-1 font-semibold text-[#2F7C7A] hover:underline disabled:text-slate-400 disabled:no-underline cursor-pointer"
+                className="inline-flex items-center gap-1 font-semibold text-portal-secondary hover:underline disabled:text-slate-400 disabled:no-underline cursor-pointer"
               >
                 <RefreshCw className={`w-3 h-3 ${resending ? 'animate-spin' : ''}`} />
                 {timer > 0 ? `Resend in ${timer}s` : 'Resend Code'}
@@ -352,8 +352,8 @@ function VerifyEmailForm() {
         </form>
       )}
 
-      <div className="text-center pt-3 border-t border-[#E2E8E0]">
-        <Link href="/login" className="text-xs font-semibold text-[#64748B] hover:text-[#132238] cursor-pointer">
+      <div className="text-center pt-3 border-t border-portal-border">
+        <Link href="/login" className="text-xs font-semibold text-portal-muted hover:text-portal-foreground cursor-pointer">
           Back to Sign In
         </Link>
       </div>
@@ -365,8 +365,8 @@ export default function EmailVerificationPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-md w-full bg-white p-12 rounded-2xl border border-[#E2E8E0] text-center space-y-3">
-          <div className="w-8 h-8 border-4 border-[#2F7C7A] border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="max-w-md w-full bg-white p-12 rounded-2xl border border-portal-border text-center space-y-3">
+          <div className="w-8 h-8 border-4 border-portal-secondary border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-xs font-semibold text-slate-600">Loading verification portal...</p>
         </div>
       }

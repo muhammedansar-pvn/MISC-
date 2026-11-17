@@ -82,20 +82,20 @@ export default function ParentPaymentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/parent" className="hover:text-[#23804A] transition-colors">
+            <Link href="/parent" className="hover:text-portal-primary transition-colors">
               Parent Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Payment Ledger</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Guardian Payment Ledger
           </h1>
         </div>
 
         <Link
           href="/parent"
-          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-[#23804A] px-3.5 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
+          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-portal-primary px-3.5 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
         >
           <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Dashboard
         </Link>
@@ -103,33 +103,33 @@ export default function ParentPaymentsPage() {
 
       {/* Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white p-5 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-1">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Total Verified Fees
           </span>
-          <p className="text-2xl font-bold font-serif text-[#171D19]">₹{totalPaid.toLocaleString()}</p>
+          <p className="text-2xl font-bold font-serif text-portal-foreground">₹{totalPaid.toLocaleString()}</p>
           <p className="text-[11px] text-emerald-700 font-medium">Successfully settled payments</p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-1">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Completed Transactions
           </span>
-          <p className="text-2xl font-bold font-serif text-[#171D19]">{successfulCount}</p>
+          <p className="text-2xl font-bold font-serif text-portal-foreground">{successfulCount}</p>
           <p className="text-[11px] text-slate-400">Total receipts issued</p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-1">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Total Recorded
           </span>
-          <p className="text-2xl font-bold font-serif text-[#171D19]">{payments.length}</p>
+          <p className="text-2xl font-bold font-serif text-portal-foreground">{payments.length}</p>
           <p className="text-[11px] text-slate-400">All gateway attempts</p>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-[#E3EAE5] shadow-2xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-portal-border shadow-2xs">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -137,7 +137,7 @@ export default function ParentPaymentsPage() {
             placeholder="Search by Txn ID, student, exam..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 text-xs focus:outline-hidden focus:border-[#23804A] focus:ring-1 focus:ring-[#23804A]"
+            className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 text-xs focus:outline-hidden focus:border-portal-primary focus:ring-1 focus:ring-portal-primary"
           />
         </div>
 
@@ -145,7 +145,7 @@ export default function ParentPaymentsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-hidden focus:border-[#23804A]"
+            className="px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-hidden focus:border-portal-primary"
           >
             <option value="">All Statuses</option>
             <option value="SUCCESS">Success</option>
@@ -157,7 +157,7 @@ export default function ParentPaymentsPage() {
 
       {/* Ledger Table */}
       {filteredPayments.length === 0 ? (
-        <div className="p-12 text-center bg-white rounded-xl border border-[#E3EAE5] space-y-3">
+        <div className="p-12 text-center bg-white rounded-xl border border-portal-border space-y-3">
           <FileText className="w-10 h-10 text-slate-300 mx-auto" />
           <p className="text-sm font-bold text-slate-700">No payment records found</p>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">
@@ -165,10 +165,10 @@ export default function ParentPaymentsPage() {
           </p>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-[#E3EAE5] overflow-hidden shadow-2xs">
+        <div className="bg-white rounded-xl border border-portal-border overflow-hidden shadow-2xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 border-b border-[#E3EAE5] font-semibold">
+              <thead className="bg-slate-50 text-slate-500 border-b border-portal-border font-semibold">
                 <tr>
                   <th className="py-3 px-4">Transaction ID</th>
                   <th className="py-3 px-4">Candidate</th>

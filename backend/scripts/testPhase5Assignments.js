@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
-const env = require("../src/config/env");
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 const app = require("../src/app");
 const User = require("../src/modules/users/user.model");
 const FacultyProfile = require("../src/modules/faculty/faculty.model");
@@ -20,7 +20,7 @@ async function run() {
   console.log("PHASE 5 VERIFICATION: ASSIGNMENT & SUBMISSION LIFECYCLE");
   console.log("==================================================================");
 
-  await mongoose.connect(env.MONGODB_URI);
+  await mongoose.connect((process.env.MONGODB_URI || "mongodb://localhost:27017/misc"));
   console.log("[1/5] Connected to MongoDB Atlas.");
 
   const server = http.createServer(app);

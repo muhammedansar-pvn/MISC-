@@ -87,13 +87,13 @@ export default function InstitutionPaymentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/institution/dashboard" className="hover:text-[#2F7C7A] transition-colors">
+            <Link href="/institution/dashboard" className="hover:text-portal-secondary transition-colors">
               Institution
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Payments</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#132238]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Financial Ledger & Payments
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -118,17 +118,17 @@ export default function InstitutionPaymentsPage() {
 
       {/* Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-xl border border-[#E2E8E0] shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-1">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Total Settled
           </span>
-          <p className="text-2xl font-bold font-mono text-[#132238]">
+          <p className="text-2xl font-bold font-mono text-portal-foreground">
             ₹{totalPaid.toLocaleString('en-IN')}
           </p>
           <p className="text-xs text-slate-400">Total verified clearances</p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-[#E2E8E0] shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-1">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Successful Records
           </span>
@@ -136,7 +136,7 @@ export default function InstitutionPaymentsPage() {
           <p className="text-xs text-slate-400">Processed institutional transactions</p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-[#E2E8E0] shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-1">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Pending Clearance
           </span>
@@ -144,11 +144,11 @@ export default function InstitutionPaymentsPage() {
           <p className="text-xs text-slate-400">Awaiting gateway confirmation</p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-[#E2E8E0] shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-1">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Total Ledger Entries
           </span>
-          <p className="text-2xl font-bold text-[#2F7C7A]">{payments.length}</p>
+          <p className="text-2xl font-bold text-portal-secondary">{payments.length}</p>
           <p className="text-xs text-slate-400">Historical payment logs</p>
         </div>
       </div>
@@ -162,7 +162,7 @@ export default function InstitutionPaymentsPage() {
             placeholder="Search by Transaction ID, Purpose, Notes, or Method..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:border-[#2F7C7A]"
+            className="w-full pl-9 pr-4 py-2.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-hidden focus:border-portal-secondary"
           />
         </div>
 
@@ -173,7 +173,7 @@ export default function InstitutionPaymentsPage() {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-2 text-xs font-semibold rounded-xl border transition-colors ${
                 statusFilter === st
-                  ? 'bg-[#132238] text-white border-[#132238]'
+                  ? 'bg-portal-primary text-white border-portal-foreground'
                   : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
               }`}
             >
@@ -185,7 +185,7 @@ export default function InstitutionPaymentsPage() {
 
       {/* Transactions Table */}
       {filteredPayments.length === 0 ? (
-        <div className="p-12 text-center bg-white rounded-xl border border-[#E2E8E0] space-y-3">
+        <div className="p-12 text-center bg-white rounded-xl border border-portal-border space-y-3">
           <CreditCard className="w-10 h-10 text-slate-300 mx-auto" />
           <p className="text-sm font-bold text-slate-700">No payment records found</p>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">
@@ -193,10 +193,10 @@ export default function InstitutionPaymentsPage() {
           </p>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-[#E2E8E0] shadow-2xs overflow-x-auto">
+        <div className="bg-white rounded-xl border border-portal-border shadow-2xs overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-[#E2E8E0] text-slate-500 font-semibold uppercase tracking-wider text-[10px]">
+              <tr className="bg-slate-50 border-b border-portal-border text-slate-500 font-semibold uppercase tracking-wider text-[10px]">
                 <th className="p-4">Transaction ID</th>
                 <th className="p-4">Payment Purpose</th>
                 <th className="p-4">Method</th>
@@ -222,7 +222,7 @@ export default function InstitutionPaymentsPage() {
                     <td className="p-4 text-slate-600 font-mono text-[11px]">
                       {pay.paymentMethod || 'Online Gateway'}
                     </td>
-                    <td className="p-4 font-mono font-bold text-[#132238] text-sm">
+                    <td className="p-4 font-mono font-bold text-portal-foreground text-sm">
                       ₹{pay.amount?.toLocaleString('en-IN') || '0'}
                     </td>
                     <td className="p-4">
@@ -257,7 +257,7 @@ export default function InstitutionPaymentsPage() {
                     <td className="p-4 text-right">
                       <button
                         onClick={() => setSelectedPayment(pay)}
-                        className="inline-flex items-center space-x-1 px-2.5 py-1 text-xs font-semibold text-[#2F7C7A] bg-[#2F7C7A]/10 hover:bg-[#2F7C7A]/20 rounded-md transition-colors"
+                        className="inline-flex items-center space-x-1 px-2.5 py-1 text-xs font-semibold text-portal-secondary bg-portal-secondary/10 hover:bg-portal-secondary/20 rounded-md transition-colors"
                       >
                         <Receipt className="w-3.5 h-3.5" />
                         <span>Voucher</span>
@@ -276,9 +276,9 @@ export default function InstitutionPaymentsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
           <div className="bg-white w-full max-w-lg rounded-2xl shadow-xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="px-6 py-4 bg-[#132238] text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-portal-primary text-white flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Receipt className="w-5 h-5 text-[#2F7C7A]" />
+                <Receipt className="w-5 h-5 text-portal-secondary" />
                 <h3 className="font-bold text-sm">Institutional Payment Receipt</h3>
               </div>
               <button
@@ -292,7 +292,7 @@ export default function InstitutionPaymentsPage() {
             {/* Modal Body / Receipt Voucher */}
             <div className="p-6 space-y-6">
               <div className="border-b border-dashed border-slate-200 pb-4 text-center">
-                <p className="text-xs uppercase tracking-wider font-bold text-[#2F7C7A]">
+                <p className="text-xs uppercase tracking-wider font-bold text-portal-secondary">
                   Official Remittance Voucher
                 </p>
                 <h4 className="text-2xl font-bold font-mono text-slate-900 mt-1">
@@ -379,7 +379,7 @@ export default function InstitutionPaymentsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedPayment(null)}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#132238] rounded-xl hover:bg-[#132238]/90 transition-colors"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-portal-primary rounded-xl hover:bg-portal-secondary/90 transition-colors"
                 >
                   Close
                 </button>

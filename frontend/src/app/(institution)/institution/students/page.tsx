@@ -220,13 +220,13 @@ export default function InstitutionStudentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/institution/dashboard" className="hover:text-[#2F7C7A] transition-colors">
+            <Link href="/institution/dashboard" className="hover:text-portal-secondary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Students</span>
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#132238]">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-portal-foreground">
             Enrolled Candidates
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -242,7 +242,7 @@ export default function InstitutionStudentsPage() {
               setFormSuccess(null);
               setShowCreateModal(true);
             }}
-            className="inline-flex items-center space-x-2 bg-[#2F7C7A] text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-[#256664] transition-colors shadow-2xs cursor-pointer"
+            className="inline-flex items-center space-x-2 bg-portal-secondary text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-portal-secondary transition-colors shadow-2xs cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Register Student</span>
@@ -251,7 +251,7 @@ export default function InstitutionStudentsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-xl border border-[#E2E8E0] shadow-2xs flex flex-col sm:flex-row items-center gap-3">
+      <div className="bg-white p-4 rounded-xl border border-portal-border shadow-2xs flex flex-col sm:flex-row items-center gap-3">
         <div className="relative flex-1 w-full">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -259,7 +259,7 @@ export default function InstitutionStudentsPage() {
             placeholder="Search by student name, reg number, place..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-800"
+            className="w-full pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-800"
           />
         </div>
 
@@ -267,7 +267,7 @@ export default function InstitutionStudentsPage() {
           <select
             value={selectedClassId}
             onChange={(e) => setSelectedClassId(e.target.value)}
-            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-700 w-full sm:w-44"
+            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-700 w-full sm:w-44"
           >
             <option value="">All Classes</option>
             {classes.map((cls) => (
@@ -280,7 +280,7 @@ export default function InstitutionStudentsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-700 w-full sm:w-32"
+            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-700 w-full sm:w-32"
           >
             <option value="ALL">All Status</option>
             <option value="ACTIVE">ACTIVE</option>
@@ -291,7 +291,7 @@ export default function InstitutionStudentsPage() {
       </div>
 
       {/* Students Data Table */}
-      <div className="bg-white rounded-xl border border-[#E2E8E0] shadow-2xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-portal-border shadow-2xs overflow-hidden">
         {loading ? (
           <div className="p-8 space-y-3">
             {[1, 2, 3, 4, 5].map((i) => (
@@ -311,7 +311,7 @@ export default function InstitutionStudentsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F7F8F5] border-b border-[#E2E8E0] text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+              <thead className="bg-portal-page border-b border-portal-border text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="p-4">Reg Number</th>
                   <th className="p-4">Candidate Name</th>
@@ -353,7 +353,7 @@ export default function InstitutionStudentsPage() {
                       <td className="p-4 text-right space-x-1">
                         <button
                           onClick={() => setViewStudent(stu)}
-                          className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 hover:text-[#2F7C7A] transition-colors cursor-pointer"
+                          className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 hover:text-portal-secondary transition-colors cursor-pointer"
                           title="View Details"
                         >
                           <Eye className="w-4 h-4" />
@@ -381,11 +381,11 @@ export default function InstitutionStudentsPage() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-5 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center space-x-2.5">
-                <div className="w-10 h-10 rounded-xl bg-teal-50 text-[#2F7C7A] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-teal-50 text-portal-secondary flex items-center justify-center">
                   <GraduationCap className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-[#132238]">{viewStudent.nameEnglish}</h3>
+                  <h3 className="font-bold text-sm text-portal-foreground">{viewStudent.nameEnglish}</h3>
                   <p className="text-[11px] font-mono text-slate-500">Reg: {viewStudent.registrationNumber || 'PENDING'}</p>
                 </div>
               </div>
@@ -450,8 +450,8 @@ export default function InstitutionStudentsPage() {
           <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center space-x-2">
-                <GraduationCap className="w-5 h-5 text-[#2F7C7A]" />
-                <h3 className="font-bold text-sm text-[#132238]">
+                <GraduationCap className="w-5 h-5 text-portal-secondary" />
+                <h3 className="font-bold text-sm text-portal-foreground">
                   {editStudent ? 'Edit Student Profile' : 'Register New Student'}
                 </h3>
               </div>
@@ -492,7 +492,7 @@ export default function InstitutionStudentsPage() {
                     placeholder="e.g. 64b8f... (User ID created for student)"
                     value={formData.userId}
                     onChange={(e) => setFormData({ ...formData, userId: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] font-mono"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary font-mono"
                   />
                   <p className="text-[10px] text-slate-400 mt-1">
                     Student authentication account must exist or be provided by administrator.
@@ -509,7 +509,7 @@ export default function InstitutionStudentsPage() {
                     placeholder="Student Full Name"
                     value={formData.nameEnglish}
                     onChange={(e) => setFormData({ ...formData, nameEnglish: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A]"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary"
                   />
                 </div>
                 <div>
@@ -519,7 +519,7 @@ export default function InstitutionStudentsPage() {
                     placeholder="الاسم بالعربية"
                     value={formData.nameArabic}
                     onChange={(e) => setFormData({ ...formData, nameArabic: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A]"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary"
                   />
                 </div>
               </div>
@@ -533,7 +533,7 @@ export default function InstitutionStudentsPage() {
                     placeholder="Father Name"
                     value={formData.fatherName}
                     onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A]"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary"
                   />
                 </div>
                 <div>
@@ -544,7 +544,7 @@ export default function InstitutionStudentsPage() {
                     placeholder="Mother Name"
                     value={formData.motherName}
                     onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A]"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary"
                   />
                 </div>
               </div>
@@ -557,7 +557,7 @@ export default function InstitutionStudentsPage() {
                     required
                     value={formData.dateOfBirth}
                     onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A]"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary"
                   />
                 </div>
                 <div>
@@ -569,7 +569,7 @@ export default function InstitutionStudentsPage() {
                     required
                     value={formData.admissionYear}
                     onChange={(e) => setFormData({ ...formData, admissionYear: Number(e.target.value) })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A]"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary"
                   />
                 </div>
                 <div>
@@ -577,7 +577,7 @@ export default function InstitutionStudentsPage() {
                   <select
                     value={formData.classId}
                     onChange={(e) => setFormData({ ...formData, classId: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white"
                   >
                     <option value="">Select Class</option>
                     {classes.map((cls) => (
@@ -597,7 +597,7 @@ export default function InstitutionStudentsPage() {
                     placeholder="+91 9876543210"
                     value={formData.contactNumber}
                     onChange={(e) => setFormData({ ...formData, contactNumber: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A]"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary"
                   />
                 </div>
                 <div>
@@ -607,7 +607,7 @@ export default function InstitutionStudentsPage() {
                     placeholder="e.g. Kozhikode"
                     value={formData.placeEnglish}
                     onChange={(e) => setFormData({ ...formData, placeEnglish: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A]"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary"
                   />
                 </div>
               </div>
@@ -626,7 +626,7 @@ export default function InstitutionStudentsPage() {
                 <button
                   type="submit"
                   disabled={formLoading}
-                  className="px-5 py-2 bg-[#2F7C7A] text-white font-semibold rounded-lg hover:bg-[#256664] transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2 bg-portal-secondary text-white font-semibold rounded-lg hover:bg-portal-secondary transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {formLoading ? 'Saving...' : editStudent ? 'Save Changes' : 'Register Candidate'}
                 </button>

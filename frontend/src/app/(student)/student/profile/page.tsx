@@ -564,27 +564,27 @@ export default function StudentProfilePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/student" className="hover:text-[#23804A] transition-colors">
+            <Link href="/student" className="hover:text-portal-primary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">My Profile</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Student Academic Profile
           </h1>
         </div>
 
         <Link
           href="/student"
-          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-[#23804A] px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
+          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-portal-primary px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
         >
           <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Dashboard
         </Link>
       </div>
 
       {error || !profile ? (
-        <div className="p-6 rounded-2xl bg-white border border-[#E3EAE5] shadow-2xs text-center space-y-4">
+        <div className="p-6 rounded-2xl bg-white border border-portal-border shadow-2xs text-center space-y-4">
           <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto">
             <AlertCircle className="w-6 h-6" />
           </div>
@@ -595,7 +595,7 @@ export default function StudentProfilePage() {
           <div className="pt-2">
             <Link
               href="/student"
-              className="inline-flex items-center px-4 py-2 rounded-lg bg-[#23804A] text-white text-xs font-semibold"
+              className="inline-flex items-center px-4 py-2 rounded-lg bg-portal-primary text-white text-xs font-semibold"
             >
               Return to Dashboard
             </Link>
@@ -629,13 +629,13 @@ export default function StudentProfilePage() {
           )}
 
           {/* Identity Hero Card */}
-          <div className="bg-white rounded-2xl border border-[#E3EAE5] p-6 sm:p-8 shadow-2xs">
+          <div className="bg-white rounded-2xl border border-portal-border p-6 sm:p-8 shadow-2xs">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 flex-1 min-w-0">
                 {/* Photo & Actions */}
                 <div className="flex flex-col items-center gap-2 shrink-0">
                   <div className="relative group">
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-tr from-[#EAF2EC] to-[#DCEBE0] text-[#23804A] border-2 border-[#D8E5DA] flex items-center justify-center font-bold font-serif text-3xl shrink-0 overflow-hidden shadow-xs relative">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-tr from-portal-page to-portal-page text-portal-primary border-2 border-portal-border flex items-center justify-center font-bold font-serif text-3xl shrink-0 overflow-hidden shadow-xs relative">
                       {profile.photo ? (
                         <img
                           src={resolvedPhotoUrl || getFileUrl(profile.photo)}
@@ -668,7 +668,7 @@ export default function StudentProfilePage() {
                       type="button"
                       disabled={photoUploading}
                       onClick={() => photoInputRef.current?.click()}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#23804A] hover:text-[#1B6F41] bg-[#23804A]/5 hover:bg-[#23804A]/10 border border-[#23804A]/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-portal-primary hover:text-portal-primary bg-portal-primary/5 hover:bg-portal-secondary/10 border border-portal-primary/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                       title="Upload or replace photo (Max 5MB: JPG, PNG, WebP)"
                     >
                       <Camera className="w-3 h-3" />
@@ -690,7 +690,7 @@ export default function StudentProfilePage() {
 
                 <div className="space-y-1.5 flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-xl sm:text-2xl font-bold text-[#171D19]">
+                    <h2 className="text-xl sm:text-2xl font-bold text-portal-foreground">
                       {profile.nameEnglish}
                     </h2>
                     <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -699,7 +699,7 @@ export default function StudentProfilePage() {
                   </div>
 
                   {profile.nameArabic && (
-                    <p className="font-arabic text-lg text-[#23804A]" dir="rtl">
+                    <p className="font-arabic text-lg text-portal-primary" dir="rtl">
                       {profile.nameArabic}
                     </p>
                   )}
@@ -712,13 +712,13 @@ export default function StudentProfilePage() {
                       </span>
                     </div>
                     <div className="flex items-center space-x-1.5">
-                      <GraduationCap className="w-4 h-4 text-[#23804A]" />
+                      <GraduationCap className="w-4 h-4 text-portal-primary" />
                       <span>
                         {enrolledClass?.name || enrolledClass?.code || enrolledClass?.className || 'Sanaviyya'}
                       </span>
                     </div>
                     <div className="flex items-center space-x-1.5">
-                      <Building2 className="w-4 h-4 text-[#23804A]" />
+                      <Building2 className="w-4 h-4 text-portal-primary" />
                       <span className="truncate max-w-xs">Markaz Sanaviyya</span>
                     </div>
                   </div>
@@ -730,7 +730,7 @@ export default function StudentProfilePage() {
                 <button
                   type="button"
                   onClick={handleOpenEditModal}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#23804A] hover:bg-[#1B6F41] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-portal-primary hover:bg-portal-secondary text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   <span>Edit Personal Details</span>
@@ -742,10 +742,10 @@ export default function StudentProfilePage() {
           {/* Detailed Info Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Academic & Institutional Info */}
-            <div className="bg-white rounded-xl border border-[#E3EAE5] p-6 shadow-2xs space-y-4">
-              <div className="flex items-center space-x-2 border-b border-[#E3EAE5] pb-3">
-                <GraduationCap className="w-5 h-5 text-[#23804A]" />
-                <h3 className="font-bold text-sm text-[#171D19]">Academic Enrollment Details</h3>
+            <div className="bg-white rounded-xl border border-portal-border p-6 shadow-2xs space-y-4">
+              <div className="flex items-center space-x-2 border-b border-portal-border pb-3">
+                <GraduationCap className="w-5 h-5 text-portal-primary" />
+                <h3 className="font-bold text-sm text-portal-foreground">Academic Enrollment Details</h3>
               </div>
 
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -781,7 +781,7 @@ export default function StudentProfilePage() {
                 </div>
                 <div>
                   <dt className="text-slate-400 font-medium">Registration Number</dt>
-                  <dd className="font-mono font-bold text-[#23804A] mt-0.5">
+                  <dd className="font-mono font-bold text-portal-primary mt-0.5">
                     {profile.registrationNumber}
                   </dd>
                 </div>
@@ -789,16 +789,16 @@ export default function StudentProfilePage() {
             </div>
 
             {/* Personal & Biographic Info */}
-            <div className="bg-white rounded-xl border border-[#E3EAE5] p-6 shadow-2xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E3EAE5] pb-3">
+            <div className="bg-white rounded-xl border border-portal-border p-6 shadow-2xs space-y-4">
+              <div className="flex items-center justify-between border-b border-portal-border pb-3">
                 <div className="flex items-center space-x-2">
-                  <User className="w-5 h-5 text-[#23804A]" />
-                  <h3 className="font-bold text-sm text-[#171D19]">Personal & Guardian Details</h3>
+                  <User className="w-5 h-5 text-portal-primary" />
+                  <h3 className="font-bold text-sm text-portal-foreground">Personal & Guardian Details</h3>
                 </div>
                 <button
                   type="button"
                   onClick={handleOpenEditModal}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#23804A] hover:text-[#1B6F41] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-portal-primary hover:text-portal-primary hover:underline cursor-pointer"
                 >
                   <Edit2 className="w-3 h-3" /> Edit
                 </button>
@@ -854,12 +854,12 @@ export default function StudentProfilePage() {
                 <div className="sm:col-span-2 p-3 bg-slate-50/80 rounded-xl border border-slate-200">
                   <div className="flex items-center justify-between mb-1">
                     <dt className="text-slate-500 font-semibold flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-[#23804A]" /> Registered User Email
+                      <Mail className="w-3.5 h-3.5 text-portal-primary" /> Registered User Email
                     </dt>
                     <button
                       type="button"
                       onClick={() => handleOpenEmailModal()}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#23804A] hover:text-[#1B6F41] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-portal-primary hover:text-portal-primary hover:underline cursor-pointer"
                     >
                       <Edit2 className="w-3 h-3" /> Change Email
                     </button>
@@ -881,7 +881,7 @@ export default function StudentProfilePage() {
                       <button
                         type="button"
                         onClick={() => handleResumePendingVerification(pendingEmail)}
-                        className="px-3 py-1 bg-[#23804A] text-white rounded-lg text-xs font-bold hover:bg-[#1B6F41] transition-colors shrink-0 cursor-pointer shadow-xs"
+                        className="px-3 py-1 bg-portal-primary text-white rounded-lg text-xs font-bold hover:bg-portal-secondary transition-colors shrink-0 cursor-pointer shadow-xs"
                       >
                         Enter OTP Code
                       </button>
@@ -893,12 +893,12 @@ export default function StudentProfilePage() {
           </div>
 
           {/* Parent Portal Account & Linking Card */}
-          <div className="bg-white rounded-xl border border-[#E3EAE5] p-6 shadow-2xs space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E3EAE5] pb-3">
+          <div className="bg-white rounded-xl border border-portal-border p-6 shadow-2xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-portal-border pb-3">
               <div className="flex items-center space-x-2">
-                <Users className="w-5 h-5 text-[#23804A]" />
+                <Users className="w-5 h-5 text-portal-primary" />
                 <div>
-                  <h3 className="font-bold text-sm text-[#171D19]">Parent Portal Account & Linking</h3>
+                  <h3 className="font-bold text-sm text-portal-foreground">Parent Portal Account & Linking</h3>
                   <p className="text-[11px] text-slate-500">
                     Parent access for attendance alerts, leave monitoring, and academic progress
                   </p>
@@ -909,7 +909,7 @@ export default function StudentProfilePage() {
                 <button
                   type="button"
                   onClick={handleOpenParentModal}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#23804A] bg-[#23804A]/10 hover:bg-[#23804A]/20 transition-colors self-start sm:self-auto cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-portal-primary bg-portal-primary/10 hover:bg-portal-secondary/20 transition-colors self-start sm:self-auto cursor-pointer"
                 >
                   <Edit2 className="w-3.5 h-3.5" /> Edit Parent Details
                 </button>
@@ -917,7 +917,7 @@ export default function StudentProfilePage() {
                 <button
                   type="button"
                   onClick={handleOpenParentModal}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#23804A] hover:bg-[#1B6F41] transition-colors shadow-2xs self-start sm:self-auto cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-portal-primary hover:bg-portal-secondary transition-colors shadow-2xs self-start sm:self-auto cursor-pointer"
                 >
                   <PlusCircle className="w-3.5 h-3.5" /> Add / Verify Parent
                 </button>
@@ -988,7 +988,7 @@ export default function StudentProfilePage() {
                     <div className="flex flex-wrap items-center gap-2 pt-1">
                       <Link
                         href={`/auth/parent/verify-email?email=${encodeURIComponent(linkedParent.email)}`}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#2F7C7A] text-white rounded-lg text-xs font-bold hover:bg-[#256361] transition-colors shadow-2xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-portal-secondary text-white rounded-lg text-xs font-bold hover:bg-portal-secondary transition-colors shadow-2xs"
                       >
                         <ShieldCheck className="w-3.5 h-3.5" /> Verify Parent Email
                       </Link>
@@ -1019,7 +1019,7 @@ export default function StudentProfilePage() {
                 <button
                   type="button"
                   onClick={handleOpenParentModal}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#23804A] hover:bg-[#1B6F41] transition-colors shadow-2xs cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-portal-primary hover:bg-portal-secondary transition-colors shadow-2xs cursor-pointer"
                 >
                   <PlusCircle className="w-3.5 h-3.5" /> Add Parent Details
                 </button>
@@ -1036,11 +1036,11 @@ export default function StudentProfilePage() {
             {/* Header */}
             <div className="flex items-center justify-between border-b pb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-teal-50 text-[#2F7C7A] flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-teal-50 text-portal-secondary flex items-center justify-center font-bold">
                   <Users className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-[#171D19]">
+                  <h3 className="font-bold text-sm text-portal-foreground">
                     {linkedParent ? 'Update Parent Details' : 'Add & Verify Parent'}
                   </h3>
                   <p className="text-[11px] text-slate-500">
@@ -1088,7 +1088,7 @@ export default function StudentProfilePage() {
                   value={parentForm.parentName}
                   onChange={(e) => setParentForm({ ...parentForm, parentName: e.target.value })}
                   placeholder="e.g. Abdullah Ahmed"
-                  className="w-full text-xs px-3 py-2 border rounded-xl border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A]"
+                  className="w-full text-xs px-3 py-2 border rounded-xl border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary"
                 />
               </div>
 
@@ -1099,7 +1099,7 @@ export default function StudentProfilePage() {
                 <select
                   value={parentForm.relationType}
                   onChange={(e) => setParentForm({ ...parentForm, relationType: e.target.value })}
-                  className="w-full text-xs px-3 py-2 border rounded-xl border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] bg-white"
+                  className="w-full text-xs px-3 py-2 border rounded-xl border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary bg-white"
                 >
                   <option value="FATHER">Father</option>
                   <option value="MOTHER">Mother</option>
@@ -1117,7 +1117,7 @@ export default function StudentProfilePage() {
                   value={parentForm.parentEmail}
                   onChange={(e) => setParentForm({ ...parentForm, parentEmail: e.target.value })}
                   placeholder="parent@example.com"
-                  className="w-full text-xs px-3 py-2 border rounded-xl border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A]"
+                  className="w-full text-xs px-3 py-2 border rounded-xl border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary"
                 />
                 <p className="text-[10px] text-slate-400 mt-1">
                   Must be different from your student email address.
@@ -1133,7 +1133,7 @@ export default function StudentProfilePage() {
                   value={parentForm.parentMobile}
                   onChange={(e) => setParentForm({ ...parentForm, parentMobile: e.target.value })}
                   placeholder="e.g. 9876543210"
-                  className="w-full text-xs px-3 py-2 border rounded-xl border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A]"
+                  className="w-full text-xs px-3 py-2 border rounded-xl border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary"
                 />
               </div>
 
@@ -1148,7 +1148,7 @@ export default function StudentProfilePage() {
                 <button
                   type="submit"
                   disabled={parentSubmitting}
-                  className="px-4 py-2 bg-[#23804A] hover:bg-[#1B6F41] text-white rounded-xl text-xs font-bold shadow-xs disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 bg-portal-primary hover:bg-portal-secondary text-white rounded-xl text-xs font-bold shadow-xs disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
                 >
                   {parentSubmitting && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                   {linkedParent ? 'Save Changes' : 'Send Verification Code'}
@@ -1166,11 +1166,11 @@ export default function StudentProfilePage() {
             {/* Header */}
             <div className="flex items-center justify-between border-b pb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-green-50 text-[#23804A] flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-green-50 text-portal-primary flex items-center justify-center font-bold">
                   {emailChangeStep === 'INPUT' ? <Mail className="w-4 h-4" /> : <ShieldCheck className="w-4 h-4" />}
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-[#171D19]">
+                  <h3 className="font-bold text-sm text-portal-foreground">
                     {emailChangeStep === 'INPUT' ? 'Change Account Email' : 'Verify New Email OTP'}
                   </h3>
                   <p className="text-[11px] text-slate-500">
@@ -1214,7 +1214,7 @@ export default function StudentProfilePage() {
                     value={newEmailInput}
                     onChange={(e) => setNewEmailInput(e.target.value)}
                     placeholder="student@example.com"
-                    className="w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-[#23804A] text-xs bg-white"
+                    className="w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-portal-primary text-xs bg-white"
                   />
                   <p className="text-[11px] text-slate-400 mt-1">
                     Current active email: <span className="font-semibold text-slate-700">{displayEmail}</span>
@@ -1232,7 +1232,7 @@ export default function StudentProfilePage() {
                   <button
                     type="submit"
                     disabled={emailChangeLoading || !newEmailInput.trim()}
-                    className="px-5 py-2 bg-[#23804A] text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#1B6F41] disabled:opacity-50 cursor-pointer shadow-sm transition-all"
+                    className="px-5 py-2 bg-portal-primary text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-portal-secondary disabled:opacity-50 cursor-pointer shadow-sm transition-all"
                   >
                     {emailChangeLoading ? 'Sending OTP...' : 'Send Verification OTP'}
                   </button>
@@ -1244,10 +1244,10 @@ export default function StudentProfilePage() {
             {emailChangeStep === 'OTP' && (
               <div className="space-y-4">
                 <div className="p-3.5 bg-green-50/60 rounded-xl border border-green-100 text-xs text-slate-700 space-y-1">
-                  <p className="font-semibold text-[#171D19]">Verification Code Sent</p>
+                  <p className="font-semibold text-portal-foreground">Verification Code Sent</p>
                   <p className="text-slate-600">
                     We sent a 6-digit code to{' '}
-                    <strong className="font-mono text-[#23804A]">
+                    <strong className="font-mono text-portal-primary">
                       {verificationData?.maskedEmail || verificationData?.email}
                     </strong>
                     . Enter it below to finalize your new email.
@@ -1281,7 +1281,7 @@ export default function StudentProfilePage() {
                         value={digit}
                         onChange={(e) => handleModalOtpChange(idx, e.target.value)}
                         onKeyDown={(e) => handleModalOtpKeyDown(idx, e)}
-                        className="w-11 h-12 text-center text-lg font-bold rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all shadow-xs"
+                        className="w-11 h-12 text-center text-lg font-bold rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all shadow-xs"
                       />
                     ))}
                   </div>
@@ -1291,7 +1291,7 @@ export default function StudentProfilePage() {
                       type="button"
                       onClick={handleModalResendOtp}
                       disabled={otpTimer > 0 || otpResending}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#23804A] hover:underline disabled:text-slate-400 disabled:no-underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-portal-primary hover:underline disabled:text-slate-400 disabled:no-underline cursor-pointer"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${otpResending ? 'animate-spin' : ''}`} />
                       {otpTimer > 0 ? `Resend code in ${otpTimer}s` : 'Resend Code'}
@@ -1317,7 +1317,7 @@ export default function StudentProfilePage() {
                     <button
                       type="submit"
                       disabled={otpVerifying || modalOtp.join('').length !== 6}
-                      className="px-5 py-2 bg-[#23804A] text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#1B6F41] disabled:opacity-50 transition-colors cursor-pointer shadow-sm"
+                      className="px-5 py-2 bg-portal-primary text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-portal-secondary disabled:opacity-50 transition-colors cursor-pointer shadow-sm"
                     >
                       {otpVerifying ? 'Verifying...' : 'Verify OTP'}
                     </button>
@@ -1384,7 +1384,7 @@ export default function StudentProfilePage() {
                     required
                     value={editForm.nameEnglish}
                     onChange={(e) => setEditForm({ ...editForm, nameEnglish: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="e.g. Muhammed Ansar"
                   />
                 </div>
@@ -1399,7 +1399,7 @@ export default function StudentProfilePage() {
                     dir="rtl"
                     value={editForm.nameArabic}
                     onChange={(e) => setEditForm({ ...editForm, nameArabic: e.target.value })}
-                    className="w-full px-3 py-2 text-xs font-arabic rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs font-arabic rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="محمد أنصار"
                   />
                 </div>
@@ -1413,7 +1413,7 @@ export default function StudentProfilePage() {
                     type="text"
                     value={editForm.contactNumber}
                     onChange={(e) => setEditForm({ ...editForm, contactNumber: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="+91 9876543210"
                   />
                 </div>
@@ -1428,7 +1428,7 @@ export default function StudentProfilePage() {
                     required
                     value={editForm.dateOfBirth}
                     onChange={(e) => setEditForm({ ...editForm, dateOfBirth: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                   />
                 </div>
 
@@ -1442,7 +1442,7 @@ export default function StudentProfilePage() {
                     required
                     value={editForm.fatherName}
                     onChange={(e) => setEditForm({ ...editForm, fatherName: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="Father's full name"
                   />
                 </div>
@@ -1457,7 +1457,7 @@ export default function StudentProfilePage() {
                     required
                     value={editForm.motherName}
                     onChange={(e) => setEditForm({ ...editForm, motherName: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="Mother's full name"
                   />
                 </div>
@@ -1471,7 +1471,7 @@ export default function StudentProfilePage() {
                     type="text"
                     value={editForm.placeEnglish}
                     onChange={(e) => setEditForm({ ...editForm, placeEnglish: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="e.g. Kozhikode"
                   />
                 </div>
@@ -1486,7 +1486,7 @@ export default function StudentProfilePage() {
                     dir="rtl"
                     value={editForm.placeArabic}
                     onChange={(e) => setEditForm({ ...editForm, placeArabic: e.target.value })}
-                    className="w-full px-3 py-2 text-xs font-arabic rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs font-arabic rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="كالكوت"
                   />
                 </div>
@@ -1503,7 +1503,7 @@ export default function StudentProfilePage() {
                 <button
                   type="submit"
                   disabled={editSubmitting}
-                  className="px-5 py-2 bg-[#23804A] text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#1B6F41] disabled:opacity-50 transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
+                  className="px-5 py-2 bg-portal-primary text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-portal-secondary disabled:opacity-50 transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
                 >
                   {editSubmitting ? (
                     <>

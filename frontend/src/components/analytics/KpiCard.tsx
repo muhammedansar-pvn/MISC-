@@ -13,15 +13,15 @@ interface KpiCardProps {
 const variantStyles = {
   teal: {
     bg: 'bg-teal-50',
-    iconColor: 'text-[#2F7C7A]',
+    iconColor: 'text-portal-secondary',
     border: 'border-teal-100',
-    badgeBg: 'bg-teal-100/70 text-[#2F7C7A]',
+    badgeBg: 'bg-teal-100/70 text-portal-secondary',
   },
   navy: {
     bg: 'bg-slate-100',
-    iconColor: 'text-[#132238]',
+    iconColor: 'text-portal-foreground',
     border: 'border-slate-200',
-    badgeBg: 'bg-slate-200 text-[#132238]',
+    badgeBg: 'bg-slate-200 text-portal-foreground',
   },
   emerald: {
     bg: 'bg-emerald-50',
@@ -64,7 +64,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
       <div className="flex items-start justify-between">
         <div className="space-y-1">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{title}</p>
-          <p className="text-2xl sm:text-3xl font-extrabold text-[#132238] tracking-tight">{value}</p>
+          <p className="text-2xl sm:text-3xl font-extrabold text-portal-foreground tracking-tight">{value}</p>
         </div>
         <div className={`p-3 rounded-xl border ${styles.bg} ${styles.border} ${styles.iconColor} shrink-0`}>
           <Icon className="w-5 h-5" />

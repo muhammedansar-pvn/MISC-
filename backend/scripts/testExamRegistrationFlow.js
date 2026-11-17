@@ -2,7 +2,8 @@ process.env.NODE_ENV = "test";
 const mongoose = require("mongoose");
 const http = require("http");
 const crypto = require("crypto");
-const env = require("../src/config/env");
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 const app = require("../src/app");
 const User = require("../src/modules/users/user.model");
 const StudentProfile = require("../src/modules/students/student.model");
@@ -21,7 +22,7 @@ async function run() {
   console.log("SANAVIYYA STUDENT EXAM REGISTRATION COMPLETE TEST SUITE");
   console.log("==================================================================");
 
-  await mongoose.connect(env.MONGODB_URI);
+  await mongoose.connect((process.env.MONGODB_URI || "mongodb://localhost:27017/misc"));
   console.log("[1/4] Connected to MongoDB.");
 
   const server = http.createServer(app);
@@ -649,7 +650,7 @@ async function run() {
     const fakePaymentId = `pay_test_${timestamp}`;
     const signPayload = `${orderId}|${fakePaymentId}`;
     const generatedSignature = crypto
-      .createHmac("sha256", env.RAZORPAY_KEY_SECRET)
+      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
       .update(signPayload)
       .digest("hex");
 

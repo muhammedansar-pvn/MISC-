@@ -182,13 +182,13 @@ export default function InstitutionExaminationsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/institution/dashboard" className="hover:text-[#2F7C7A] transition-colors">
+            <Link href="/institution/dashboard" className="hover:text-portal-secondary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Examinations</span>
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#132238]">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-portal-foreground">
             Board Examinations & Registrations
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -202,7 +202,7 @@ export default function InstitutionExaminationsPage() {
             setRegSuccess(null);
             setShowRegisterModal(true);
           }}
-          className="inline-flex items-center space-x-2 bg-[#2F7C7A] text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-[#256664] transition-colors shadow-2xs cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center space-x-2 bg-portal-secondary text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-portal-secondary transition-colors shadow-2xs cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Register Candidate for Exam</span>
@@ -210,13 +210,13 @@ export default function InstitutionExaminationsPage() {
       </div>
 
       {/* Tabs & Controls Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-[#E2E8E0] pb-3">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-portal-border pb-3">
         <div className="flex items-center space-x-2">
           <button
             onClick={() => setActiveTab('schedules')}
             className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === 'schedules'
-                ? 'bg-[#132238] text-white shadow-2xs'
+                ? 'bg-portal-primary text-white shadow-2xs'
                 : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
             }`}
           >
@@ -235,7 +235,7 @@ export default function InstitutionExaminationsPage() {
             onClick={() => setActiveTab('registrations')}
             className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === 'registrations'
-                ? 'bg-[#132238] text-white shadow-2xs'
+                ? 'bg-portal-primary text-white shadow-2xs'
                 : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
             }`}
           >
@@ -255,7 +255,7 @@ export default function InstitutionExaminationsPage() {
           <select
             value={selectedExamId}
             onChange={(e) => setSelectedExamId(e.target.value)}
-            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-700 w-full sm:w-56"
+            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-700 w-full sm:w-56"
           >
             <option value="">All Examinations</option>
             {exams.map((ex) => (
@@ -272,14 +272,14 @@ export default function InstitutionExaminationsPage() {
               placeholder="Search..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-800"
+              className="w-full pl-8 pr-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-800"
             />
           </div>
         </div>
       </div>
 
       {/* Main Table Content */}
-      <div className="bg-white rounded-xl border border-[#E2E8E0] shadow-2xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-portal-border shadow-2xs overflow-hidden">
         {loading ? (
           <div className="p-8 space-y-3">
             {[1, 2, 3, 4].map((i) => (
@@ -297,7 +297,7 @@ export default function InstitutionExaminationsPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F7F8F5] border-b border-[#E2E8E0] text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+                <thead className="bg-portal-page border-b border-portal-border text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
                   <tr>
                     <th className="p-4">Examination</th>
                     <th className="p-4">Subject Paper</th>
@@ -329,7 +329,7 @@ export default function InstitutionExaminationsPage() {
                           {(sch as any).durationMinutes ? `${(sch as any).durationMinutes} mins` : 'Standard'}
                         </td>
                         <td className="p-4">
-                          <span className="font-bold text-[#132238] font-mono">{sch.maxMarks}</span>
+                          <span className="font-bold text-portal-foreground font-mono">{sch.maxMarks}</span>
                           <span className="text-[10px] text-slate-400 ml-1">(Pass: {sch.passMarks || sch.passingMarks || '-'})</span>
                         </td>
                       </tr>
@@ -354,7 +354,7 @@ export default function InstitutionExaminationsPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F7F8F5] border-b border-[#E2E8E0] text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+                <thead className="bg-portal-page border-b border-portal-border text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
                   <tr>
                     <th className="p-4">Roll Number</th>
                     <th className="p-4">Candidate Student</th>
@@ -411,7 +411,7 @@ export default function InstitutionExaminationsPage() {
                                 ? 'bg-emerald-100 text-emerald-800'
                                 : reg.registrationStatus === 'CANCELLED'
                                 ? 'bg-rose-100 text-rose-800'
-                                : 'bg-teal-50 text-[#2F7C7A] border border-[#2F7C7A]/20'
+                                : 'bg-teal-50 text-portal-secondary border border-portal-secondary/20'
                             }`}
                           >
                             {reg.registrationStatus || 'REGISTERED'}
@@ -433,8 +433,8 @@ export default function InstitutionExaminationsPage() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center space-x-2">
-                <FileCheck className="w-5 h-5 text-[#2F7C7A]" />
-                <h3 className="font-bold text-sm text-[#132238]">Register Candidate for Examination</h3>
+                <FileCheck className="w-5 h-5 text-portal-secondary" />
+                <h3 className="font-bold text-sm text-portal-foreground">Register Candidate for Examination</h3>
               </div>
               <button
                 onClick={() => setShowRegisterModal(false)}
@@ -465,7 +465,7 @@ export default function InstitutionExaminationsPage() {
                   required
                   value={regForm.examId}
                   onChange={(e) => setRegForm({ ...regForm, examId: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-800"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-800"
                 >
                   <option value="">-- Choose Examination --</option>
                   {exams.map((ex) => (
@@ -482,7 +482,7 @@ export default function InstitutionExaminationsPage() {
                   required
                   value={regForm.studentId}
                   onChange={(e) => setRegForm({ ...regForm, studentId: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-800"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-800"
                 >
                   <option value="">-- Choose Candidate --</option>
                   {students.map((stu) => {
@@ -504,7 +504,7 @@ export default function InstitutionExaminationsPage() {
                   placeholder="e.g. ROLL-2026-001"
                   value={regForm.rollNumber}
                   onChange={(e) => setRegForm({ ...regForm, rollNumber: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] font-mono"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary font-mono"
                 />
               </div>
 
@@ -513,7 +513,7 @@ export default function InstitutionExaminationsPage() {
                 <select
                   value={regForm.registrationStatus}
                   onChange={(e) => setRegForm({ ...regForm, registrationStatus: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white text-slate-800"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white text-slate-800"
                 >
                   <option value="REGISTERED">REGISTERED</option>
                   <option value="HALL_TICKET_ISSUED">HALL_TICKET_ISSUED</option>
@@ -531,7 +531,7 @@ export default function InstitutionExaminationsPage() {
                 <button
                   type="submit"
                   disabled={regLoading}
-                  className="px-5 py-2 bg-[#2F7C7A] text-white font-semibold rounded-lg hover:bg-[#256664] transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2 bg-portal-secondary text-white font-semibold rounded-lg hover:bg-portal-secondary transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {regLoading ? 'Registering...' : 'Register Candidate'}
                 </button>

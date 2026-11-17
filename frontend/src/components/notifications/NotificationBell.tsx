@@ -265,7 +265,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ className = 
       {/* Notification Bell Trigger Button */}
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className="relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#23804A]/20"
+        className="relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-portal-primary/20"
         aria-label="View notifications"
         aria-expanded={isOpen}
       >
@@ -281,11 +281,11 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ className = 
       {isOpen && (
         <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200/80 z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
           {/* Header */}
-          <div className="px-4 py-3 bg-[#F8FAF9] border-b border-[#E3EAE5] flex items-center justify-between">
+          <div className="px-4 py-3 bg-portal-page border-b border-portal-border flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <span className="text-sm font-bold text-[#171D19]">Notifications</span>
+              <span className="text-sm font-bold text-portal-foreground">Notifications</span>
               {unreadCount > 0 ? (
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-[#23804A]/10 text-[#23804A] rounded-full">
+                <span className="px-2 py-0.5 text-[10px] font-bold bg-portal-primary/10 text-portal-primary rounded-full">
                   {unreadCount} new
                 </span>
               ) : (
@@ -298,7 +298,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ className = 
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllAsRead}
-                className="text-[11px] font-semibold text-[#23804A] hover:text-[#175C34] hover:underline flex items-center space-x-1 transition-colors cursor-pointer"
+                className="text-[11px] font-semibold text-portal-primary hover:text-portal-primary hover:underline flex items-center space-x-1 transition-colors cursor-pointer"
                 title="Mark all notifications as read"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
@@ -311,7 +311,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ className = 
           <div className="max-h-[380px] overflow-y-auto divide-y divide-slate-100">
             {loading && notifications.length === 0 ? (
               <div className="py-10 text-center text-slate-400">
-                <div className="inline-block w-6 h-6 border-2 border-[#23804A] border-t-transparent rounded-full animate-spin mb-2" />
+                <div className="inline-block w-6 h-6 border-2 border-portal-primary border-t-transparent rounded-full animate-spin mb-2" />
                 <p className="text-xs font-medium">Loading notifications...</p>
               </div>
             ) : notifications.length === 0 ? (
@@ -341,7 +341,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ className = 
                   {/* Text Content */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1 mb-0.5">
-                      <p className={`text-xs truncate ${!notif.isRead ? 'font-bold text-[#171D19]' : 'font-semibold text-slate-700'}`}>
+                      <p className={`text-xs truncate ${!notif.isRead ? 'font-bold text-portal-foreground' : 'font-semibold text-slate-700'}`}>
                         {notif.title}
                       </p>
                       <span className="text-[10px] text-slate-400 shrink-0 whitespace-nowrap">
@@ -354,7 +354,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ className = 
                     </p>
 
                     {notif.link && (
-                      <div className="mt-1 flex items-center text-[10px] font-semibold text-[#23804A] group-hover:underline">
+                      <div className="mt-1 flex items-center text-[10px] font-semibold text-portal-primary group-hover:underline">
                         <span>View details</span>
                         <ExternalLink className="w-2.5 h-2.5 ml-1" />
                       </div>

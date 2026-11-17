@@ -1,10 +1,9 @@
-const env = require("../../config/env");
 
 /**
  * Common MISC Email Wrapper Layout
  */
 const renderEmailLayout = ({ title, preheader, bodyHtml, ctaText, ctaUrl }) => {
-  const appUrl = env.APP_URL || "http://localhost:3000";
+  const appUrl = process.env.APP_URL || "http://localhost:3000";
   const targetCtaUrl = ctaUrl ? (ctaUrl.startsWith("http") ? ctaUrl : `${appUrl}${ctaUrl}`) : null;
 
   return `
@@ -108,7 +107,7 @@ const getExamPublishedEmail = ({
 A new examination, ${examTitle}${codeStr}, has been published on the MISC Portal.
 ${registrationStartDate ? `Registration Period: ${new Date(registrationStartDate).toLocaleDateString("en-IN")} to ${new Date(registrationEndDate).toLocaleDateString("en-IN")}` : ""}
 
-Please log in to the MISC Portal to view details and register: ${env.APP_URL || ""}${portalUrl}
+Please log in to the MISC Portal to view details and register: ${process.env.APP_URL || ""}${portalUrl}
 
 Regards,
 MISC Administration`;
@@ -147,7 +146,7 @@ Your registration for ${examTitle} has been confirmed.
 Roll Number: ${rollNumber || "Assigned upon schedule"}
 Date: ${new Date(registrationDate).toLocaleDateString("en-IN")}
 
-View details: ${env.APP_URL || ""}${portalUrl}
+View details: ${process.env.APP_URL || ""}${portalUrl}
 
 Regards,
 MISC Administration`;
@@ -193,7 +192,7 @@ Reference: ${transactionId || "N/A"}
 Date: ${new Date(date).toLocaleString("en-IN")}
 Status: Successful
 
-Access your receipt on the portal: ${env.APP_URL || ""}${portalUrl}
+Access your receipt on the portal: ${process.env.APP_URL || ""}${portalUrl}
 
 Regards,
 MISC Accounts`;
@@ -227,7 +226,7 @@ const getHallTicketEmail = ({
   const text = `Assalamu Alaikum ${recipientName},
 
 Your Hall Ticket for ${examTitle} (Roll Number: ${rollNumber || "Assigned"}) is now ready for download.
-Download at: ${env.APP_URL || ""}${portalUrl}
+Download at: ${process.env.APP_URL || ""}${portalUrl}
 
 Regards,
 MISC Examination Controller`;
@@ -267,7 +266,7 @@ New Leave Application submitted by ${studentName}:
 Period: ${startDate} to ${endDate}
 Reason: ${reason || "Not specified"}
 
-Review on the portal: ${env.APP_URL || ""}${portalUrl}
+Review on the portal: ${process.env.APP_URL || ""}${portalUrl}
 
 Regards,
 MISC Administration`;
@@ -309,7 +308,7 @@ const getLeaveApprovedEmail = ({
 The leave application for ${studentName || "the student"} (${startDate} to ${endDate}) has been APPROVED.
 ${remarks ? `Remarks: ${remarks}` : ""}
 
-View details: ${env.APP_URL || ""}${portalUrl}
+View details: ${process.env.APP_URL || ""}${portalUrl}
 
 Regards,
 MISC Administration`;
@@ -352,7 +351,7 @@ const getLeaveRejectedEmail = ({
 The leave application for ${studentName || "the student"} (${startDate} to ${endDate}) was REJECTED.
 ${remarks ? `Remarks: ${remarks}` : ""}
 
-View details: ${env.APP_URL || ""}${portalUrl}
+View details: ${process.env.APP_URL || ""}${portalUrl}
 
 Regards,
 MISC Administration`;
@@ -381,7 +380,7 @@ const getResultPublishedEmail = ({
   const text = `Assalamu Alaikum ${recipientName},
 
 Official examination results for ${examTitle} have been published.
-View your scorecard: ${env.APP_URL || ""}${portalUrl}
+View your scorecard: ${process.env.APP_URL || ""}${portalUrl}
 
 Regards,
 MISC Examination Controller`;
@@ -418,7 +417,7 @@ Attendance Alert:
 The overall attendance for ${studentName} is currently ${percentage}%, which is below the mandatory 75% threshold.
 Ensure regular attendance to maintain examination eligibility.
 
-View attendance details: ${env.APP_URL || ""}${portalUrl}
+View attendance details: ${process.env.APP_URL || ""}${portalUrl}
 
 Regards,
 MISC Academic Committee`;
@@ -470,7 +469,7 @@ Class: ${className}
 Day: ${dayOfWeek}
 Period: Period ${periodNumber} ${timeSlot}
 ${room ? `Room: ${room}\n` : ""}
-View your timetable: ${env.APP_URL || ""}${portalUrl}
+View your timetable: ${process.env.APP_URL || ""}${portalUrl}
 
 Regards,
 MISC Academic Committee`;
@@ -522,7 +521,7 @@ Class: ${className}
 Day: ${dayOfWeek}
 Period: Period ${periodNumber} ${timeSlot}
 ${room ? `Room: ${room}\n` : ""}
-View updated schedule: ${env.APP_URL || ""}${portalUrl}
+View updated schedule: ${process.env.APP_URL || ""}${portalUrl}
 
 Regards,
 MISC Academic Committee`;

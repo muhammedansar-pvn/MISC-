@@ -19,9 +19,8 @@
  * 6. Auth email regression (OTP, reset, invite, setup).
  */
 
-require("dotenv").config({ path: "./backend/.env" });
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 const mongoose = require("mongoose");
-const env = require("../src/config/env");
 
 const User = require("../src/modules/users/user.model");
 const StudentProfile = require("../src/modules/students/student.model");
@@ -58,7 +57,7 @@ async function run() {
   console.log(`Run ID: ${TEST_RUN_ID}`);
   console.log("=======================================================\n");
 
-  await mongoose.connect(env.MONGODB_URI);
+  await mongoose.connect((process.env.MONGODB_URI || "mongodb://localhost:27017/misc"));
   console.log("Connected to MongoDB.");
 
   // Intercept transporter with mock transporter that records sent emails

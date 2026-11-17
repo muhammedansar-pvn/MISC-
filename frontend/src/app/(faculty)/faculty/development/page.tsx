@@ -198,13 +198,13 @@ function FacultyDevelopmentContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/faculty" className="hover:text-[#23804A] transition-colors">
+            <Link href="/faculty" className="hover:text-portal-primary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Student Development</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Student Holistic Development
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -214,7 +214,7 @@ function FacultyDevelopmentContent() {
 
         <Link
           href="/faculty"
-          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-[#23804A] px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
+          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-portal-primary px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
         >
           <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Dashboard
         </Link>
@@ -235,7 +235,7 @@ function FacultyDevelopmentContent() {
       )}
 
       {/* Cohort & Student Selection */}
-      <div className="p-5 bg-white rounded-xl border border-[#E3EAE5] shadow-2xs grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="p-5 bg-white rounded-xl border border-portal-border shadow-2xs grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
           <label className="block text-xs font-bold text-slate-600 mb-1.5 uppercase tracking-wider">
             Assigned Class
@@ -243,7 +243,7 @@ function FacultyDevelopmentContent() {
           <select
             value={selectedClassId}
             onChange={(e) => setSelectedClassId(e.target.value)}
-            className="w-full py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] bg-white font-medium text-slate-800"
+            className="w-full py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary bg-white font-medium text-slate-800"
           >
             {classes.map((c) => (
               <option key={c._id || c.classId?._id} value={c.classId?._id || c._id}>
@@ -260,7 +260,7 @@ function FacultyDevelopmentContent() {
           <select
             value={selectedStudentId}
             onChange={(e) => setSelectedStudentId(e.target.value)}
-            className="w-full py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] bg-white font-medium text-slate-800"
+            className="w-full py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary bg-white font-medium text-slate-800"
           >
             {students.length === 0 ? (
               <option value="">No enrolled students in class</option>
@@ -281,7 +281,7 @@ function FacultyDevelopmentContent() {
           <select
             value={selectedTerm}
             onChange={(e) => setSelectedTerm(e.target.value)}
-            className="w-full py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] bg-white font-medium text-slate-800"
+            className="w-full py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary bg-white font-medium text-slate-800"
           >
             <option value="TERM_1">Term 1 (First Assessment)</option>
             <option value="TERM_2">Term 2 (Mid-Year Assessment)</option>
@@ -300,7 +300,7 @@ function FacultyDevelopmentContent() {
               {/* Domain 1: Academic */}
               <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-3">
                 <div className="flex items-center space-x-2 text-slate-800 font-bold text-sm">
-                  <GraduationCap className="w-4 h-4 text-[#23804A]" />
+                  <GraduationCap className="w-4 h-4 text-portal-primary" />
                   <span>Academic Domain Score (0–100)</span>
                 </div>
                 <div className="flex items-center space-x-4">
@@ -310,7 +310,7 @@ function FacultyDevelopmentContent() {
                     max="100"
                     value={academicScore}
                     onChange={(e) => setAcademicScore(Number(e.target.value))}
-                    className="flex-1 accent-[#23804A]"
+                    className="flex-1 accent-portal-primary"
                   />
                   <input
                     type="number"
@@ -327,10 +327,10 @@ function FacultyDevelopmentContent() {
               <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2 text-slate-800 font-bold text-sm">
-                    <BookOpen className="w-4 h-4 text-[#23804A]" />
+                    <BookOpen className="w-4 h-4 text-portal-primary" />
                     <span>Linguistic Domain (Arabic, English, Urdu)</span>
                   </div>
-                  <span className="text-xs font-bold text-[#23804A] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  <span className="text-xs font-bold text-portal-primary bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                     Avg: {linguisticAverage}/100
                   </span>
                 </div>
@@ -375,7 +375,7 @@ function FacultyDevelopmentContent() {
               {/* Domain 3: Spiritual */}
               <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-3">
                 <div className="flex items-center space-x-2 text-slate-800 font-bold text-sm">
-                  <Sparkles className="w-4 h-4 text-[#23804A]" />
+                  <Sparkles className="w-4 h-4 text-portal-primary" />
                   <span>Spiritual & Religious Observance (0–100)</span>
                 </div>
                 <div className="flex items-center space-x-4">
@@ -385,7 +385,7 @@ function FacultyDevelopmentContent() {
                     max="100"
                     value={spiritualScore}
                     onChange={(e) => setSpiritualScore(Number(e.target.value))}
-                    className="flex-1 accent-[#23804A]"
+                    className="flex-1 accent-portal-primary"
                   />
                   <input
                     type="number"
@@ -402,7 +402,7 @@ function FacultyDevelopmentContent() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2">
                   <div className="flex items-center space-x-2 text-slate-800 font-bold text-xs uppercase tracking-wider">
-                    <Compass className="w-3.5 h-3.5 text-[#23804A]" />
+                    <Compass className="w-3.5 h-3.5 text-portal-primary" />
                     <span>Skill & Competency (0–100)</span>
                   </div>
                   <input
@@ -417,7 +417,7 @@ function FacultyDevelopmentContent() {
 
                 <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2">
                   <div className="flex items-center space-x-2 text-slate-800 font-bold text-xs uppercase tracking-wider">
-                    <Award className="w-3.5 h-3.5 text-[#23804A]" />
+                    <Award className="w-3.5 h-3.5 text-portal-primary" />
                     <span>Leadership & Character (0–100)</span>
                   </div>
                   <input
@@ -441,15 +441,15 @@ function FacultyDevelopmentContent() {
                   value={remarks}
                   onChange={(e) => setRemarks(e.target.value)}
                   placeholder="Record strengths, behavioral notes, and developmental recommendations..."
-                  className="w-full p-2.5 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A]"
+                  className="w-full p-2.5 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary"
                 />
               </div>
             </div>
 
             {/* Right Summary & Save Card */}
             <div className="space-y-4">
-              <div className="p-5 bg-white rounded-xl border border-[#E3EAE5] shadow-2xs space-y-4">
-                <h3 className="font-bold text-sm text-[#171D19] border-b border-slate-100 pb-2">
+              <div className="p-5 bg-white rounded-xl border border-portal-border shadow-2xs space-y-4">
+                <h3 className="font-bold text-sm text-portal-foreground border-b border-slate-100 pb-2">
                   Evaluation Summary
                 </h3>
 
@@ -478,13 +478,13 @@ function FacultyDevelopmentContent() {
 
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                   <span className="font-bold text-xs text-slate-700 uppercase">Composite Index</span>
-                  <span className="text-xl font-bold text-[#23804A]">{overallComputed}/100</span>
+                  <span className="text-xl font-bold text-portal-primary">{overallComputed}/100</span>
                 </div>
 
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-full py-2.5 px-4 text-xs font-bold text-white bg-[#23804A] hover:bg-[#1B6F41] rounded-lg shadow-2xs transition-colors flex items-center justify-center space-x-1.5 disabled:opacity-50"
+                  className="w-full py-2.5 px-4 text-xs font-bold text-white bg-portal-primary hover:bg-portal-secondary rounded-lg shadow-2xs transition-colors flex items-center justify-center space-x-1.5 disabled:opacity-50"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{saving ? 'Saving...' : 'Save Evaluation'}</span>
@@ -493,7 +493,7 @@ function FacultyDevelopmentContent() {
 
               {/* Past Evaluations Timeline */}
               {existingScores.length > 0 && (
-                <div className="p-5 bg-white rounded-xl border border-[#E3EAE5] shadow-2xs space-y-3">
+                <div className="p-5 bg-white rounded-xl border border-portal-border shadow-2xs space-y-3">
                   <h4 className="font-bold text-xs text-slate-700 uppercase tracking-wider">
                     Recorded Terms
                   </h4>
@@ -504,7 +504,7 @@ function FacultyDevelopmentContent() {
                         className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs flex justify-between items-center"
                       >
                         <span className="font-bold text-slate-700">{sc.term}</span>
-                        <span className="font-bold text-[#23804A]">{sc.overallDevelopmentScore}/100</span>
+                        <span className="font-bold text-portal-primary">{sc.overallDevelopmentScore}/100</span>
                       </div>
                     ))}
                   </div>
@@ -514,7 +514,7 @@ function FacultyDevelopmentContent() {
           </div>
         </form>
       ) : (
-        <div className="p-12 text-center bg-white rounded-xl border border-[#E3EAE5] space-y-3">
+        <div className="p-12 text-center bg-white rounded-xl border border-portal-border space-y-3">
           <User className="w-10 h-10 text-slate-300 mx-auto" />
           <p className="text-sm font-bold text-slate-700">No student selected</p>
           <p className="text-xs text-slate-400">Please select an assigned class and student to begin evaluation.</p>

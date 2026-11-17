@@ -283,14 +283,14 @@ export default function FacultyAssignmentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/faculty" className="hover:text-[#23804A] transition-colors">
+            <Link href="/faculty" className="hover:text-portal-primary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Homework & Assignments</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19] flex items-center gap-2">
-            <Award className="w-7 h-7 text-[#23804A]" />
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground flex items-center gap-2">
+            <Award className="w-7 h-7 text-portal-primary" />
             Homework & Tasks Workspace
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -301,13 +301,13 @@ export default function FacultyAssignmentsPage() {
         <div className="flex items-center space-x-3 self-start sm:self-auto">
           <button
             onClick={() => setIsCreateModalOpen(true)}
-            className="inline-flex items-center px-4 py-2 rounded-xl bg-[#23804A] hover:bg-[#1B6F41] text-white text-xs font-semibold shadow-xs transition-all"
+            className="inline-flex items-center px-4 py-2 rounded-xl bg-portal-primary hover:bg-portal-secondary text-white text-xs font-semibold shadow-xs transition-all"
           >
             <Plus className="w-4 h-4 mr-1.5" /> Create Assignment
           </button>
           <Link
             href="/faculty"
-            className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-[#23804A] px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all"
+            className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-portal-primary px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all"
           >
             <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back
           </Link>
@@ -315,13 +315,13 @@ export default function FacultyAssignmentsPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-[#E3EAE5] shadow-2xs">
+      <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-portal-border shadow-2xs">
         <div className="flex items-center space-x-3 text-xs">
-          <span className="font-bold text-[#171D19] uppercase tracking-wider">Filter Cohort:</span>
+          <span className="font-bold text-portal-foreground uppercase tracking-wider">Filter Cohort:</span>
           <select
             value={selectedClassId}
             onChange={(e) => setSelectedClassId(e.target.value)}
-            className="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-[#171D19] focus:outline-hidden focus:border-[#23804A]"
+            className="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-portal-foreground focus:outline-hidden focus:border-portal-primary"
           >
             <option value="ALL">All Assigned Classes ({assignments.length})</option>
             {distinctClasses.map((cls) => (
@@ -344,7 +344,7 @@ export default function FacultyAssignmentsPage() {
           ))}
         </div>
       ) : filteredAssignments.length === 0 ? (
-        <div className="p-12 text-center bg-white rounded-2xl border border-[#E3EAE5] space-y-3">
+        <div className="p-12 text-center bg-white rounded-2xl border border-portal-border space-y-3">
           <Award className="w-12 h-12 text-slate-300 mx-auto" />
           <h2 className="text-base font-bold text-slate-700">No Assignments Found</h2>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">
@@ -359,12 +359,12 @@ export default function FacultyAssignmentsPage() {
             return (
               <div
                 key={asgn._id}
-                className="bg-white rounded-2xl border border-[#E3EAE5] p-5 shadow-2xs hover:border-[#23804A] transition-all space-y-3"
+                className="bg-white rounded-2xl border border-portal-border p-5 shadow-2xs hover:border-portal-primary transition-all space-y-3"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#EAF2EC] text-[#23804A] font-semibold text-xs border border-[#23804A]/20">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-portal-page text-portal-primary font-semibold text-xs border border-portal-primary/20">
                         <Building2 className="w-3 h-3 mr-1" />
                         {asgn.classId?.name}
                       </span>
@@ -385,7 +385,7 @@ export default function FacultyAssignmentsPage() {
                         </span>
                       )}
                     </div>
-                    <h3 className="font-bold text-base text-[#171D19]">{asgn.title}</h3>
+                    <h3 className="font-bold text-base text-portal-foreground">{asgn.title}</h3>
                     {asgn.description && (
                       <p className="text-xs text-slate-600 mt-1 leading-relaxed">{asgn.description}</p>
                     )}
@@ -394,7 +394,7 @@ export default function FacultyAssignmentsPage() {
                   <div className="flex items-center space-x-2 shrink-0 self-end sm:self-auto">
                     <button
                       onClick={() => handleViewSubmissions(asgn)}
-                      className="inline-flex items-center px-3 py-1.5 rounded-lg bg-green-50 text-[#23804A] hover:bg-green-100 font-semibold text-xs transition-all border border-green-200"
+                      className="inline-flex items-center px-3 py-1.5 rounded-lg bg-green-50 text-portal-primary hover:bg-green-100 font-semibold text-xs transition-all border border-green-200"
                     >
                       <Users className="w-3.5 h-3.5 mr-1.5" /> Submissions & Grading
                     </button>
@@ -436,8 +436,8 @@ export default function FacultyAssignmentsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="font-bold text-base font-serif text-[#171D19] flex items-center gap-2">
-                <Plus className="w-5 h-5 text-[#23804A]" /> Create Class Assignment
+              <h3 className="font-bold text-base font-serif text-portal-foreground flex items-center gap-2">
+                <Plus className="w-5 h-5 text-portal-primary" /> Create Class Assignment
               </h3>
               <button
                 onClick={() => setIsCreateModalOpen(false)}
@@ -462,7 +462,7 @@ export default function FacultyAssignmentsPage() {
                   <select
                     value={modalClassId}
                     onChange={(e) => handleModalClassChange(e.target.value)}
-                    className="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-[#171D19] focus:outline-hidden focus:border-[#23804A]"
+                    className="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-portal-foreground focus:outline-hidden focus:border-portal-primary"
                   >
                     {distinctClasses.map((cls) => (
                       <option key={cls._id} value={cls._id}>
@@ -479,7 +479,7 @@ export default function FacultyAssignmentsPage() {
                   <select
                     value={modalSubjectId}
                     onChange={(e) => setModalSubjectId(e.target.value)}
-                    className="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-[#171D19] focus:outline-hidden focus:border-[#23804A]"
+                    className="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-portal-foreground focus:outline-hidden focus:border-portal-primary"
                   >
                     {modalSubjects.map((sub: any) => (
                       <option key={sub._id} value={sub._id}>
@@ -500,7 +500,7 @@ export default function FacultyAssignmentsPage() {
                   placeholder="e.g. Surah Al-Baqarah Verses 1-20 Tafsir Essay"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-[#23804A]"
+                  className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-portal-primary"
                 />
               </div>
 
@@ -513,7 +513,7 @@ export default function FacultyAssignmentsPage() {
                   placeholder="Detailed guidelines, reading references, or questions..."
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
-                  className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-[#23804A] resize-none"
+                  className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-portal-primary resize-none"
                 />
               </div>
 
@@ -527,7 +527,7 @@ export default function FacultyAssignmentsPage() {
                     required
                     value={newDueDate}
                     onChange={(e) => setNewDueDate(e.target.value)}
-                    className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-[#23804A] font-mono"
+                    className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-portal-primary font-mono"
                   />
                 </div>
 
@@ -541,7 +541,7 @@ export default function FacultyAssignmentsPage() {
                     min={1}
                     value={newMaxMarks}
                     onChange={(e) => setNewMaxMarks(Number(e.target.value))}
-                    className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-[#23804A] font-mono"
+                    className="w-full text-xs px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-portal-primary font-mono"
                   />
                 </div>
               </div>
@@ -554,7 +554,7 @@ export default function FacultyAssignmentsPage() {
                   type="file"
                   multiple
                   onChange={(e) => setFiles(e.target.files)}
-                  className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#EAF2EC] file:text-[#23804A] hover:file:bg-green-100"
+                  className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-portal-page file:text-portal-primary hover:file:bg-green-100"
                 />
               </div>
 
@@ -569,7 +569,7 @@ export default function FacultyAssignmentsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center px-5 py-2.5 rounded-xl bg-[#23804A] hover:bg-[#1B6F41] text-white text-xs font-bold shadow-xs disabled:opacity-50"
+                  className="inline-flex items-center px-5 py-2.5 rounded-xl bg-portal-primary hover:bg-portal-secondary text-white text-xs font-bold shadow-xs disabled:opacity-50"
                 >
                   {submitting ? 'Creating Assignment...' : 'Publish Assignment'}
                 </button>
@@ -585,7 +585,7 @@ export default function FacultyAssignmentsPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full p-6 space-y-4 max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
-                <h3 className="font-bold text-base font-serif text-[#171D19]">
+                <h3 className="font-bold text-base font-serif text-portal-foreground">
                   Student Submissions & Evaluation
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -603,7 +603,7 @@ export default function FacultyAssignmentsPage() {
             <div className="flex-1 overflow-y-auto pr-1">
               {loadingSubmissions ? (
                 <div className="p-8 text-center space-y-3">
-                  <div className="w-6 h-6 border-2 border-[#23804A] border-t-transparent rounded-full animate-spin mx-auto" />
+                  <div className="w-6 h-6 border-2 border-portal-primary border-t-transparent rounded-full animate-spin mx-auto" />
                   <p className="text-xs text-slate-500">Loading student submissions...</p>
                 </div>
               ) : submissions.length === 0 ? (
@@ -660,7 +660,7 @@ export default function FacultyAssignmentsPage() {
                               <button
                                 type="button"
                                 onClick={() => openSecureFile(sub.submittedFile?.fileUrl || '')}
-                                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-green-50 text-[#23804A] hover:bg-green-100 font-semibold text-xs border border-green-200 transition-all cursor-pointer"
+                                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-green-50 text-portal-primary hover:bg-green-100 font-semibold text-xs border border-green-200 transition-all cursor-pointer"
                               >
                                 <ExternalLink className="w-3.5 h-3.5 mr-1" /> View File ({sub.submittedFile.fileName})
                               </button>
@@ -698,7 +698,7 @@ export default function FacultyAssignmentsPage() {
                                       [sub._id]: { ...prev[sub._id], marks: e.target.value, error: null },
                                     }))
                                   }
-                                  className="w-24 text-xs font-mono font-bold bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-[#171D19] focus:outline-hidden focus:border-[#23804A]"
+                                  className="w-24 text-xs font-mono font-bold bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-portal-foreground focus:outline-hidden focus:border-portal-primary"
                                 />
                                 <span className="text-xs text-slate-400 font-semibold">/ {maxMarks}</span>
                               </div>
@@ -718,7 +718,7 @@ export default function FacultyAssignmentsPage() {
                                       [sub._id]: { ...prev[sub._id], feedback: e.target.value },
                                     }))
                                 }
-                                className="w-full text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-hidden focus:border-[#23804A]"
+                                className="w-full text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-hidden focus:border-portal-primary"
                               />
                             </div>
 
@@ -727,7 +727,7 @@ export default function FacultyAssignmentsPage() {
                                 onClick={() => handleGradeSubmit(sub._id)}
                                 disabled={currentGrading.saving}
                                 className={`inline-flex items-center px-4 py-1.5 rounded-lg text-xs font-bold text-white transition-all shadow-2xs disabled:opacity-50 ${
-                                  currentGrading.success ? 'bg-emerald-600' : 'bg-[#23804A] hover:bg-[#1B6F41]'
+                                  currentGrading.success ? 'bg-emerald-600' : 'bg-portal-primary hover:bg-portal-secondary'
                                 }`}
                               >
                                 {currentGrading.saving ? (

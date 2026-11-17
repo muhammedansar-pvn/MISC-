@@ -59,4 +59,5 @@ export interface DashboardStats {
   institutions: number;
   faculty: number;
   students: number;
+  parent:number;
 }

@@ -37,7 +37,7 @@ const getRoleBadgeStyle = (role) => {
 const getAvatarBg = (role) => {
   switch (role?.toUpperCase()) {
     case 'ADMIN':
-      return 'bg-[#23804A] text-white';
+      return 'bg-portal-primary text-white';
     case 'INSTITUTION':
       return 'bg-green-600 text-white';
     case 'FACULTY':
@@ -62,7 +62,7 @@ export const UserCard = ({ user, onDetails, onEdit, onToggleStatus }) => {
   const isSuspended = user.status === 'SUSPENDED';
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E3EAE5] p-4.5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 w-full min-w-0 h-full">
+    <div className="bg-white rounded-2xl border border-portal-border p-4.5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 w-full min-w-0 h-full">
       {/* Header Info */}
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-2 min-w-0">
@@ -71,7 +71,7 @@ export const UserCard = ({ user, onDetails, onEdit, onToggleStatus }) => {
               {getInitials(user.name)}
             </div>
             <div className="min-w-0">
-              <h4 className="font-bold text-[#171D19] text-sm truncate leading-snug" title={user.name}>
+              <h4 className="font-bold text-portal-foreground text-sm truncate leading-snug" title={user.name}>
                 {user.name || 'Unassigned User'}
               </h4>
               <p className="text-xs text-slate-500 truncate" title={user.department}>
@@ -85,7 +85,7 @@ export const UserCard = ({ user, onDetails, onEdit, onToggleStatus }) => {
         </div>
 
         {/* Inner Detail Box */}
-        <div className="mt-4 bg-[#FBFCFB] border border-slate-200/70 rounded-xl p-3 space-y-2 text-xs min-w-0">
+        <div className="mt-4 bg-portal-page border border-slate-200/70 rounded-xl p-3 space-y-2 text-xs min-w-0">
           <div className="flex items-center justify-between gap-1">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">System Role</span>
             <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase border truncate ${getRoleBadgeStyle(user.role)}`}>

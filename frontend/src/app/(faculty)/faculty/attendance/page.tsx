@@ -635,18 +635,18 @@ function AttendanceMarkingContent() {
     return (
       <div className="space-y-6">
         <div className="flex items-center space-x-2 text-xs text-slate-500">
-          <Link href="/faculty" className="hover:text-[#2F7C7A] transition-colors">
+          <Link href="/faculty" className="hover:text-portal-secondary transition-colors">
             MISC Faculty
           </Link>
           <span>/</span>
-          <span className="text-[#132238] font-semibold">Student Attendance</span>
+          <span className="text-portal-foreground font-semibold">Student Attendance</span>
         </div>
 
         <div className="p-12 text-center bg-white rounded-2xl border border-slate-200/80 space-y-4 shadow-2xs">
-          <div className="w-16 h-16 rounded-2xl bg-teal-50 text-[#2F7C7A] flex items-center justify-center mx-auto border border-teal-100">
+          <div className="w-16 h-16 rounded-2xl bg-teal-50 text-portal-secondary flex items-center justify-center mx-auto border border-teal-100">
             <GraduationCap className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-bold font-serif text-[#132238]">
+          <h2 className="text-xl font-bold font-serif text-portal-foreground">
             No Teaching Allocations Found
           </h2>
           <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
@@ -656,7 +656,7 @@ function AttendanceMarkingContent() {
           <div className="pt-2">
             <Link
               href="/faculty"
-              className="inline-flex items-center text-xs font-semibold px-4 py-2.5 rounded-xl bg-[#2F7C7A] text-white hover:bg-[#256361] transition-all shadow-sm"
+              className="inline-flex items-center text-xs font-semibold px-4 py-2.5 rounded-xl bg-portal-secondary text-white hover:bg-portal-secondary transition-all shadow-sm"
             >
               <ArrowLeft className="w-4 h-4 mr-2" /> Return to Dashboard
             </Link>
@@ -672,14 +672,14 @@ function AttendanceMarkingContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/faculty" className="hover:text-[#2F7C7A] transition-colors font-medium">
+            <Link href="/faculty" className="hover:text-portal-secondary transition-colors font-medium">
               MISC Faculty Portal
             </Link>
             <span>/</span>
-            <span className="text-[#132238] font-semibold">Student Attendance</span>
+            <span className="text-portal-foreground font-semibold">Student Attendance</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#132238] tracking-tight flex items-center gap-2.5">
-            <CalendarCheck className="w-7 h-7 text-[#2F7C7A]" />
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground tracking-tight flex items-center gap-2.5">
+            <CalendarCheck className="w-7 h-7 text-portal-secondary" />
             Student Attendance
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -692,17 +692,17 @@ function AttendanceMarkingContent() {
           <button
             type="button"
             onClick={handleOpenHistory}
-            className="inline-flex items-center text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-[#2F7C7A] hover:border-[#2F7C7A]/40 shadow-2xs hover:bg-slate-50/80 transition-all"
+            className="inline-flex items-center text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-portal-secondary hover:border-portal-secondary/40 shadow-2xs hover:bg-slate-50/80 transition-all"
           >
-            <History className="w-3.5 h-3.5 mr-1.5 text-[#2F7C7A]" /> Attendance History
+            <History className="w-3.5 h-3.5 mr-1.5 text-portal-secondary" /> Attendance History
           </button>
 
           <Link
             href="/faculty/profile"
-            className="inline-flex items-center text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-[#2F7C7A] hover:border-[#2F7C7A]/40 shadow-2xs hover:bg-slate-50/80 transition-all"
+            className="inline-flex items-center text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-portal-secondary hover:border-portal-secondary/40 shadow-2xs hover:bg-slate-50/80 transition-all"
             title="View Faculty Profile"
           >
-            <div className="w-5 h-5 rounded-full bg-[#132238] text-white flex items-center justify-center text-[10px] font-bold mr-2">
+            <div className="w-5 h-5 rounded-full bg-portal-primary text-white flex items-center justify-center text-[10px] font-bold mr-2">
               {user?.name ? user.name.charAt(0).toUpperCase() : 'F'}
             </div>
             <span className="max-w-[130px] truncate">{user?.name || 'Faculty Profile'}</span>
@@ -716,12 +716,12 @@ function AttendanceMarkingContent() {
           {/* Class / Batch */}
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
-              <Building2 className="w-3.5 h-3.5 text-[#2F7C7A]" /> Class / Batch
+              <Building2 className="w-3.5 h-3.5 text-portal-secondary" /> Class / Batch
             </label>
             <select
               value={selectedClassId}
               onChange={(e) => handleClassChange(e.target.value)}
-              className="w-full text-xs font-semibold bg-[#F7FAFC] border border-slate-200 rounded-xl px-3 py-2.5 text-[#132238] focus:outline-hidden focus:border-[#2F7C7A] focus:bg-white transition-all cursor-pointer"
+              className="w-full text-xs font-semibold bg-portal-page border border-slate-200 rounded-xl px-3 py-2.5 text-portal-foreground focus:outline-hidden focus:border-portal-secondary focus:bg-white transition-all cursor-pointer"
             >
               {distinctClasses.map((cls) => (
                 <option key={cls._id} value={cls._id}>
@@ -734,12 +734,12 @@ function AttendanceMarkingContent() {
           {/* Subject */}
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5 text-[#2F7C7A]" /> Subject
+              <BookOpen className="w-3.5 h-3.5 text-portal-secondary" /> Subject
             </label>
             <select
               value={selectedSubjectId}
               onChange={(e) => setSelectedSubjectId(e.target.value)}
-              className="w-full text-xs font-semibold bg-[#F7FAFC] border border-slate-200 rounded-xl px-3 py-2.5 text-[#132238] focus:outline-hidden focus:border-[#2F7C7A] focus:bg-white transition-all cursor-pointer"
+              className="w-full text-xs font-semibold bg-portal-page border border-slate-200 rounded-xl px-3 py-2.5 text-portal-foreground focus:outline-hidden focus:border-portal-secondary focus:bg-white transition-all cursor-pointer"
             >
               {availableSubjects.map((sub: any) => (
                 <option key={sub._id} value={sub._id}>
@@ -752,26 +752,26 @@ function AttendanceMarkingContent() {
           {/* Date Picker */}
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-[#2F7C7A]" /> Date
+              <Calendar className="w-3.5 h-3.5 text-portal-secondary" /> Date
             </label>
             <input
               type="date"
               max={todayIso}
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="w-full text-xs font-medium bg-[#F7FAFC] border border-slate-200 rounded-xl px-3 py-2.5 text-[#132238] focus:outline-hidden focus:border-[#2F7C7A] focus:bg-white transition-all font-mono cursor-pointer"
+              className="w-full text-xs font-medium bg-portal-page border border-slate-200 rounded-xl px-3 py-2.5 text-portal-foreground focus:outline-hidden focus:border-portal-secondary focus:bg-white transition-all font-mono cursor-pointer"
             />
           </div>
 
           {/* Period Selector */}
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#2F7C7A]" /> Period
+              <Clock className="w-3.5 h-3.5 text-portal-secondary" /> Period
             </label>
             <select
               value={selectedPeriod}
               onChange={(e) => setSelectedPeriod(Number(e.target.value))}
-              className="w-full text-xs font-semibold bg-[#F7FAFC] border border-slate-200 rounded-xl px-3 py-2.5 text-[#132238] focus:outline-hidden focus:border-[#2F7C7A] focus:bg-white transition-all cursor-pointer"
+              className="w-full text-xs font-semibold bg-portal-page border border-slate-200 rounded-xl px-3 py-2.5 text-portal-foreground focus:outline-hidden focus:border-portal-secondary focus:bg-white transition-all cursor-pointer"
             >
               {[1, 2, 3, 4, 5, 6, 7].map((pNum) => (
                 <option key={pNum} value={pNum}>
@@ -829,7 +829,7 @@ function AttendanceMarkingContent() {
                   onClick={() => setSelectedPeriod(pNum)}
                   className={`py-2 px-1 text-center rounded-xl text-xs font-bold transition-all border ${
                     active
-                      ? 'bg-[#2F7C7A] text-white border-[#2F7C7A] shadow-xs'
+                      ? 'bg-portal-secondary text-white border-portal-secondary shadow-xs'
                       : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
                   }`}
                 >
@@ -848,7 +848,7 @@ function AttendanceMarkingContent() {
         <div className="lg:col-span-5 p-5 bg-white rounded-2xl border border-slate-200/80 shadow-2xs space-y-3.5">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <Info className="w-3.5 h-3.5 text-[#2F7C7A]" /> Class Information
+              <Info className="w-3.5 h-3.5 text-portal-secondary" /> Class Information
             </h2>
             <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-semibold border border-slate-200">
               MISC Academic
@@ -858,14 +858,14 @@ function AttendanceMarkingContent() {
           <div className="grid grid-cols-2 gap-y-3 gap-x-4 text-xs">
             <div>
               <span className="text-slate-400 block text-[11px]">Class</span>
-              <strong className="text-[#132238] font-bold text-sm truncate block">
+              <strong className="text-portal-foreground font-bold text-sm truncate block">
                 {currentClassName}
               </strong>
             </div>
 
             <div>
               <span className="text-slate-400 block text-[11px]">Subject</span>
-              <strong className="text-[#132238] font-bold text-sm truncate block">
+              <strong className="text-portal-foreground font-bold text-sm truncate block">
                 {currentSubjectName}
               </strong>
             </div>
@@ -895,7 +895,7 @@ function AttendanceMarkingContent() {
 
             <div>
               <span className="text-slate-400 block text-[11px]">Total Students</span>
-              <span className="text-[#2F7C7A] font-bold font-mono">
+              <span className="text-portal-secondary font-bold font-mono">
                 {students.length} Enrolled
               </span>
             </div>
@@ -906,11 +906,11 @@ function AttendanceMarkingContent() {
         <div className="lg:col-span-7 p-5 bg-white rounded-2xl border border-slate-200/80 shadow-2xs space-y-3.5">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5 text-[#2F7C7A]" /> Attendance Summary
+              <Users className="w-3.5 h-3.5 text-portal-secondary" /> Attendance Summary
             </h2>
             <div className="flex items-center gap-1.5 text-xs">
               <span className="text-slate-500 text-[11px]">Attendance Rate:</span>
-              <span className="font-mono font-bold text-sm text-[#2F7C7A]">
+              <span className="font-mono font-bold text-sm text-portal-secondary">
                 {attendancePercentage}%
               </span>
             </div>
@@ -923,7 +923,7 @@ function AttendanceMarkingContent() {
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                 Total
               </span>
-              <span className="text-lg font-bold font-mono text-[#132238] block mt-0.5">
+              <span className="text-lg font-bold font-mono text-portal-foreground block mt-0.5">
                 {students.length}
               </span>
             </div>
@@ -939,11 +939,11 @@ function AttendanceMarkingContent() {
             </div>
 
             {/* Late */}
-            <div className="p-2.5 rounded-xl bg-[#FFF1EF] border-[#E0533C]/40 text-center">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#801B0B] block">
+            <div className="p-2.5 rounded-xl bg-portal-danger-soft border-portal-danger/40 text-center">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-portal-danger block">
                 Late
               </span>
-              <span className="text-lg font-bold font-mono text-[#C93822] block mt-0.5">
+              <span className="text-lg font-bold font-mono text-portal-danger block mt-0.5">
                 {lateCount}
               </span>
             </div>
@@ -980,7 +980,7 @@ function AttendanceMarkingContent() {
                 title={`Present: ${presentCount}`}
               />
               <div
-                className="bg-[#E0533C] transition-all duration-300"
+                className="bg-portal-danger transition-all duration-300"
                 style={{
                   width: `${students.length > 0 ? (lateCount / students.length) * 100 : 0}%`,
                 }}
@@ -1022,7 +1022,7 @@ function AttendanceMarkingContent() {
         >
           <div className="flex items-center space-x-2.5">
             {feedback.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-[#2F7C7A] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-portal-secondary shrink-0" />
             ) : (
               <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
             )}
@@ -1045,7 +1045,7 @@ function AttendanceMarkingContent() {
           {/* Left: Section Title & Live Counts */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="flex items-center space-x-2">
-              <span className="font-mono font-bold text-xs uppercase tracking-wider text-[#132238] bg-slate-100 px-2.5 py-1 rounded-lg">
+              <span className="font-mono font-bold text-xs uppercase tracking-wider text-portal-foreground bg-slate-100 px-2.5 py-1 rounded-lg">
                 ROLL NUMBERS
               </span>
             </div>
@@ -1123,7 +1123,7 @@ function AttendanceMarkingContent() {
                 placeholder="Search Roll No..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="text-xs pl-8 pr-3 py-1.5 bg-[#F7FAFC] border border-slate-200 rounded-lg w-28 sm:w-36 focus:outline-hidden focus:border-[#2F7C7A] focus:bg-white transition-all font-mono"
+                className="text-xs pl-8 pr-3 py-1.5 bg-portal-page border border-slate-200 rounded-lg w-28 sm:w-36 focus:outline-hidden focus:border-portal-secondary focus:bg-white transition-all font-mono"
               />
             </div>
           </div>
@@ -1132,7 +1132,7 @@ function AttendanceMarkingContent() {
         {/* The Roll Number Grid */}
         {loadingRoster ? (
           <div className="py-12 text-center space-y-3">
-            <div className="w-6 h-6 border-2 border-[#2F7C7A] border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="w-6 h-6 border-2 border-portal-secondary border-t-transparent rounded-full animate-spin mx-auto" />
             <p className="text-xs text-slate-500">Loading class roll numbers...</p>
           </div>
         ) : students.length === 0 ? (
@@ -1209,7 +1209,7 @@ function AttendanceMarkingContent() {
                         setMobileModalStudent({ student, idx: actualIdx });
                       }}
                       title={`Student Info: ${studentName}`}
-                      className="w-4 h-4 rounded-full flex items-center justify-center text-slate-400 hover:text-[#2F7C7A] hover:bg-black/5 shrink-0 transition-colors"
+                      className="w-4 h-4 rounded-full flex items-center justify-center text-slate-400 hover:text-portal-secondary hover:bg-black/5 shrink-0 transition-colors"
                     >
                       <Info className="w-3 h-3" />
                     </span>
@@ -1297,7 +1297,7 @@ function AttendanceMarkingContent() {
               className={`inline-flex items-center justify-center px-6 py-2 rounded-xl text-xs font-bold text-white transition-all shadow-sm ${
                 submitting || students.length === 0 || isLockedByWindow
                   ? 'bg-slate-400 cursor-not-allowed'
-                  : 'bg-[#2F7C7A] hover:bg-[#256361] shadow-[#2F7C7A]/20'
+                  : 'bg-portal-secondary hover:bg-portal-secondary shadow-portal-secondary/20'
               }`}
             >
               {submitting ? (
@@ -1321,8 +1321,8 @@ function AttendanceMarkingContent() {
           <div className="bg-white w-full max-w-2xl rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh]">
             <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold font-serif text-[#132238] flex items-center gap-2">
-                  <History className="w-5 h-5 text-[#2F7C7A]" /> Faculty Attendance History
+                <h3 className="text-base font-bold font-serif text-portal-foreground flex items-center gap-2">
+                  <History className="w-5 h-5 text-portal-secondary" /> Faculty Attendance History
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Recent attendance sessions recorded under your faculty assignment
@@ -1340,7 +1340,7 @@ function AttendanceMarkingContent() {
             <div className="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1">
               {loadingHistory ? (
                 <div className="py-12 text-center space-y-2">
-                  <div className="w-6 h-6 border-2 border-[#2F7C7A] border-t-transparent rounded-full animate-spin mx-auto" />
+                  <div className="w-6 h-6 border-2 border-portal-secondary border-t-transparent rounded-full animate-spin mx-auto" />
                   <p className="text-xs text-slate-500">Loading attendance history logs...</p>
                 </div>
               ) : historyLogs.length === 0 ? (
@@ -1366,7 +1366,7 @@ function AttendanceMarkingContent() {
                       >
                         <div>
                           <div className="flex items-center space-x-2">
-                            <span className="font-mono font-bold text-xs text-[#132238]">
+                            <span className="font-mono font-bold text-xs text-portal-foreground">
                               {logDate}
                             </span>
                             <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-700 font-mono">
@@ -1381,7 +1381,7 @@ function AttendanceMarkingContent() {
                           <div className="text-xs text-slate-500 mt-1 flex items-center space-x-3">
                             <span>{log.studentsCount} Students Total</span>
                             <span>•</span>
-                            <span className="text-[#2F7C7A] font-semibold">
+                            <span className="text-portal-secondary font-semibold">
                               {log.presentCount} Present
                             </span>
                             <span>•</span>
@@ -1408,7 +1408,7 @@ function AttendanceMarkingContent() {
                             setSelectedPeriod(logPeriod);
                             setShowHistoryModal(false);
                           }}
-                          className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-50 text-[#2F7C7A] hover:bg-teal-100 border border-teal-200 transition-all self-start sm:self-auto cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-50 text-portal-secondary hover:bg-teal-100 border border-teal-200 transition-all self-start sm:self-auto cursor-pointer"
                         >
                           Load Session
                         </button>
@@ -1441,7 +1441,7 @@ function AttendanceMarkingContent() {
             top: `${hoveredStudent.y < 220 ? hoveredStudent.y + 55 : hoveredStudent.y - 12}px`,
             transform: hoveredStudent.y < 220 ? 'translate(-50%, 0)' : 'translate(-50%, -100%)',
           }}
-          className="z-50 pointer-events-none w-64 p-3.5 bg-[#132238] text-white rounded-xl shadow-2xl border border-slate-700/60 text-left font-sans animate-in fade-in zoom-in-95 duration-150"
+          className="z-50 pointer-events-none w-64 p-3.5 bg-portal-primary text-white rounded-xl shadow-2xl border border-slate-700/60 text-left font-sans animate-in fade-in zoom-in-95 duration-150"
         >
           {/* Header: Roll No & Today's Status */}
           <div className="flex items-center justify-between border-b border-slate-700/80 pb-2 mb-2">
@@ -1521,10 +1521,10 @@ function AttendanceMarkingContent() {
             {/* Header */}
             <div className="flex items-start justify-between border-b border-slate-100 pb-3">
               <div>
-                <span className="inline-block text-xs font-mono font-bold text-[#2F7C7A] bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200 mb-1">
+                <span className="inline-block text-xs font-mono font-bold text-portal-secondary bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200 mb-1">
                   Roll No: {getStudentDisplayRoll(mobileModalStudent.student, mobileModalStudent.idx)}
                 </span>
-                <h3 className="text-lg font-bold font-serif text-[#132238] leading-tight">
+                <h3 className="text-lg font-bold font-serif text-portal-foreground leading-tight">
                   {mobileModalStudent.student.nameEnglish ||
                     (mobileModalStudent.student.userId as any)?.name ||
                     'Student Candidate'}
@@ -1545,17 +1545,17 @@ function AttendanceMarkingContent() {
             </div>
 
             {/* Student Details Grid */}
-            <div className="grid grid-cols-2 gap-3 text-xs bg-[#F7FAFC] p-3 rounded-xl border border-slate-200/80">
+            <div className="grid grid-cols-2 gap-3 text-xs bg-portal-page p-3 rounded-xl border border-slate-200/80">
               <div>
                 <span className="text-slate-400 block text-[11px]">Student ID</span>
-                <strong className="text-[#132238] font-mono font-semibold">
+                <strong className="text-portal-foreground font-mono font-semibold">
                   {mobileModalStudent.student.registrationNumber ||
                     mobileModalStudent.student._id.slice(-6).toUpperCase()}
                 </strong>
               </div>
               <div>
                 <span className="text-slate-400 block text-[11px]">Class</span>
-                <strong className="text-[#132238] font-semibold truncate block">
+                <strong className="text-portal-foreground font-semibold truncate block">
                   {currentClassName}
                 </strong>
               </div>
@@ -1574,7 +1574,7 @@ function AttendanceMarkingContent() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-500 font-medium">Overall Attendance:</span>
-                    <span className="font-mono font-bold text-sm text-[#2F7C7A]">
+                    <span className="font-mono font-bold text-sm text-portal-secondary">
                       {stats.attendancePercentage}%
                     </span>
                   </div>

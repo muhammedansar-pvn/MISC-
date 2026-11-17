@@ -41,10 +41,10 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F7F8F5]">
+      <div className="misc-portal-theme min-h-screen flex items-center justify-center bg-portal-page text-portal-foreground">
         <div className="flex flex-col items-center space-y-4">
-          <div className="w-10 h-10 border-4 border-[#2F7C7A] border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-semibold text-[#132238]">Verifying session...</p>
+          <div className="w-10 h-10 border-4 border-portal-secondary border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm font-semibold text-portal-foreground">Verifying session...</p>
         </div>
       </div>
     );

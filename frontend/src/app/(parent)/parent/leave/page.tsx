@@ -272,13 +272,13 @@ export default function ParentLeavePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/parent" className="hover:text-[#23804A] transition-colors">
+            <Link href="/parent" className="hover:text-portal-primary transition-colors">
               Parent Portal
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Leave Applications</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Ward Leave Applications
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
@@ -290,7 +290,7 @@ export default function ParentLeavePage() {
           <button
             onClick={() => handleOpenModal()}
             disabled={students.length === 0}
-            className="inline-flex items-center px-4 py-2 rounded-lg bg-[#23804A] text-white hover:bg-[#1B6F41] font-semibold text-xs shadow-xs transition-all disabled:opacity-50"
+            className="inline-flex items-center px-4 py-2 rounded-lg bg-portal-primary text-white hover:bg-portal-secondary font-semibold text-xs shadow-xs transition-all disabled:opacity-50"
           >
             <Plus className="w-4 h-4 mr-1.5" />
             Apply Leave for Ward
@@ -299,11 +299,11 @@ export default function ParentLeavePage() {
           <button
             onClick={() => reloadLeaves(true)}
             disabled={loading || refreshing}
-            className="p-2 rounded-lg border border-[#E3EAE5] bg-white text-slate-600 hover:text-[#23804A] hover:bg-slate-50 shadow-2xs transition-all disabled:opacity-50"
+            className="p-2 rounded-lg border border-portal-border bg-white text-slate-600 hover:text-portal-primary hover:bg-slate-50 shadow-2xs transition-all disabled:opacity-50"
             title="Refresh records"
             aria-label="Refresh records"
           >
-            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-[#23804A]' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-portal-primary' : ''}`} />
           </button>
         </div>
       </div>
@@ -323,9 +323,9 @@ export default function ParentLeavePage() {
 
       {/* Ward Selector Bar */}
       {students.length > 0 && (
-        <div className="bg-white p-4 rounded-xl border border-[#E3EAE5] shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white p-4 rounded-xl border border-portal-border shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#23804A]/10 text-[#23804A] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-portal-primary/10 text-portal-primary flex items-center justify-center shrink-0">
               <GraduationCap className="w-5 h-5" />
             </div>
             <div>
@@ -336,7 +336,7 @@ export default function ParentLeavePage() {
                 <select
                   value={selectedStudentId}
                   onChange={(e) => setSelectedStudentId(e.target.value)}
-                  className="font-semibold text-sm text-[#171D19] bg-transparent border-0 focus:ring-0 p-0 cursor-pointer"
+                  className="font-semibold text-sm text-portal-foreground bg-transparent border-0 focus:ring-0 p-0 cursor-pointer"
                 >
                   <option value="ALL">All Linked Children ({students.length})</option>
                   {students.map((s) => (
@@ -372,7 +372,7 @@ export default function ParentLeavePage() {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-1">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Total Applications
@@ -381,13 +381,13 @@ export default function ParentLeavePage() {
               <CalendarDays className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl sm:text-3xl font-bold font-mono text-[#171D19]">
+          <p className="text-2xl sm:text-3xl font-bold font-mono text-portal-foreground">
             {loading ? '--' : totalCount}
           </p>
           <p className="text-xs text-slate-400">Submissions on record</p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-1">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Approved
@@ -402,7 +402,7 @@ export default function ParentLeavePage() {
           <p className="text-xs text-slate-400">Excused leave synced</p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-1">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Pending Review
@@ -417,7 +417,7 @@ export default function ParentLeavePage() {
           <p className="text-xs text-slate-400">Awaiting faculty action</p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-1">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Rejected
@@ -435,13 +435,13 @@ export default function ParentLeavePage() {
 
       {/* View Switcher Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        <div className="inline-flex rounded-xl border border-[#E3EAE5] bg-white p-1 shadow-2xs">
+        <div className="inline-flex rounded-xl border border-portal-border bg-white p-1 shadow-2xs">
           <button
             type="button"
             onClick={() => setViewMode('CALENDAR')}
             className={`inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               viewMode === 'CALENDAR'
-                ? 'bg-[#132238] text-white shadow-2xs'
+                ? 'bg-portal-primary text-white shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
@@ -453,7 +453,7 @@ export default function ParentLeavePage() {
             onClick={() => setViewMode('LIST')}
             className={`inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               viewMode === 'LIST'
-                ? 'bg-[#132238] text-white shadow-2xs'
+                ? 'bg-portal-primary text-white shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
@@ -482,12 +482,12 @@ export default function ParentLeavePage() {
         />
       ) : (
         /* Main List Section */
-        <div className="bg-white rounded-xl border border-[#E3EAE5] shadow-2xs overflow-hidden">
+        <div className="bg-white rounded-xl border border-portal-border shadow-2xs overflow-hidden">
         {/* Filter Controls */}
-        <div className="p-5 border-b border-[#E3EAE5] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-5 border-b border-portal-border flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 className="text-base font-bold text-[#171D19] flex items-center space-x-2">
-              <FileText className="w-4 h-4 text-[#23804A]" />
+            <h2 className="text-base font-bold text-portal-foreground flex items-center space-x-2">
+              <FileText className="w-4 h-4 text-portal-primary" />
               <span>Leave Application History</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -503,18 +503,18 @@ export default function ParentLeavePage() {
                 placeholder="Search reason or ward..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-[#E3EAE5] rounded-lg focus:outline-hidden focus:border-[#23804A] text-slate-800 placeholder-slate-400"
+                className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-portal-border rounded-lg focus:outline-hidden focus:border-portal-primary text-slate-800 placeholder-slate-400"
               />
             </div>
 
-            <div className="inline-flex rounded-lg border border-[#E3EAE5] bg-slate-50 p-0.5 text-xs">
+            <div className="inline-flex rounded-lg border border-portal-border bg-slate-50 p-0.5 text-xs">
               {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map((st) => (
                 <button
                   key={st}
                   onClick={() => setStatusFilter(st)}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all ${
                     statusFilter === st
-                      ? 'bg-white text-[#171D19] shadow-2xs'
+                      ? 'bg-white text-portal-foreground shadow-2xs'
                       : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
@@ -534,7 +534,7 @@ export default function ParentLeavePage() {
         {/* Content States */}
         {loading ? (
           <div className="p-12 text-center text-xs text-slate-400">
-            <div className="w-8 h-8 rounded-full border-2 border-[#23804A] border-t-transparent animate-spin mx-auto mb-3" />
+            <div className="w-8 h-8 rounded-full border-2 border-portal-primary border-t-transparent animate-spin mx-auto mb-3" />
             Loading leave applications...
           </div>
         ) : error ? (
@@ -546,7 +546,7 @@ export default function ParentLeavePage() {
             <p className="text-xs text-slate-500 max-w-md mx-auto">{error}</p>
             <button
               onClick={() => reloadLeaves(true)}
-              className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#23804A] text-white hover:bg-[#1B6F41] transition-all"
+              className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-portal-primary text-white hover:bg-portal-secondary transition-all"
             >
               Try Again
             </button>
@@ -612,7 +612,7 @@ export default function ParentLeavePage() {
                     <div className="text-right sm:shrink-0 text-xs text-slate-500 space-y-1">
                       {approverName && (
                         <p className="flex items-center justify-end gap-1 text-slate-700 font-medium">
-                          <UserCheck className="w-3.5 h-3.5 text-[#23804A]" />
+                          <UserCheck className="w-3.5 h-3.5 text-portal-primary" />
                           Reviewed by: <span className="font-bold">{approverName}</span>
                         </p>
                       )}
@@ -633,13 +633,13 @@ export default function ParentLeavePage() {
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-[#F8FAF9]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-portal-page">
               <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 rounded-lg bg-[#23804A]/10 text-[#23804A] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-portal-primary/10 text-portal-primary flex items-center justify-center">
                   <CalendarDays className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#171D19]">Apply Leave for Ward</h3>
+                  <h3 className="text-base font-bold text-portal-foreground">Apply Leave for Ward</h3>
                   <p className="text-[11px] text-slate-500">Submit official leave request on behalf of child</p>
                 </div>
               </div>
@@ -659,8 +659,8 @@ export default function ParentLeavePage() {
                 </div>
               )}
 
-              <div className="p-3 rounded-xl bg-[#F0F7F6] border border-[#2F7C7A]/20 text-[#132238] text-xs flex items-center space-x-2">
-                <AlertCircle className="w-4 h-4 text-[#2F7C7A] shrink-0" />
+              <div className="p-3 rounded-xl bg-portal-page border border-portal-secondary/20 text-portal-foreground text-xs flex items-center space-x-2">
+                <AlertCircle className="w-4 h-4 text-portal-secondary shrink-0" />
                 <span>Leave can only be requested from today onwards.</span>
               </div>
 
@@ -672,7 +672,7 @@ export default function ParentLeavePage() {
                   required
                   value={applyStudentId}
                   onChange={(e) => setApplyStudentId(e.target.value)}
-                  className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] text-slate-800 bg-white"
+                  className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary text-slate-800 bg-white"
                 >
                   {students.map((s) => (
                     <option key={s._id} value={s._id}>
@@ -698,7 +698,7 @@ export default function ParentLeavePage() {
                         setEndDate(e.target.value);
                       }
                     }}
-                    className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] text-slate-800"
+                    className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary text-slate-800"
                   />
                 </div>
 
@@ -712,7 +712,7 @@ export default function ParentLeavePage() {
                     min={startDate || todayStr}
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] text-slate-800"
+                    className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary text-slate-800"
                   />
                 </div>
               </div>
@@ -720,7 +720,7 @@ export default function ParentLeavePage() {
               {startDate && endDate && (
                 <div className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 flex items-center justify-between">
                   <span>Calculated Duration:</span>
-                  <span className="font-bold text-[#171D19]">{calculateDays(startDate, endDate)}</span>
+                  <span className="font-bold text-portal-foreground">{calculateDays(startDate, endDate)}</span>
                 </div>
               )}
 
@@ -731,7 +731,7 @@ export default function ParentLeavePage() {
                 <select
                   value={leaveType}
                   onChange={(e) => setLeaveType(e.target.value as LeaveType)}
-                  className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] text-slate-800 bg-white"
+                  className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary text-slate-800 bg-white"
                 >
                   <option value="CASUAL">Casual Leave</option>
                   <option value="MEDICAL">Medical Leave</option>
@@ -751,7 +751,7 @@ export default function ParentLeavePage() {
                   placeholder="Detail the genuine reason for the leave application..."
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] text-slate-800 resize-none"
+                  className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary text-slate-800 resize-none"
                 />
               </div>
 
@@ -766,7 +766,7 @@ export default function ParentLeavePage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center px-4 py-2 rounded-lg bg-[#23804A] text-white hover:bg-[#1B6F41] text-xs font-semibold shadow-xs disabled:opacity-50 transition-all"
+                  className="inline-flex items-center px-4 py-2 rounded-lg bg-portal-primary text-white hover:bg-portal-secondary text-xs font-semibold shadow-xs disabled:opacity-50 transition-all"
                 >
                   {submitting ? (
                     <>

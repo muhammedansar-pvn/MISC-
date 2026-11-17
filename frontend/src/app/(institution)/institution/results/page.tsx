@@ -86,13 +86,13 @@ export default function InstitutionResultsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/institution/dashboard" className="hover:text-[#2F7C7A] transition-colors">
+            <Link href="/institution/dashboard" className="hover:text-portal-secondary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Results</span>
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#132238]">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-portal-foreground">
             Institutional Examination Results
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -110,7 +110,7 @@ export default function InstitutionResultsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-xl border border-[#E2E8E0] shadow-2xs flex flex-col sm:flex-row items-center gap-3">
+      <div className="bg-white p-4 rounded-xl border border-portal-border shadow-2xs flex flex-col sm:flex-row items-center gap-3">
         <div className="relative flex-1 w-full">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -118,7 +118,7 @@ export default function InstitutionResultsPage() {
             placeholder="Search by candidate name or registration number..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-800"
+            className="w-full pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-800"
           />
         </div>
 
@@ -126,7 +126,7 @@ export default function InstitutionResultsPage() {
           <select
             value={selectedExamId}
             onChange={(e) => setSelectedExamId(e.target.value)}
-            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-700 w-full sm:w-44"
+            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-700 w-full sm:w-44"
           >
             <option value="">All Exams</option>
             {exams.map((ex) => (
@@ -139,7 +139,7 @@ export default function InstitutionResultsPage() {
           <select
             value={selectedClassId}
             onChange={(e) => setSelectedClassId(e.target.value)}
-            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-700 w-full sm:w-36"
+            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-700 w-full sm:w-36"
           >
             <option value="">All Classes</option>
             {classes.map((cls) => (
@@ -152,7 +152,7 @@ export default function InstitutionResultsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-700 w-full sm:w-28"
+            className="px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-700 w-full sm:w-28"
           >
             <option value="ALL">All Status</option>
             <option value="PASSED">PASSED</option>
@@ -162,7 +162,7 @@ export default function InstitutionResultsPage() {
       </div>
 
       {/* Results Data Table */}
-      <div className="bg-white rounded-xl border border-[#E2E8E0] shadow-2xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-portal-border shadow-2xs overflow-hidden">
         {loading ? (
           <div className="p-8 space-y-3">
             {[1, 2, 3, 4].map((i) => (
@@ -182,7 +182,7 @@ export default function InstitutionResultsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F7F8F5] border-b border-[#E2E8E0] text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+              <thead className="bg-portal-page border-b border-portal-border text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="p-4">Candidate Name</th>
                   <th className="p-4">Reg Number</th>
@@ -221,7 +221,7 @@ export default function InstitutionResultsPage() {
                       <td className="p-4 font-mono font-bold text-slate-800">
                         {res.percentage ? `${res.percentage}%` : '—'}
                       </td>
-                      <td className="p-4 font-mono font-bold text-[#2F7C7A]">
+                      <td className="p-4 font-mono font-bold text-portal-secondary">
                         {res.grade || (res as any).overallGrade || '—'}
                       </td>
                       <td className="p-4">
@@ -238,7 +238,7 @@ export default function InstitutionResultsPage() {
                       <td className="p-4 text-right">
                         <button
                           onClick={() => setViewResult(res)}
-                          className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 hover:text-[#2F7C7A] transition-colors cursor-pointer"
+                          className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 hover:text-portal-secondary transition-colors cursor-pointer"
                           title="View Breakdown"
                         >
                           <Eye className="w-4 h-4" />
@@ -259,8 +259,8 @@ export default function InstitutionResultsPage() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center space-x-2">
-                <Award className="w-5 h-5 text-[#2F7C7A]" />
-                <h3 className="font-bold text-sm text-[#132238]">Candidate Examination Result</h3>
+                <Award className="w-5 h-5 text-portal-secondary" />
+                <h3 className="font-bold text-sm text-portal-foreground">Candidate Examination Result</h3>
               </div>
               <button
                 onClick={() => setViewResult(null)}
@@ -286,18 +286,18 @@ export default function InstitutionResultsPage() {
               </div>
               <div>
                 <span className="text-slate-400 uppercase text-[10px] font-semibold block">Grade Conferred</span>
-                <p className="font-mono font-bold text-[#132238] text-sm mt-0.5">{viewResult.grade || (viewResult as any).overallGrade || 'PASS'}</p>
+                <p className="font-mono font-bold text-portal-foreground text-sm mt-0.5">{viewResult.grade || (viewResult as any).overallGrade || 'PASS'}</p>
               </div>
             </div>
 
             {/* Subject Paper Breakdown */}
             <div>
-              <h4 className="font-bold text-xs text-[#132238] uppercase tracking-wider mb-2">
+              <h4 className="font-bold text-xs text-portal-foreground uppercase tracking-wider mb-2">
                 Subject Paper Breakdown
               </h4>
               <div className="border border-slate-200 rounded-xl overflow-hidden">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#F7F8F5] border-b border-slate-200 text-slate-600 text-[10px] uppercase">
+                  <thead className="bg-portal-page border-b border-slate-200 text-slate-600 text-[10px] uppercase">
                     <tr>
                       <th className="p-3">Subject</th>
                       <th className="p-3">Marks</th>
@@ -314,7 +314,7 @@ export default function InstitutionResultsPage() {
                           </td>
                           <td className="p-3 font-mono font-bold text-slate-900">{sub.marksObtained}</td>
                           <td className="p-3 font-mono text-slate-500">{sub.maxMarks}</td>
-                          <td className="p-3 font-mono font-bold text-[#2F7C7A]">{sub.grade || '—'}</td>
+                          <td className="p-3 font-mono font-bold text-portal-secondary">{sub.grade || '—'}</td>
                         </tr>
                       ))
                     ) : (

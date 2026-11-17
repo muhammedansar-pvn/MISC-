@@ -199,13 +199,13 @@ function FacultyDisciplineContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/faculty" className="hover:text-[#23804A] transition-colors">
+            <Link href="/faculty" className="hover:text-portal-primary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Discipline & Conduct</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Discipline & Conduct Management
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -215,7 +215,7 @@ function FacultyDisciplineContent() {
 
         <Link
           href="/faculty"
-          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-[#23804A] px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
+          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-portal-primary px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
         >
           <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Dashboard
         </Link>
@@ -236,7 +236,7 @@ function FacultyDisciplineContent() {
       )}
 
       {/* Cohort & Student Selection */}
-      <div className="p-5 bg-white rounded-xl border border-[#E3EAE5] shadow-2xs grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="p-5 bg-white rounded-xl border border-portal-border shadow-2xs grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-bold text-slate-600 mb-1.5 uppercase tracking-wider">
             Assigned Class
@@ -244,7 +244,7 @@ function FacultyDisciplineContent() {
           <select
             value={selectedClassId}
             onChange={(e) => setSelectedClassId(e.target.value)}
-            className="w-full py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] bg-white font-medium text-slate-800"
+            className="w-full py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary bg-white font-medium text-slate-800"
           >
             {classes.map((c) => (
               <option key={c._id || c.classId?._id} value={c.classId?._id || c._id}>
@@ -261,7 +261,7 @@ function FacultyDisciplineContent() {
           <select
             value={selectedStudentId}
             onChange={(e) => setSelectedStudentId(e.target.value)}
-            className="w-full py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] bg-white font-medium text-slate-800"
+            className="w-full py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary bg-white font-medium text-slate-800"
           >
             {students.length === 0 ? (
               <option value="">No enrolled students in class</option>
@@ -281,8 +281,8 @@ function FacultyDisciplineContent() {
           {/* Incident Entry Form */}
           <div className="lg:col-span-1">
             <form onSubmit={handleRecordIncident} className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-4">
-              <h3 className="font-bold text-sm text-[#171D19] flex items-center space-x-1.5 border-b border-slate-100 pb-2.5">
-                <Plus className="w-4 h-4 text-[#23804A]" />
+              <h3 className="font-bold text-sm text-portal-foreground flex items-center space-x-1.5 border-b border-slate-100 pb-2.5">
+                <Plus className="w-4 h-4 text-portal-primary" />
                 <span>Log Disciplinary Incident</span>
               </h3>
 
@@ -344,7 +344,7 @@ function FacultyDisciplineContent() {
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Describe the incident objectively..."
                   required
-                  className="w-full p-2.5 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A]"
+                  className="w-full p-2.5 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary"
                 />
               </div>
 
@@ -362,7 +362,7 @@ function FacultyDisciplineContent() {
               <button
                 type="submit"
                 disabled={saving || !description.trim()}
-                className="w-full py-2.5 px-4 text-xs font-bold text-white bg-[#23804A] hover:bg-[#1B6F41] rounded-lg shadow-2xs transition-colors flex items-center justify-center space-x-1.5 disabled:opacity-50"
+                className="w-full py-2.5 px-4 text-xs font-bold text-white bg-portal-primary hover:bg-portal-secondary rounded-lg shadow-2xs transition-colors flex items-center justify-center space-x-1.5 disabled:opacity-50"
               >
                 <ShieldAlert className="w-3.5 h-3.5" />
                 <span>{saving ? 'Recording...' : 'Submit Incident Report'}</span>
@@ -380,7 +380,7 @@ function FacultyDisciplineContent() {
             </div>
 
             {records.length === 0 ? (
-              <div className="p-12 text-center bg-white rounded-xl border border-[#E3EAE5] space-y-2">
+              <div className="p-12 text-center bg-white rounded-xl border border-portal-border space-y-2">
                 <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto" />
                 <p className="text-xs font-bold text-slate-700">Clean Conduct Record</p>
                 <p className="text-xs text-slate-400">No disciplinary incidents logged for this student.</p>
@@ -452,7 +452,7 @@ function FacultyDisciplineContent() {
                           <button
                             type="button"
                             onClick={() => handleResolve(r._id)}
-                            className="px-3 py-1.5 bg-[#23804A] hover:bg-[#1B6F41] text-white text-xs font-bold rounded"
+                            className="px-3 py-1.5 bg-portal-primary hover:bg-portal-secondary text-white text-xs font-bold rounded"
                           >
                             Confirm
                           </button>

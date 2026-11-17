@@ -517,6 +517,7 @@ const getDashboardStats = async () => {
           institutions: [{ $match: { role: "INSTITUTION" } }, { $count: "count" }],
           students: [{ $match: { role: "STUDENT" } }, { $count: "count" }],
           faculty: [{ $match: { role: "FACULTY" } }, { $count: "count" }],
+          
         },
       },
     ]),

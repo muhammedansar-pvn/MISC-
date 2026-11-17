@@ -2,7 +2,6 @@ const crypto = require("crypto");
 const Payment = require("./payment.model");
 const EventRegistration = require("../events/event-registration.model");
 const ExamRegistration = require("../exams/exam-registration.model");
-const env = require("../../config/env");
 const notificationService = require("../notifications/notification.service");
 
 /**
@@ -140,16 +139,16 @@ const createExamPaymentOrder = async ({ examRegistrationId }, reqUser) => {
     .slice(0, 40);
 
   // 6. Attempt Razorpay Order Creation via official REST API
-  if (env.NODE_ENV === "production" && (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET)) {
+  if (process.env.NODE_ENV === "production" && (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET)) {
     const error = new Error("Payment gateway configuration missing: RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET must be configured in production");
     error.statusCode = 500;
     throw error;
   }
 
   let gatewayOrderId = null;
-  if (env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET) {
+  if (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET) {
     try {
-      const basicAuth = Buffer.from(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`).toString("base64");
+      const basicAuth = Buffer.from(`${process.env.RAZORPAY_KEY_ID}:${process.env.RAZORPAY_KEY_SECRET}`).toString("base64");
       const rzpRes = await fetch("https://api.razorpay.com/v1/orders", {
         method: "POST",
         headers: {
@@ -179,7 +178,7 @@ const createExamPaymentOrder = async ({ examRegistrationId }, reqUser) => {
   }
 
   if (!gatewayOrderId) {
-    if (env.NODE_ENV === "production") {
+    if (process.env.NODE_ENV === "production") {
       const error = new Error("Payment gateway unavailable: Failed to initialize order with Razorpay");
       error.statusCode = 502;
       throw error;
@@ -217,7 +216,7 @@ const createExamPaymentOrder = async ({ examRegistrationId }, reqUser) => {
     gatewayOrderId,
     transactionId: payment.transactionId,
     paymentId: payment._id,
-    keyId: env.RAZORPAY_KEY_ID || "",
+    keyId: process.env.RAZORPAY_KEY_ID || "",
     amount: feeAmount,
     amountInPaise,
     currency: "INR",
@@ -276,7 +275,7 @@ const createPaymentRecord = async (paymentData) => {
  * Verifies Razorpay HMAC-SHA256 signature
  */
 const verifyRazorpaySignature = ({ orderId, paymentId, signature }) => {
-  if (!env.RAZORPAY_KEY_SECRET) {
+  if (!process.env.RAZORPAY_KEY_SECRET) {
     const error = new Error("Payment gateway configuration missing: RAZORPAY_KEY_SECRET is required on the server");
     error.statusCode = 500;
     throw error;
@@ -290,7 +289,7 @@ const verifyRazorpaySignature = ({ orderId, paymentId, signature }) => {
 
   const payload = `${orderId}|${paymentId}`;
   const expectedSignature = crypto
-    .createHmac("sha256", env.RAZORPAY_KEY_SECRET)
+    .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
     .update(payload)
     .digest("hex");
 
@@ -427,7 +426,7 @@ const verifyAndProcessPayment = async (data, reqUser) => {
     payment.gatewayPaymentId = paymentId;
     payment.paymentMethod = "RAZORPAY";
   } else if (activeGateway === "STRIPE") {
-    if (!env.STRIPE_SECRET_KEY) {
+    if (!process.env.STRIPE_SECRET_KEY) {
       const error = new Error("Payment gateway configuration missing: STRIPE_SECRET_KEY is required on the server");
       error.statusCode = 500;
       throw error;
@@ -464,7 +463,7 @@ const verifyAndProcessPayment = async (data, reqUser) => {
  * Production-Safe Razorpay Webhook Handler
  */
 const processRazorpayWebhook = async (rawBody, signature) => {
-  const webhookSecret = env.RAZORPAY_WEBHOOK_SECRET || (env.NODE_ENV === "production" ? null : env.RAZORPAY_KEY_SECRET);
+  const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || (process.env.NODE_ENV === "production" ? null : process.env.RAZORPAY_KEY_SECRET);
   if (!webhookSecret) {
     const error = new Error("Payment webhook secret (RAZORPAY_WEBHOOK_SECRET) is not configured on the server");
     error.statusCode = 500;

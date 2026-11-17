@@ -1,11 +1,41 @@
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
+
+// Validate required startup environment
+const validateStartupEnvironment = () => {
+  if (!process.env.NODE_ENV || !process.env.NODE_ENV.trim()) {
+    throw new Error("FATAL: NODE_ENV is not set. It must be explicitly set to 'production', 'development', or 'test'.");
+  }
+
+  const validEnvs = ["production", "development", "test"];
+  if (!validEnvs.includes(process.env.NODE_ENV.trim())) {
+    throw new Error(`FATAL: Invalid NODE_ENV: '${process.env.NODE_ENV}'. Must be one of: ${validEnvs.join(", ")}`);
+  }
+
+  const portVal = parseInt(process.env.PORT || "5000", 10);
+  if (isNaN(portVal) || portVal <= 0 || portVal > 65535) {
+    throw new Error(`FATAL: PORT must be a valid port number between 1 and 65535. Received: '${process.env.PORT}'`);
+  }
+
+  if (process.env.NODE_ENV === "production") {
+    if (!process.env.JWT_SECRET || process.env.JWT_SECRET.trim().length < 32) {
+      throw new Error("FATAL: JWT_SECRET must be set to a secure string of at least 32 characters in production.");
+    }
+    if (!process.env.MONGODB_URI || process.env.MONGODB_URI.trim() === "") {
+      throw new Error("FATAL: MONGODB_URI must be explicitly set in production.");
+    }
+  }
+};
+
+validateStartupEnvironment();
+
 const http = require("http");
 const mongoose = require("mongoose");
-const env = require("./config/env");
 const connectDB = require("./config/db");
 const app = require("./app");
 const { initSocketServer, closeSocketServer } = require("./socket");
 
-const PORT = env.PORT || 5000;
+const PORT = parseInt(process.env.PORT || "5000", 10);
 
 connectDB();
 
@@ -15,7 +45,7 @@ const httpServer = http.createServer(app);
 initSocketServer(httpServer);
 
 const server = httpServer.listen(PORT, () => {
-  console.log(`MISC Backend Server running in ${env.NODE_ENV} mode on port ${PORT}`);
+  console.log(`MISC Backend Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
 });
 
 server.on("error", (error) => {

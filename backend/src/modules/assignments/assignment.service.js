@@ -427,7 +427,7 @@ exports.gradeSubmission = async (assignmentId, submissionId, gradeData, user) =>
         status: 403,
       };
     }
-  } else if (["ADMIN", "PRINCIPAL", "HOD"].includes(user.role)) {
+  } else if (["ADMIN", "PRINCIPAL"].includes(user.role)) {
     facultyProfileId = await resolveFacultyProfileId(user.userId || user.id);
   }
 

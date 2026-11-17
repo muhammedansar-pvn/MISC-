@@ -1,5 +1,4 @@
 const crypto = require("crypto");
-const env = require("../../config/env");
 const User = require("../users/user.model");
 const AccountSetupToken = require("./account-setup-token.model");
 const PasswordResetToken = require("./password-reset-token.model");
@@ -312,8 +311,9 @@ const login = async (req, res) => {
     }
 
     // For ADMIN accounts without an explicit email in DB, fallback to environment-configured email if present
-    if (user.role === "ADMIN" && !user.email && (env.ADMIN_EMAIL || env.SMTP_USER)) {
-      user.email = env.ADMIN_EMAIL || env.SMTP_USER;
+    const configuredAdminEmail = process.env.ADMIN_EMAIL ? process.env.ADMIN_EMAIL.toLowerCase().trim() : "";
+    if (user.role === "ADMIN" && !user.email && (configuredAdminEmail || process.env.SMTP_USER)) {
+      user.email = configuredAdminEmail || process.env.SMTP_USER;
       user.emailVerified = true;
       await user.save().catch((err) => console.error("Non-fatal error updating admin email:", err.message));
     }

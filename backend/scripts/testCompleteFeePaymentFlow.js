@@ -2,7 +2,8 @@ process.env.NODE_ENV = "test";
 const mongoose = require("mongoose");
 const http = require("http");
 const crypto = require("crypto");
-const env = require("../src/config/env");
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 const app = require("../src/app");
 const User = require("../src/modules/users/user.model");
 const StudentProfile = require("../src/modules/students/student.model");
@@ -19,7 +20,7 @@ async function runTestFlow() {
   console.log("SANAVIYYA COMPLETE FEE PAYMENT SYSTEM END-TO-END TEST SUITE");
   console.log("==================================================================");
 
-  await mongoose.connect(env.MONGODB_URI);
+  await mongoose.connect((process.env.MONGODB_URI || "mongodb://localhost:27017/misc"));
   console.log("[1/4] Connected to MongoDB.");
 
   const server = http.createServer(app);
@@ -343,7 +344,7 @@ async function runTestFlow() {
     // Generate valid and invalid HMAC signatures for activeStudentOrderId
     const validPaymentId = `pay_test_${timestamp}`;
     const validSignature = crypto
-      .createHmac("sha256", env.RAZORPAY_KEY_SECRET)
+      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
       .update(`${activeStudentOrderId}|${validPaymentId}`)
       .digest("hex");
 
@@ -443,7 +444,7 @@ async function runTestFlow() {
     const payment2Id = orderRes2.body.data.paymentId;
     cleanup.payments.push(payment2Id);
 
-    const webhookSecret = env.RAZORPAY_WEBHOOK_SECRET || env.RAZORPAY_KEY_SECRET;
+    const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || process.env.RAZORPAY_KEY_SECRET;
     const webhookPaymentId = `pay_hook_${timestamp}`;
 
     const webhookPayloadObj = {

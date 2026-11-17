@@ -219,7 +219,7 @@ export default function StudentExamRegistrationPage() {
           contact: profile?.emergencyContactNumber || (profile?.userId as any)?.mobile || '',
         },
         theme: {
-          color: '#23804A',
+          color: 'var(--portal-primary)',
         },
         handler: async (response: any) => {
           try {
@@ -307,17 +307,17 @@ export default function StudentExamRegistrationPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/student" className="hover:text-[#23804A] transition-colors">
+            <Link href="/student" className="hover:text-portal-primary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
-            <Link href="/student/examinations" className="hover:text-[#23804A] transition-colors">
+            <Link href="/student/examinations" className="hover:text-portal-primary transition-colors">
               Examinations
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Exam Registration</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Examination Registration & Enrolment
           </h1>
           <p className="text-sm text-slate-600 mt-1 max-w-2xl">
@@ -330,11 +330,11 @@ export default function StudentExamRegistrationPage() {
             href="/student/examinations/registrations"
             className="inline-flex items-center text-xs font-semibold text-slate-700 hover:text-slate-900 px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 transition-all shadow-2xs"
           >
-            <FileCheck className="w-3.5 h-3.5 mr-1.5 text-[#23804A]" /> Hall Tickets & Status
+            <FileCheck className="w-3.5 h-3.5 mr-1.5 text-portal-primary" /> Hall Tickets & Status
           </Link>
           <Link
             href="/student/examinations"
-            className="inline-flex items-center text-xs font-semibold text-white px-3.5 py-2 rounded-lg bg-[#23804A] hover:bg-[#1B6F41] transition-all shadow-2xs"
+            className="inline-flex items-center text-xs font-semibold text-white px-3.5 py-2 rounded-lg bg-portal-primary hover:bg-portal-secondary transition-all shadow-2xs"
           >
             <Calendar className="w-3.5 h-3.5 mr-1.5" /> Exam Schedules
           </Link>
@@ -346,7 +346,7 @@ export default function StudentExamRegistrationPage() {
         <div className="bg-gradient-to-r from-emerald-50/60 via-slate-50 to-emerald-50/40 border border-emerald-900/10 rounded-2xl p-5 shadow-2xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-start sm:items-center space-x-3.5">
-              <div className="w-12 h-12 rounded-xl bg-white border border-emerald-900/10 flex items-center justify-center text-[#23804A] shadow-2xs shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-white border border-emerald-900/10 flex items-center justify-center text-portal-primary shadow-2xs shrink-0">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
@@ -389,7 +389,7 @@ export default function StudentExamRegistrationPage() {
               <div className="h-8 w-px bg-slate-200" />
               <div className="text-left md:text-right text-xs">
                 <span className="text-slate-500 block">Enrolled Exams</span>
-                <span className="text-base font-bold text-[#23804A]">{registeredExamsCount}</span>
+                <span className="text-base font-bold text-portal-primary">{registeredExamsCount}</span>
               </div>
             </div>
           </div>
@@ -400,7 +400,7 @@ export default function StudentExamRegistrationPage() {
       {registrationSuccess && (
         <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex items-start justify-between shadow-2xs">
           <div className="flex items-start space-x-3.5">
-            <CheckCircle2 className="w-5 h-5 text-[#23804A] mt-0.5 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-portal-primary mt-0.5 shrink-0" />
             <div>
               <h4 className="font-semibold text-emerald-950 text-sm">
                 Enrolment Confirmed for {registrationSuccess.examTitle}
@@ -416,7 +416,7 @@ export default function StudentExamRegistrationPage() {
                 {registrationSuccess.isPaid ? (
                   <Link
                     href="/student/examinations/registrations"
-                    className="inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#23804A] text-white hover:bg-[#1B6F41] transition-all"
+                    className="inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-lg bg-portal-primary text-white hover:bg-portal-secondary transition-all"
                   >
                     <FileCheck className="w-3.5 h-3.5 mr-1.5" /> View & Print Hall Ticket
                   </Link>
@@ -426,7 +426,7 @@ export default function StudentExamRegistrationPage() {
                       const ex = exams.find((e) => e.registration?._id === registrationSuccess.registrationId);
                       if (ex) handleInitiatePayment(ex);
                     }}
-                    className="inline-flex items-center text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#23804A] text-white hover:bg-[#1B6F41] transition-all"
+                    className="inline-flex items-center text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-portal-primary text-white hover:bg-portal-secondary transition-all"
                   >
                     <CreditCard className="w-3.5 h-3.5 mr-1.5" /> Pay Exam Fee ₹{registrationSuccess.fee} Now
                   </button>
@@ -452,8 +452,8 @@ export default function StudentExamRegistrationPage() {
       {/* Available Examinations Section */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold font-serif text-[#171D19] flex items-center gap-2">
-            <ClipboardList className="w-5 h-5 text-[#23804A]" />
+          <h2 className="text-lg font-bold font-serif text-portal-foreground flex items-center gap-2">
+            <ClipboardList className="w-5 h-5 text-portal-primary" />
             Examinations Configured for Your Enrolment
           </h2>
           <button
@@ -478,7 +478,7 @@ export default function StudentExamRegistrationPage() {
             <div className="mt-5">
               <Link
                 href="/student/examinations"
-                className="inline-flex items-center text-xs font-semibold text-[#23804A] hover:underline"
+                className="inline-flex items-center text-xs font-semibold text-portal-primary hover:underline"
               >
                 View General Examination Timetables <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Link>
@@ -504,7 +504,7 @@ export default function StudentExamRegistrationPage() {
                         ? 'border-emerald-300 shadow-2xs'
                         : 'border-amber-300 shadow-2xs'
                       : exam.isRegistrationOpen
-                      ? 'border-slate-200 hover:border-[#23804A]/40 shadow-2xs'
+                      ? 'border-slate-200 hover:border-portal-primary/40 shadow-2xs'
                       : 'border-slate-200 opacity-90'
                   }`}
                 >
@@ -549,7 +549,7 @@ export default function StudentExamRegistrationPage() {
                           )}
                         </div>
 
-                        <h3 className="text-lg sm:text-xl font-bold font-serif text-[#171D19]">
+                        <h3 className="text-lg sm:text-xl font-bold font-serif text-portal-foreground">
                           {exam.title || exam.name}
                         </h3>
 
@@ -631,7 +631,7 @@ export default function StudentExamRegistrationPage() {
                         {!isRegistered && exam.isRegistrationOpen && (
                           <button
                             onClick={() => setConfirmModalExam(exam)}
-                            className="inline-flex items-center justify-center text-xs font-semibold text-white px-5 py-2.5 rounded-xl bg-[#23804A] hover:bg-[#1B6F41] transition-all shadow-2xs hover:shadow-sm"
+                            className="inline-flex items-center justify-center text-xs font-semibold text-white px-5 py-2.5 rounded-xl bg-portal-primary hover:bg-portal-secondary transition-all shadow-2xs hover:shadow-sm"
                           >
                             <ClipboardList className="w-4 h-4 mr-1.5" /> Register Now
                           </button>
@@ -643,7 +643,7 @@ export default function StudentExamRegistrationPage() {
                             <button
                               onClick={() => handleInitiatePayment(exam)}
                               disabled={isPaying}
-                              className="inline-flex items-center justify-center text-xs font-semibold text-white px-5 py-2.5 rounded-xl bg-[#23804A] hover:bg-[#1B6F41] transition-all shadow-2xs hover:shadow-sm disabled:opacity-60"
+                              className="inline-flex items-center justify-center text-xs font-semibold text-white px-5 py-2.5 rounded-xl bg-portal-primary hover:bg-portal-secondary transition-all shadow-2xs hover:shadow-sm disabled:opacity-60"
                             >
                               <CreditCard className="w-4 h-4 mr-1.5" />
                               {isPaying ? 'Processing...' : `Pay Exam Fee ₹${exam.fee}`}
@@ -731,7 +731,7 @@ export default function StudentExamRegistrationPage() {
                     <div className="bg-slate-50/70 border-t border-slate-100 p-5 sm:p-6">
                       <div className="flex items-center justify-between mb-3">
                         <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                          <BookOpen className="w-3.5 h-3.5 text-[#23804A]" />
+                          <BookOpen className="w-3.5 h-3.5 text-portal-primary" />
                           Scheduled Papers & Timings for Your Class
                         </h4>
                         <span className="text-xs text-slate-500">
@@ -795,7 +795,7 @@ export default function StudentExamRegistrationPage() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-100 space-y-5">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-bold tracking-wider uppercase text-[#23804A] bg-emerald-50 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold tracking-wider uppercase text-portal-primary bg-emerald-50 px-2 py-0.5 rounded">
                   Examination Enrolment
                 </span>
                 <h3 className="text-lg font-bold font-serif text-slate-900 mt-1">
@@ -843,7 +843,7 @@ export default function StudentExamRegistrationPage() {
               </div>
               <div className="flex justify-between py-1">
                 <span className="text-slate-700 font-bold">Examination Fee:</span>
-                <span className="font-bold text-base text-[#23804A]">
+                <span className="font-bold text-base text-portal-primary">
                   {(confirmModalExam.fee || 0) > 0 ? `₹${confirmModalExam.fee}` : 'Free (₹0)'}
                 </span>
               </div>
@@ -869,7 +869,7 @@ export default function StudentExamRegistrationPage() {
                 type="button"
                 onClick={handleConfirmRegistration}
                 disabled={registering}
-                className="px-5 py-2 text-xs font-semibold text-white bg-[#23804A] hover:bg-[#1B6F41] rounded-xl transition-all shadow-2xs hover:shadow-sm disabled:opacity-60 flex items-center gap-1.5"
+                className="px-5 py-2 text-xs font-semibold text-white bg-portal-primary hover:bg-portal-secondary rounded-xl transition-all shadow-2xs hover:shadow-sm disabled:opacity-60 flex items-center gap-1.5"
               >
                 {registering ? (
                   <>

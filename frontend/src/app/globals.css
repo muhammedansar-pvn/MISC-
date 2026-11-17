@@ -6,74 +6,112 @@
 @source "./";
 
 @theme {
-  --font-serif: 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-arabic: 'Noto Naskh Arabic', serif;
+  --font-serif: var(--font-editorial-serif), 'Playfair Display', Georgia, serif;
+  --font-display: var(--font-editorial-serif), 'Playfair Display', Georgia, serif;
+  --font-heading: var(--font-editorial-serif), 'Playfair Display', Georgia, serif;
+  --font-sans: var(--font-sans), 'Inter', system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-arabic), 'Amiri', 'Noto Naskh Arabic', serif;
+
+  /* MISC Official Brand Identity */
+  --color-misc-navy: #132238;
+  --color-misc-navy-dark: #0C1624;
+  --color-misc-navy-light: #1C3354;
+  --color-misc-teal: #2F7C7A;
+  --color-misc-teal-light: #3D9E9B;
+  --color-misc-teal-dark: #235D5C;
+  --color-misc-gold: #C5A059;
+  --color-misc-gold-light: #DFC488;
+  --color-misc-cream: #F9FAF8;
+  --color-misc-sand: #F0EDE6;
+  --color-misc-border: #E2E8F0;
+  --color-misc-slate: #0F172A;
+  --color-misc-muted: #64748B;
+
+  /* Modern Scholarly Heritage Palette (Legacy & Portal Fallbacks) */
+  --color-brand: #2F7C7A;
+  --color-navy: #132238;
+  --color-mist: #F0F6F6;
+  --color-white: #FFFFFF;
+  --color-ink: #0F172A;
+  --color-accent: #C5A059;
 
   /* Official Markaz Sanaviyya Palette */
-  --color-brand-light-blue: #EAF5FF;
+  --color-brand-light-blue: #8EC5F0;
   --color-brand-white: #FFFFFF;
-  --color-brand-blue: #3182CE;
-  --color-brand-academic: #173B65;
-  --color-brand-soft-blue: #F5FAFF;
-  --color-brand-text: #243447;
+  --color-brand-blue: #2F7C7A;
+  --color-brand-academic: #132238;
+  --color-brand-soft-blue: #F0F6F6;
+  --color-brand-text: #0F172A;
   --color-brand-secondary: #64748B;
-  --color-brand-border: #DCE8F3;
+  --color-brand-border: #E2E8F0;
 
   /* Backward compatibility aliases */
-  --color-misc-primary: #3182CE;
-  --color-misc-primary-dark: #173B65;
-  --color-misc-deep-blue: #173B65;
-  --color-misc-blue: #3182CE;
-  --color-misc-light-accent: #60A5FA;
-  --color-misc-soft-blue: #F5FAFF;
-  --color-misc-light-blue: #EAF5FF;
+  --color-misc-primary: #132238;
+  --color-misc-primary-dark: #0C1624;
+  --color-misc-deep-blue: #132238;
+  --color-misc-blue: #2F7C7A;
+  --color-misc-light-accent: #2F7C7A;
+  --color-misc-soft-blue: #F0F6F6;
+  --color-misc-light-blue: #F0F6F6;
   --color-misc-very-light-blue: #FFFFFF;
   --color-misc-page: #FFFFFF;
-  --color-misc-text: #243447;
+  --color-misc-text: #0F172A;
   --color-misc-secondary: #64748B;
-  --color-misc-muted: #64748B;
   --color-misc-dark-muted: #94A3B8;
-  --color-misc-border: #DCE8F3;
-  --color-misc-navy: #173B65;
-  --color-misc-navy-card: #132E4F;
+  --color-misc-navy-card: #0C1624;
+}
+
+/* Semantic tokens used by every authenticated portal. */
+@theme inline {
+  --color-portal-primary: var(--portal-primary);
+  --color-portal-secondary: var(--portal-secondary);
+  --color-portal-page: var(--portal-page);
+  --color-portal-surface: var(--portal-surface);
+  --color-portal-card: var(--portal-card);
+  --color-portal-foreground: var(--portal-foreground);
+  --color-portal-muted: var(--portal-muted);
+  --color-portal-border: var(--portal-border);
+  --color-portal-accent: var(--portal-accent);
+  --color-portal-success: var(--portal-success);
+  --color-portal-success-soft: var(--portal-success-soft);
+  --color-portal-danger: var(--portal-danger);
+  --color-portal-danger-soft: var(--portal-danger-soft);
 }
 
 @layer base {
   :root {
     --misc-bg: #FFFFFF;
-    --misc-bg-subtle: #F5FAFF;
-    --misc-bg-light-blue: #EAF5FF;
-    --misc-bg-soft-blue: #F5FAFF;
-    --misc-charcoal: #173B65;
-    --misc-text: #243447;
-    --misc-text-muted: #64748B;
-    --misc-blue-accent: #3182CE;
-    --misc-blue-hover: #173B65;
-    --misc-border: #DCE8F3;
-    --misc-border-thin: rgba(23, 59, 101, 0.12);
+    --misc-bg-subtle: #EAF4FC;
+    --misc-bg-light-blue: #EAF4FC;
+    --misc-bg-soft-blue: #EAF4FC;
+    --misc-charcoal: #0B2A4A;
+    --misc-text: #0F1B2D;
+    --misc-text-muted: #5A6B7F;
+    --misc-blue-accent: #8EC5F0;
+    --misc-blue-hover: #0B2A4A;
+    --misc-border: #E2EDF8;
+    --misc-border-thin: rgba(11, 42, 74, 0.12);
   }
 
   body {
     background-color: #FFFFFF;
-    color: #243447;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0F1B2D;
+    font-family: var(--font-sans), 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-serif, .font-display, .font-serif-heading {
-    font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif;
+    font-family: var(--font-editorial-serif), 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.02em;
   }
 
   /* Script fallback rules for Malayalam and Arabic */
   [lang="ml"], :lang(ml) {
-    font-family: 'Noto Sans Malayalam', 'Inter', system-ui, sans-serif;
+    font-family: 'Noto Serif Malayalam', 'Noto Sans Malayalam', serif;
   }
 
   [lang="ar"], :lang(ar), [dir="rtl"] {
-    font-family: 'Noto Naskh Arabic', serif;
+    font-family: var(--font-arabic), 'Amiri', serif;
   }
 }
 
@@ -89,65 +127,141 @@
   }
 }
 
-/* Public Sanaviyya palette */
-.sanaviyya-site {
-  --sanaviyya-brand-blue: #3182CE;
-  --sanaviyya-deep-academic: #173B65;
-  --sanaviyya-light-blue: #EAF5FF;
-  --sanaviyya-soft-blue: #F5FAFF;
-  --sanaviyya-white: #FFFFFF;
-  --sanaviyya-text-primary: #243447;
-  --sanaviyya-text-secondary: #64748B;
-  --sanaviyya-border: #DCE8F3;
 
-  --color-misc-primary: #3182CE;
-  --color-misc-primary-dark: #173B65;
-  --color-misc-deep-blue: #173B65;
-  --color-misc-blue: #3182CE;
-  --color-misc-light-accent: #60A5FA;
-  --color-misc-soft-blue: #F5FAFF;
-  --color-misc-light-blue: #EAF5FF;
-  --color-misc-very-light-blue: #FFFFFF;
-  --color-misc-page: #FFFFFF;
-  --color-misc-text: #243447;
-  --color-misc-secondary: #64748B;
-  --color-misc-muted: #64748B;
-  --color-misc-dark-muted: #94A3B8;
-  --color-misc-border: #DCE8F3;
-  --color-misc-navy: #173B65;
-  --color-misc-navy-card: #132E4F;
-}
-
-/* Green-and-white workspace theme used by the admin, student, and faculty portals. */
+/* Shared blue-and-white theme for all authenticated portals. */
 .misc-portal-theme {
-  --misc-bg: #FFFFFF;
-  --misc-bg-subtle: #FBFCFB;
-  --misc-bg-light-blue: #EAF2EC;
-  --misc-bg-soft-blue: #EAF2EC;
-  --misc-charcoal: #171D19;
-  --misc-text: #171D19;
-  --misc-text-muted: #66736A;
-  --misc-blue-accent: #23804A;
-  --misc-blue-hover: #1B6F41;
-  --misc-border: #E3EAE5;
-  --misc-border-thin: rgba(23, 29, 25, 0.12);
+  --portal-primary: #2033F2;
+  --portal-secondary: #315FEF;
+  --portal-page: #F7F7F9;
+  --portal-surface: #FFFFFF;
+  --portal-card: #FFFFFF;
+  --portal-foreground: #24252B;
+  --portal-muted: #92949B;
+  --portal-border: #ECECF1;
+  --portal-accent: #FFA372;
+  --portal-success: #4BD77A;
+  --portal-success-soft: color-mix(in srgb, var(--portal-success) 12%, white);
+  --portal-danger: #DC2626;
+  --portal-danger-soft: #FEF2F2;
 
-  --color-misc-primary: #23804A;
-  --color-misc-primary-dark: #1B6F41;
-  --color-misc-deep-blue: #173B26;
-  --color-misc-blue: #23804A;
-  --color-misc-light-accent: #4E8C5F;
-  --color-misc-soft-blue: #EAF2EC;
-  --color-misc-light-blue: #EAF2EC;
-  --color-misc-very-light-blue: #FBFCFB;
-  --color-misc-page: #FBFCFB;
-  --color-misc-text: #171D19;
-  --color-misc-secondary: #66736A;
-  --color-misc-muted: #66736A;
-  --color-misc-dark-muted: #CBD5CE;
-  --color-misc-border: #E3EAE5;
-  --color-misc-navy: #173B26;
-  --color-misc-navy-card: #23452F;
+  --color-white: var(--portal-card);
+
+  /* Keep existing portal components that use legacy aliases on the same palette. */
+  --misc-bg: var(--portal-surface);
+  --misc-bg-subtle: var(--portal-page);
+  --misc-bg-light-blue: var(--portal-page);
+  --misc-bg-soft-blue: var(--portal-page);
+  --misc-charcoal: var(--portal-foreground);
+  --misc-text: var(--portal-foreground);
+  --misc-text-muted: var(--portal-muted);
+  --misc-blue-accent: var(--portal-primary);
+  --misc-blue-hover: var(--portal-secondary);
+  --misc-border: var(--portal-border);
+  --misc-border-thin: color-mix(in srgb, var(--portal-foreground) 12%, transparent);
+
+  --color-misc-primary: var(--portal-primary);
+  --color-misc-primary-dark: var(--portal-secondary);
+  --color-misc-deep-blue: var(--portal-foreground);
+  --color-misc-blue: var(--portal-primary);
+  --color-misc-light-accent: var(--portal-secondary);
+  --color-misc-soft-blue: var(--portal-page);
+  --color-misc-light-blue: var(--portal-page);
+  --color-misc-very-light-blue: var(--portal-page);
+  --color-misc-page: var(--portal-page);
+  --color-misc-text: var(--portal-foreground);
+  --color-misc-secondary: var(--portal-muted);
+  --color-misc-muted: var(--portal-muted);
+  --color-misc-dark-muted: var(--portal-muted);
+  --color-misc-border: var(--portal-border);
+  --color-misc-navy: var(--portal-primary);
+  --color-misc-navy-card: var(--portal-foreground);
+
+  /* Scoped Tailwind palette aliases keep standard slate/gray utilities in-theme. */
+  --color-slate-50: var(--portal-page);
+  --color-slate-100: #F1F1F5;
+  --color-slate-200: var(--portal-border);
+  --color-slate-300: #D9DAE0;
+  --color-slate-400: #B4B5BC;
+  --color-slate-500: var(--portal-muted);
+  --color-slate-600: #6F7179;
+  --color-slate-700: #4A4B52;
+  --color-slate-800: var(--portal-foreground);
+  --color-slate-900: var(--portal-foreground);
+  --color-slate-950: var(--portal-foreground);
+  --color-gray-50: var(--portal-page);
+  --color-gray-100: #F1F1F5;
+  --color-gray-200: var(--portal-border);
+  --color-gray-300: #D9DAE0;
+  --color-gray-400: #B4B5BC;
+  --color-gray-500: var(--portal-muted);
+  --color-gray-600: #6F7179;
+  --color-gray-700: #4A4B52;
+  --color-gray-800: var(--portal-foreground);
+  --color-gray-900: var(--portal-foreground);
+  --color-blue-50: color-mix(in srgb, var(--portal-primary) 7%, white);
+  --color-blue-100: color-mix(in srgb, var(--portal-primary) 14%, white);
+  --color-blue-200: color-mix(in srgb, var(--portal-primary) 28%, white);
+  --color-blue-300: color-mix(in srgb, var(--portal-primary) 42%, white);
+  --color-blue-400: color-mix(in srgb, var(--portal-primary) 68%, white);
+  --color-blue-500: var(--portal-secondary);
+  --color-blue-600: var(--portal-primary);
+  --color-blue-700: #1A2ACB;
+  --color-blue-800: #1925A8;
+  --color-blue-900: #151F85;
+  --color-teal-50: color-mix(in srgb, var(--portal-secondary) 7%, white);
+  --color-teal-100: color-mix(in srgb, var(--portal-secondary) 14%, white);
+  --color-teal-200: color-mix(in srgb, var(--portal-secondary) 28%, white);
+  --color-teal-300: color-mix(in srgb, var(--portal-secondary) 42%, white);
+  --color-teal-400: var(--portal-secondary);
+  --color-teal-500: var(--portal-secondary);
+  --color-teal-600: var(--portal-primary);
+  --color-teal-700: #1A2ACB;
+  --color-teal-800: #1925A8;
+  --color-teal-900: #151F85;
+  --color-indigo-50: color-mix(in srgb, var(--portal-primary) 7%, white);
+  --color-indigo-100: color-mix(in srgb, var(--portal-primary) 14%, white);
+  --color-indigo-500: var(--portal-secondary);
+  --color-indigo-600: var(--portal-primary);
+  --color-indigo-700: #1A2ACB;
+  --color-sky-50: color-mix(in srgb, var(--portal-secondary) 7%, white);
+  --color-sky-100: color-mix(in srgb, var(--portal-secondary) 14%, white);
+  --color-sky-200: color-mix(in srgb, var(--portal-secondary) 28%, white);
+  --color-sky-500: var(--portal-secondary);
+  --color-sky-700: #1A2ACB;
+  --color-sky-800: #1925A8;
+  --color-green-50: var(--portal-success-soft);
+  --color-green-100: color-mix(in srgb, var(--portal-success) 20%, white);
+  --color-green-500: var(--portal-success);
+  --color-green-600: var(--portal-success);
+  --color-green-700: #258A4B;
+  --color-green-800: #1F713F;
+  --color-emerald-50: var(--portal-success-soft);
+  --color-emerald-100: color-mix(in srgb, var(--portal-success) 20%, white);
+  --color-emerald-500: var(--portal-success);
+  --color-emerald-600: var(--portal-success);
+  --color-emerald-700: #258A4B;
+  --color-emerald-800: #1F713F;
+  --color-amber-50: color-mix(in srgb, var(--portal-accent) 12%, white);
+  --color-amber-100: color-mix(in srgb, var(--portal-accent) 22%, white);
+  --color-amber-500: var(--portal-accent);
+  --color-amber-600: #F27C3F;
+  --color-amber-700: #D86730;
+  --color-amber-800: #B95428;
+  --color-amber-900: #95411E;
+  --color-orange-50: color-mix(in srgb, var(--portal-accent) 12%, white);
+  --color-orange-100: color-mix(in srgb, var(--portal-accent) 22%, white);
+  --color-orange-500: var(--portal-accent);
+  --color-orange-600: #F27C3F;
+  --color-orange-700: #D86730;
+  --color-orange-800: #B95428;
+
+  /* 10–14px radii for buttons, fields, nav items, and cards. */
+  --radius-md: 0.625rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 0.875rem;
+  background-color: var(--portal-page);
+  color: var(--portal-foreground);
 }
 
 /* Custom Utilities for Premium MISC Brand Identity */
@@ -202,15 +316,20 @@
   }
 }
 
-/* Subtle Islamic Geometric Accents */
+/* Subtle 8-point Islamic Geometric Star Pattern (Teal & Navy accents) */
+.bg-star-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232F7C7A' stroke-width='0.75' stroke-opacity='0.08'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bg-star-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23132238' stroke-width='0.75' stroke-opacity='0.05'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
 .bg-islamic-pattern {
-  background-image: radial-gradient(circle at center, rgba(49, 130, 206, 0.05) 1.5px, transparent 1.5px),
-                    radial-gradient(circle at center, rgba(23, 59, 101, 0.03) 1px, transparent 1px);
-  background-size: 28px 28px, 14px 14px;
-  background-position: 0 0, 7px 7px;
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232F7C7A' stroke-width='0.75' stroke-opacity='0.07'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .bg-geometric-stars {
-  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%233182ce' fill-opacity='0.04' fill-rule='evenodd'%3E%3Cpath d='M24 2l3 15 15 3-15 3-3 15-3-15-15-3 15-3z'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C5A059' stroke-width='0.75' stroke-opacity='0.07'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 

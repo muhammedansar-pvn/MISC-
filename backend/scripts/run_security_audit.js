@@ -3,7 +3,6 @@ const mongoose = require("mongoose");
 const path = require("path");
 require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 const app = require("../src/app");
-const env = require("../src/config/env");
 
 async function runSecurityAudit() {
   const uri = process.env.MONGODB_URI || "mongodb://localhost:27017/misc";
@@ -16,7 +15,7 @@ async function runSecurityAudit() {
     rbacTests: []
   };
 
-  const JWT_SECRET = env.JWT_SECRET;
+  const JWT_SECRET = process.env.JWT_SECRET || "dev_jwt_secret_insecure_local_only";
 
   // Fetch real users from DB
   const adminUser = await db.collection("users").findOne({ role: "ADMIN", username: "admin" });

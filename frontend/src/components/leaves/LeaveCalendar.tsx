@@ -288,12 +288,12 @@ export default function LeaveCalendar({
   return (
     <div className="space-y-6">
       {/* Calendar Card Container */}
-      <div className="bg-white rounded-2xl border border-[#E3EAE5] shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-portal-border shadow-xs overflow-hidden">
         {/* Calendar Top Navigation Header */}
-        <div className="px-5 py-4 bg-[#F8FAF9] border-b border-[#E3EAE5] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="px-5 py-4 bg-portal-page border-b border-portal-border flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Month / Year Navigator */}
           <div className="flex items-center space-x-2">
-            <div className="flex items-center rounded-lg border border-[#E3EAE5] bg-white shadow-2xs p-0.5">
+            <div className="flex items-center rounded-lg border border-portal-border bg-white shadow-2xs p-0.5">
               <button
                 onClick={goToPrevYear}
                 className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-md transition-colors"
@@ -312,11 +312,11 @@ export default function LeaveCalendar({
               </button>
             </div>
 
-            <h2 className="text-lg sm:text-xl font-bold font-serif text-[#132238] min-w-[170px] text-center tracking-tight">
+            <h2 className="text-lg sm:text-xl font-bold font-serif text-portal-foreground min-w-[170px] text-center tracking-tight">
               {MONTH_NAMES[currentMonth]} {currentYear}
             </h2>
 
-            <div className="flex items-center rounded-lg border border-[#E3EAE5] bg-white shadow-2xs p-0.5">
+            <div className="flex items-center rounded-lg border border-portal-border bg-white shadow-2xs p-0.5">
               <button
                 onClick={goToNextMonth}
                 className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-md transition-colors"
@@ -337,7 +337,7 @@ export default function LeaveCalendar({
 
             <button
               onClick={goToToday}
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#E3EAE5] bg-white text-slate-700 hover:bg-slate-50 hover:text-[#2F7C7A] shadow-2xs transition-all"
+              className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-portal-border bg-white text-slate-700 hover:bg-slate-50 hover:text-portal-secondary shadow-2xs transition-all"
             >
               Today
             </button>
@@ -348,7 +348,7 @@ export default function LeaveCalendar({
             <div className="flex items-center space-x-2.5">
               {rangeStart && (
                 <div className="hidden sm:flex items-center space-x-2 text-xs bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1.5 rounded-lg">
-                  <CalendarCheck2 className="w-3.5 h-3.5 text-[#2F7C7A]" />
+                  <CalendarCheck2 className="w-3.5 h-3.5 text-portal-secondary" />
                   <span className="font-semibold">
                     {rangeEnd && rangeStart !== rangeEnd
                       ? `${formatDateDisplay(rangeStart)} → ${formatDateDisplay(rangeEnd)} (${calculateDays(rangeStart, rangeEnd)})`
@@ -366,7 +366,7 @@ export default function LeaveCalendar({
 
               <button
                 onClick={handleRequestSelected}
-                className="inline-flex items-center px-4 py-2 rounded-lg bg-[#2F7C7A] hover:bg-[#256361] text-white font-semibold text-xs shadow-xs transition-all tracking-wide cursor-pointer"
+                className="inline-flex items-center px-4 py-2 rounded-lg bg-portal-secondary hover:bg-portal-secondary text-white font-semibold text-xs shadow-xs transition-all tracking-wide cursor-pointer"
               >
                 <Plus className="w-4 h-4 mr-1.5" />
                 REQUEST LEAVE
@@ -389,7 +389,7 @@ export default function LeaveCalendar({
         )}
 
         {/* 7-Column Weekday Headers (Monday First) */}
-        <div className="grid grid-cols-7 border-b border-[#E3EAE5] bg-slate-50/70 text-center">
+        <div className="grid grid-cols-7 border-b border-portal-border bg-slate-50/70 text-center">
           {WEEKDAY_NAMES.map((wd, index) => {
             const isFridayOrSunday = index === 4 || index === 6;
             return (
@@ -408,7 +408,7 @@ export default function LeaveCalendar({
         </div>
 
         {/* Calendar Grid */}
-        <div className="grid grid-cols-7 divide-x divide-y divide-[#E3EAE5] bg-[#E3EAE5]">
+        <div className="grid grid-cols-7 divide-x divide-y divide-portal-border bg-portal-page">
           {calendarCells.map((cell) => {
             const cellLeaves = leavesByDate.get(cell.dateISO) || [];
             const hasLeaves = cellLeaves.length > 0;
@@ -442,9 +442,9 @@ export default function LeaveCalendar({
                     : 'text-slate-800'
                 } ${
                   isInRange
-                    ? 'bg-teal-50/60 ring-1 ring-inset ring-[#2F7C7A]/40'
+                    ? 'bg-teal-50/60 ring-1 ring-inset ring-portal-secondary/40'
                     : isInspected
-                    ? 'ring-2 ring-inset ring-[#132238]/70 bg-slate-50/40'
+                    ? 'ring-2 ring-inset ring-portal-foreground/70 bg-slate-50/40'
                     : 'hover:bg-slate-50/80'
                 }`}
               >
@@ -453,11 +453,11 @@ export default function LeaveCalendar({
                   <span
                     className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold font-mono ${
                       cell.isToday
-                        ? 'bg-[#132238] text-white font-bold shadow-2xs'
+                        ? 'bg-portal-primary text-white font-bold shadow-2xs'
                         : isRangeStart || isRangeEnd || isSingleSelected
-                        ? 'bg-[#2F7C7A] text-white font-bold'
+                        ? 'bg-portal-secondary text-white font-bold'
                         : cell.isCurrentMonth
-                        ? 'text-slate-800 group-hover:text-[#2F7C7A]'
+                        ? 'text-slate-800 group-hover:text-portal-secondary'
                         : 'text-slate-400'
                     }`}
                   >
@@ -465,7 +465,7 @@ export default function LeaveCalendar({
                   </span>
 
                   {cell.isToday && (
-                    <span className="hidden sm:inline-block text-[9px] font-bold uppercase tracking-wider text-[#2F7C7A] bg-teal-50 px-1 rounded-sm border border-teal-200">
+                    <span className="hidden sm:inline-block text-[9px] font-bold uppercase tracking-wider text-portal-secondary bg-teal-50 px-1 rounded-sm border border-teal-200">
                       Today
                     </span>
                   )}
@@ -526,7 +526,7 @@ export default function LeaveCalendar({
         </div>
 
         {/* Legend Footer */}
-        <div className="px-5 py-3.5 bg-[#F8FAF9] border-t border-[#E3EAE5] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+        <div className="px-5 py-3.5 bg-portal-page border-t border-portal-border flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
           <div className="flex flex-wrap items-center gap-4">
             <span className="font-semibold text-slate-700">Calendar Legend:</span>
             <div className="flex items-center space-x-1.5">
@@ -542,7 +542,7 @@ export default function LeaveCalendar({
               <span>Rejected</span>
             </div>
             <div className="flex items-center space-x-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#132238]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-portal-primary" />
               <span>Today</span>
             </div>
           </div>
@@ -555,14 +555,14 @@ export default function LeaveCalendar({
 
       {/* Selected Date Details Panel (Appears when date is inspected or selected) */}
       {inspectDate && (
-        <div className="bg-white rounded-xl border border-[#E3EAE5] shadow-2xs p-5 transition-all">
+        <div className="bg-white rounded-xl border border-portal-border shadow-2xs p-5 transition-all">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
             <div className="flex items-center space-x-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#2F7C7A]/10 text-[#2F7C7A] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-portal-secondary/10 text-portal-secondary flex items-center justify-center shrink-0">
                 <CalendarIcon className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-[#132238]">
+                <h3 className="text-sm font-bold text-portal-foreground">
                   Date Overview: {formatDateDisplay(inspectDate)}
                 </h3>
                 <p className="text-[11px] text-slate-500">
@@ -579,7 +579,7 @@ export default function LeaveCalendar({
               {canApply && onRequestLeave && inspectDate >= todayISO && (
                 <button
                   onClick={() => onRequestLeave(inspectDate, inspectDate)}
-                  className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#2F7C7A] text-white hover:bg-[#256361] font-semibold text-xs shadow-2xs transition-all cursor-pointer"
+                  className="inline-flex items-center px-3 py-1.5 rounded-lg bg-portal-secondary text-white hover:bg-portal-secondary font-semibold text-xs shadow-2xs transition-all cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5 mr-1" />
                   Apply for this Date
@@ -667,7 +667,7 @@ export default function LeaveCalendar({
                       <div className="text-right sm:shrink-0 text-xs text-slate-500">
                         {approverName && (
                           <p className="flex items-center justify-end gap-1 text-slate-700 font-medium">
-                            <UserCheck className="w-3.5 h-3.5 text-[#2F7C7A]" />
+                            <UserCheck className="w-3.5 h-3.5 text-portal-secondary" />
                             Reviewed by: <span className="font-bold">{approverName}</span>
                           </p>
                         )}

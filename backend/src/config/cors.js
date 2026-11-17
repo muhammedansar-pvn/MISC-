@@ -1,8 +1,7 @@
 const cors = require("cors");
-const env = require("./env");
 
 const allowedOrigins = [
-  env.APP_URL,
+  process.env.APP_URL || "http://localhost:3000",
   "https://misc-eight-khaki.vercel.app",
   "https://misc-a4b7aix7s-muhammedansar-pvns-projects.vercel.app",
   "http://localhost:3000",
@@ -14,7 +13,7 @@ const allowedOrigins = [
 const corsOptions = {
   origin: (origin, callback) => {
     // Allow requests with no origin (e.g., mobile apps, curl, server-to-server)
-    if (!origin || allowedOrigins.includes(origin) || env.NODE_ENV !== "production") {
+    if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV !== "production") {
       return callback(null, true);
     }
     return callback(new Error("CORS policy violation: Origin not allowed"));

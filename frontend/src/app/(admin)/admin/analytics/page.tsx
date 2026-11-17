@@ -66,12 +66,12 @@ export default function AdminAnalyticsDashboardPage() {
       {/* Header Banner */}
       <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-semibold text-[#2F7C7A] uppercase tracking-wider mb-1">
+          <div className="flex items-center space-x-2 text-xs font-semibold text-portal-secondary uppercase tracking-wider mb-1">
             <span>MISC Intelligence</span>
             <span>•</span>
             <span>Institution Overview</span>
           </div>
-          <h1 className="text-2xl font-serif font-bold text-[#132238] tracking-tight">
+          <h1 className="text-2xl font-serif font-bold text-portal-foreground tracking-tight">
             Institutional Analytics & Reports
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -97,7 +97,7 @@ export default function AdminAnalyticsDashboardPage() {
             className="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors cursor-pointer"
             title="Refresh Data"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#2F7C7A]' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-portal-secondary' : ''}`} />
           </button>
         </div>
       </div>
@@ -106,7 +106,7 @@ export default function AdminAnalyticsDashboardPage() {
       <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center space-x-2 text-slate-500 font-semibold">
-            <Filter className="w-3.5 h-3.5 text-[#2F7C7A]" />
+            <Filter className="w-3.5 h-3.5 text-portal-secondary" />
             <span>Filter Cohort:</span>
           </div>
 
@@ -114,7 +114,7 @@ export default function AdminAnalyticsDashboardPage() {
           <select
             value={selectedClass}
             onChange={(e) => setSelectedClass(e.target.value)}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#2F7C7A]"
+            className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-portal-secondary"
           >
             <option value="">All Classes</option>
             {data?.availableFilters?.classes?.map((c) => (
@@ -128,7 +128,7 @@ export default function AdminAnalyticsDashboardPage() {
           <select
             value={selectedAcademicYear}
             onChange={(e) => setSelectedAcademicYear(e.target.value)}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-[#2F7C7A]"
+            className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-portal-secondary"
           >
             <option value="">All Academic Years</option>
             {data?.availableFilters?.academicYears?.map((y) => (
@@ -141,7 +141,7 @@ export default function AdminAnalyticsDashboardPage() {
           {(selectedClass || selectedAcademicYear) && (
             <button
               onClick={handleResetFilters}
-              className="text-[#2F7C7A] hover:underline font-semibold text-xs ml-1"
+              className="text-portal-secondary hover:underline font-semibold text-xs ml-1"
             >
               Reset Filters
             </button>
@@ -161,7 +161,7 @@ export default function AdminAnalyticsDashboardPage() {
               onClick={() => setActiveTab(tab.id as any)}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-white text-[#132238] shadow-2xs'
+                  ? 'bg-white text-portal-foreground shadow-2xs'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
@@ -173,8 +173,8 @@ export default function AdminAnalyticsDashboardPage() {
 
       {loading && !data ? (
         <div className="bg-white rounded-2xl border border-slate-200/80 p-16 text-center shadow-xs">
-          <RefreshCw className="w-8 h-8 text-[#2F7C7A] animate-spin mx-auto mb-3" />
-          <p className="text-sm font-semibold text-[#132238]">Loading Institutional Intelligence...</p>
+          <RefreshCw className="w-8 h-8 text-portal-secondary animate-spin mx-auto mb-3" />
+          <p className="text-sm font-semibold text-portal-foreground">Loading Institutional Intelligence...</p>
           <p className="text-xs text-slate-400 mt-1">Aggregating live student, attendance, and exam databases.</p>
         </div>
       ) : error ? (
@@ -262,9 +262,9 @@ export default function AdminAnalyticsDashboardPage() {
                 <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-2">
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider">
                     <span>Exam Fee Revenue</span>
-                    <CreditCard className="w-4 h-4 text-[#2F7C7A]" />
+                    <CreditCard className="w-4 h-4 text-portal-secondary" />
                   </div>
-                  <p className="text-2xl font-bold text-[#132238]">
+                  <p className="text-2xl font-bold text-portal-foreground">
                     ₹{data.academics.feeCollection.collectedAmount.toLocaleString()}
                   </p>
                   <p className="text-xs text-emerald-600 font-medium">
@@ -277,7 +277,7 @@ export default function AdminAnalyticsDashboardPage() {
                     <span>Pending Exam Fees</span>
                     <Clock className="w-4 h-4 text-amber-600" />
                   </div>
-                  <p className="text-2xl font-bold text-[#132238]">
+                  <p className="text-2xl font-bold text-portal-foreground">
                     ₹{data.academics.feeCollection.pendingAmount.toLocaleString()}
                   </p>
                   <p className="text-xs text-amber-700 font-medium">
@@ -288,9 +288,9 @@ export default function AdminAnalyticsDashboardPage() {
                 <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-2">
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider">
                     <span>Academic Pass Rate</span>
-                    <Award className="w-4 h-4 text-[#2F7C7A]" />
+                    <Award className="w-4 h-4 text-portal-secondary" />
                   </div>
-                  <p className="text-2xl font-bold text-[#132238]">
+                  <p className="text-2xl font-bold text-portal-foreground">
                     {data.academics.passRate}%
                   </p>
                   <p className="text-xs text-slate-500">
@@ -307,7 +307,7 @@ export default function AdminAnalyticsDashboardPage() {
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                 <div className="bg-white rounded-2xl border border-slate-200 p-4 text-center">
                   <p className="text-xs font-semibold text-slate-400 uppercase">Total Sessions</p>
-                  <p className="text-2xl font-bold text-[#132238] mt-1">{data.attendance.totalRecords}</p>
+                  <p className="text-2xl font-bold text-portal-foreground mt-1">{data.attendance.totalRecords}</p>
                 </div>
                 <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 text-center">
                   <p className="text-xs font-semibold text-emerald-700 uppercase">Present Marks</p>
@@ -364,7 +364,7 @@ export default function AdminAnalyticsDashboardPage() {
                 <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-sm font-bold text-[#132238]">Top Performing Candidates</h3>
+                      <h3 className="text-sm font-bold text-portal-foreground">Top Performing Candidates</h3>
                       <p className="text-xs text-slate-400">Leading examination results</p>
                     </div>
                     <Award className="w-5 h-5 text-amber-500" />
