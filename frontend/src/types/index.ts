@@ -8,7 +8,6 @@ export * from './faculty';
 export * from './cms';
 export * from './event';
 export * from './exam';
-export * from './payment';
 export * from './attendance';
 export * from './leave';
 export * from './mentor';

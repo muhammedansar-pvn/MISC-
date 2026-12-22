@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Search,
   UserPlus,
@@ -49,6 +49,8 @@ export default function Vision() {
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+
+
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('table');
    const [sortOrder,setSortOrder]= useState <'asc' | 'desc '>('asc')
   // Frontend Pagination State
@@ -67,7 +69,8 @@ export default function Vision() {
   const [userToResetPassword, setUserToResetPassword] = useState<User | null>(null);
 
   const router = useRouter();
-
+   const searchParams=useSearchParams()
+   const urlStatus = searchParams.get('status');
   // Close More Menu on outside click
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
@@ -109,6 +112,22 @@ export default function Vision() {
   useEffect(() => {
     fetchData();
   }, []);
+
+useEffect(() => {
+  const allowedStatuses = [
+    'ACTIVE',
+    'INACTIVE',
+    'INVITED',
+    'PENDING_SETUP',
+    'SUSPENDED',
+  ];
+
+  if (urlStatus && allowedStatuses.includes(urlStatus.toUpperCase())) {
+    setStatusFilter(urlStatus.toUpperCase());
+  } else {
+    setStatusFilter('');
+  }
+}, [urlStatus]);
 
   const handleClearFilters = () => {
     setSearch('');
@@ -211,7 +230,7 @@ export default function Vision() {
   return (
     <div className="space-y-6 w-full max-w-full min-w-0">
       {/* 1. Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E3EAE5] shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-portal-border shadow-xs">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
             <span>Admin</span>
@@ -221,8 +240,8 @@ export default function Vision() {
             <span className="text-slate-900 font-semibold">Users</span>
           </div>
           <div className="flex items-center space-x-3">
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#171D19]">Users</h1>
-            <span className="px-2.5 py-0.5 text-xs font-bold bg-[#EAF2EC] text-[#23804A] rounded-full border border-green-100">
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-portal-foreground">Users</h1>
+            <span className="px-2.5 py-0.5 text-xs font-bold bg-portal-page text-portal-primary rounded-full border border-green-100">
               {users.length} Total
             </span>
           </div>
@@ -238,12 +257,12 @@ export default function Vision() {
             className="p-2.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-xl border border-slate-200 transition-colors cursor-pointer"
             title="Refresh Users"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#23804A]' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-portal-primary' : ''}`} />
           </button>
 
           <button
             onClick={handleOpenAddModal}
-            className="inline-flex items-center justify-center px-4 py-2.5 bg-[#23804A] text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-[#1B6F41] transition-colors cursor-pointer shadow-xs"
+            className="inline-flex items-center justify-center px-4 py-2.5 bg-portal-primary text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-portal-secondary transition-colors cursor-pointer shadow-xs"
           >
             <UserPlus className="w-4 h-4 mr-2" /> Add User
           </button>
@@ -261,10 +280,10 @@ export default function Vision() {
           </>
         ) : (
           <>
-            <div className="bg-white p-5 rounded-2xl border border-[#E3EAE5] shadow-xs flex items-center justify-between transition-all hover:shadow-xs w-full min-w-0">
+            <div className="bg-white p-5 rounded-2xl border border-portal-border shadow-xs flex items-center justify-between transition-all hover:shadow-xs w-full min-w-0">
               <div className="min-w-0">
                 <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">TOTAL USERS</p>
-                <p className="text-2xl font-extrabold text-[#171D19] tracking-tight mt-1">
+                <p className="text-2xl font-extrabold text-portal-foreground tracking-tight mt-1">
                   {stats?.totalUsers !== undefined ? stats.totalUsers : users.length}
                 </p>
                 <p className="text-[11px] text-slate-500 font-medium mt-1 truncate">
@@ -277,10 +296,10 @@ export default function Vision() {
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-[#E3EAE5] shadow-xs flex items-center justify-between transition-all hover:shadow-xs w-full min-w-0">
+            <div className="bg-white p-5 rounded-2xl border border-portal-border shadow-xs flex items-center justify-between transition-all hover:shadow-xs w-full min-w-0">
               <div className="min-w-0">
                 <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">INSTITUTIONS</p>
-                <p className="text-2xl font-extrabold text-[#171D19] tracking-tight mt-1">
+                <p className="text-2xl font-extrabold text-portal-foreground tracking-tight mt-1">
                   {stats?.institutions !== undefined ? stats.institutions : 0}
                 </p>
                 <p className="text-[11px] text-slate-500 font-medium mt-1 truncate">Affiliated Campuses</p>
@@ -290,10 +309,10 @@ export default function Vision() {
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-[#E3EAE5] shadow-xs flex items-center justify-between transition-all hover:shadow-xs w-full min-w-0">
+            <div className="bg-white p-5 rounded-2xl border border-portal-border shadow-xs flex items-center justify-between transition-all hover:shadow-xs w-full min-w-0">
               <div className="min-w-0">
                 <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">STUDENTS</p>
-                <p className="text-2xl font-extrabold text-[#171D19] tracking-tight mt-1">
+                <p className="text-2xl font-extrabold text-portal-foreground tracking-tight mt-1">
                   {stats?.students !== undefined ? stats.students : 0}
                 </p>
                 <p className="text-[11px] text-slate-500 font-medium mt-1 truncate">Enrolled Students</p>
@@ -303,10 +322,10 @@ export default function Vision() {
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-[#E3EAE5] shadow-xs flex items-center justify-between transition-all hover:shadow-xs w-full min-w-0">
+            <div className="bg-white p-5 rounded-2xl border border-portal-border shadow-xs flex items-center justify-between transition-all hover:shadow-xs w-full min-w-0">
               <div className="min-w-0">
                 <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">FACULTY</p>
-                <p className="text-2xl font-extrabold text-[#171D19] tracking-tight mt-1">
+                <p className="text-2xl font-extrabold text-portal-foreground tracking-tight mt-1">
                   {stats?.faculty !== undefined ? stats.faculty : 0}
                 </p>
                 <p className="text-[11px] text-slate-500 font-medium mt-1 truncate">Instructors & Staff</p>
@@ -320,7 +339,7 @@ export default function Vision() {
       </div>
 
       {/* 3. Search & Filter Toolbar */}
-      <div className="bg-white p-4 rounded-2xl border border-[#E3EAE5] shadow-xs space-y-3 w-full min-w-0">
+      <div className="bg-white p-4 rounded-2xl border border-portal-border shadow-xs space-y-3 w-full min-w-0">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Search Input */}
           <div className="relative flex-1">
@@ -330,7 +349,7 @@ export default function Vision() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name, email, username, mobile..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl border border-[#E3EAE5] text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#23804A] bg-slate-50/50 focus:bg-white transition-all"
+              className="w-full pl-9 pr-4 py-2 rounded-xl border border-portal-border text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-portal-primary bg-slate-50/50 focus:bg-white transition-all"
             />
           </div>
 
@@ -340,7 +359,7 @@ export default function Vision() {
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-medium border border-[#E3EAE5] rounded-xl focus:outline-none focus:ring-1 focus:ring-[#23804A] bg-white text-slate-700 cursor-pointer"
+                className="w-full px-3 py-2 text-xs font-medium border border-portal-border rounded-xl focus:outline-none focus:ring-1 focus:ring-portal-primary bg-white text-slate-700 cursor-pointer"
               >
                 <option value="">All Roles</option>
                 <option value="ADMIN">ADMINISTRATOR</option>
@@ -357,7 +376,7 @@ export default function Vision() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-medium border border-[#E3EAE5] rounded-xl focus:outline-none focus:ring-1 focus:ring-[#23804A] bg-white text-slate-700 cursor-pointer"
+                className="w-full px-3 py-2 text-xs font-medium border border-portal-border rounded-xl focus:outline-none focus:ring-1 focus:ring-portal-primary bg-white text-slate-700 cursor-pointer"
               >
                 <option value="">All Statuses</option>
                 <option value="ACTIVE">ACTIVE</option>
@@ -374,7 +393,7 @@ export default function Vision() {
                 onClick={() => setViewMode('table')}
                 className={`flex items-center space-x-1 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   viewMode === 'table'
-                    ? 'bg-white text-[#171D19] shadow-xs'
+                    ? 'bg-white text-portal-foreground shadow-xs'
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
                 title="Table View"
@@ -386,7 +405,7 @@ export default function Vision() {
                 onClick={() => setViewMode('cards')}
                 className={`flex items-center space-x-1 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   viewMode === 'cards'
-                    ? 'bg-white text-[#171D19] shadow-xs'
+                    ? 'bg-white text-portal-foreground shadow-xs'
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
                 title="Card View"
@@ -415,7 +434,7 @@ export default function Vision() {
             <strong className="text-slate-800">{users.length}</strong> users
           </span>
           {hasActiveFilters && (
-            <span className="text-[11px] text-[#23804A] bg-green-50 px-2.5 py-0.5 rounded-full font-medium border border-green-100">
+            <span className="text-[11px] text-portal-primary bg-green-50 px-2.5 py-0.5 rounded-full font-medium border border-green-100">
               Filters applied
             </span>
           )}
@@ -423,7 +442,7 @@ export default function Vision() {
       </div>
 
       {/* 4. Main User Data Container (Cards or Table) */}
-      <div className="bg-white rounded-2xl border border-[#E3EAE5] shadow-xs overflow-hidden w-full min-w-0">
+      <div className="bg-white rounded-2xl border border-portal-border shadow-xs overflow-hidden w-full min-w-0">
         {loading ? (
           /* Loading Skeleton matching table structure */
           <div className="p-6 space-y-4">
@@ -459,7 +478,7 @@ export default function Vision() {
             </div>
             <button
               onClick={fetchData}
-              className="inline-flex items-center px-4 py-2 bg-[#23804A] text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-[#1B6F41] transition-colors cursor-pointer shadow-xs"
+              className="inline-flex items-center px-4 py-2 bg-portal-primary text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-portal-secondary transition-colors cursor-pointer shadow-xs"
             >
               <RefreshCw className="w-4 h-4 mr-2" /> Retry Connection
             </button>
@@ -470,7 +489,7 @@ export default function Vision() {
             <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
               <UsersIcon className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-bold text-[#171D19]">No users found</h3>
+            <h3 className="text-base font-bold text-portal-foreground">No users found</h3>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
               {hasActiveFilters
                 ? 'No users match your selected search query and filter combination. Try clearing your filters.'
@@ -486,7 +505,7 @@ export default function Vision() {
             ) : (
               <button
                 onClick={handleOpenAddModal}
-                className="inline-flex items-center px-4 py-2 bg-[#23804A] text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-[#1B6F41] transition-colors cursor-pointer shadow-xs"
+                className="inline-flex items-center px-4 py-2 bg-portal-primary text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-portal-secondary transition-colors cursor-pointer shadow-xs"
               >
                 <UserPlus className="w-4 h-4 mr-2" /> Add First User
               </button>
@@ -509,7 +528,7 @@ export default function Vision() {
           /* Professional Admin Table View */
           <div className="overflow-x-auto min-h-[300px] w-full">
             <table className="w-full text-left text-sm min-w-[760px]">
-              <thead className="bg-[#FBFCFB] text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-[#E3EAE5]">
+              <thead className="bg-portal-page text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-portal-border">
                 <tr>
                   <th className="px-5 py-3.5">User</th>
                   <th className="px-5 py-3.5">Email</th>
@@ -520,7 +539,7 @@ export default function Vision() {
                   <th className="px-5 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3EAE5]">
+              <tbody className="divide-y divide-portal-border">
                 {paginatedUsers.map((u) => {
                   const initial = getInitials(u.name);
                   const isSuspendedOrInactive = u.status === 'INACTIVE' || u.status === 'SUSPENDED';
@@ -530,11 +549,11 @@ export default function Vision() {
                       {/* 1. User Column */}
                       <td className="px-5 py-3.5">
                         <div className="flex items-center space-x-3">
-                          <div className="w-9 h-9 rounded-full bg-[#EAF2EC] border border-green-100 text-[#23804A] flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="w-9 h-9 rounded-full bg-portal-page border border-green-100 text-portal-primary flex items-center justify-center font-bold text-xs shrink-0">
                             {initial}
                           </div>
                           <div className="min-w-0">
-                            <p className="font-bold text-sm text-[#171D19] truncate">{u.name || 'Unassigned User'}</p>
+                            <p className="font-bold text-sm text-portal-foreground truncate">{u.name || 'Unassigned User'}</p>
                             <p className="text-xs text-slate-500 font-normal truncate">
                               @{u.username || 'unassigned'}
                               {u.department ? ` · ${u.department}` : ''}
@@ -586,10 +605,10 @@ export default function Vision() {
                           {/* Edit Button */}
                           <button
                             onClick={() => handleOpenEditModal(u)}
-                            className="px-2.5 py-1.5 bg-green-50 hover:bg-green-100 text-[#23804A] border border-green-200/80 rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1.5 bg-green-50 hover:bg-green-100 text-portal-primary border border-green-200/80 rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1 cursor-pointer"
                             title="Edit User"
                           >
-                            <Edit3 className="w-3.5 h-3.5 text-[#23804A]" />
+                            <Edit3 className="w-3.5 h-3.5 text-portal-primary" />
                             <span>Edit</span>
                           </button>
 
@@ -608,7 +627,7 @@ export default function Vision() {
                             </button>
 
                             {activeMenuId === u._id && (
-                              <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-xl shadow-lg border border-[#E3EAE5] py-1.5 z-30 focus:outline-none animate-in fade-in zoom-in-95 duration-100">
+                              <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-xl shadow-lg border border-portal-border py-1.5 z-30 focus:outline-none animate-in fade-in zoom-in-95 duration-100">
                                 {/* Student Profile Link if Student Role */}
                                 {u.role === 'STUDENT' && (
                                   <button
@@ -616,9 +635,9 @@ export default function Vision() {
                                       setActiveMenuId(null);
                                       router.push(`/admin/students?search=${encodeURIComponent(u.email)}`);
                                     }}
-                                    className="w-full px-3.5 py-2 text-left text-xs font-semibold text-[#23804A] hover:bg-green-50 flex items-center gap-2 cursor-pointer transition-colors"
+                                    className="w-full px-3.5 py-2 text-left text-xs font-semibold text-portal-primary hover:bg-green-50 flex items-center gap-2 cursor-pointer transition-colors"
                                   >
-                                    <GraduationCap className="w-3.5 h-3.5 text-[#23804A]" />
+                                    <GraduationCap className="w-3.5 h-3.5 text-portal-primary" />
                                     <span>Student Profile</span>
                                   </button>
                                 )}
@@ -656,7 +675,7 @@ export default function Vision() {
                                   }}
                                   className="w-full px-3.5 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer transition-colors"
                                 >
-                                  <KeyRound className="w-3.5 h-3.5 text-[#23804A]" />
+                                  <KeyRound className="w-3.5 h-3.5 text-portal-primary" />
                                   <span>Reset Password</span>
                                 </button>
 
@@ -688,11 +707,11 @@ export default function Vision() {
 
         {/* 5. Pagination Footer */}
         {!loading && !error && totalFilteredCount > 0 && (
-          <div className="bg-white p-4 border-t border-[#E3EAE5] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs w-full min-w-0">
+          <div className="bg-white p-4 border-t border-portal-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs w-full min-w-0">
             <span className="text-slate-500 font-semibold">
-              Showing <strong className="text-[#171D19]">{startIndex + 1}</strong> to{' '}
-              <strong className="text-[#171D19]">{Math.min(startIndex + pageSize, totalFilteredCount)}</strong> of{' '}
-              <strong className="text-[#171D19]">{totalFilteredCount}</strong> users
+              Showing <strong className="text-portal-foreground">{startIndex + 1}</strong> to{' '}
+              <strong className="text-portal-foreground">{Math.min(startIndex + pageSize, totalFilteredCount)}</strong> of{' '}
+              <strong className="text-portal-foreground">{totalFilteredCount}</strong> users
             </span>
 
             {totalPages > 1 && (
@@ -712,7 +731,7 @@ export default function Vision() {
                     onClick={() => setCurrentPage(pageNum)}
                     className={`w-8 h-8 rounded-lg font-bold transition-all text-xs cursor-pointer ${
                       currentPage === pageNum
-                        ? 'bg-[#23804A] text-white shadow-xs'
+                        ? 'bg-portal-primary text-white shadow-xs'
                         : 'text-slate-600 hover:bg-slate-100'
                     }`}
                   >

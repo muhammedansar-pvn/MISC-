@@ -140,13 +140,13 @@ function FacultyLeavesContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/faculty" className="hover:text-[#23804A] transition-colors">
+            <Link href="/faculty" className="hover:text-portal-primary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Leave Applications</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Student Leave Applications
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -156,7 +156,7 @@ function FacultyLeavesContent() {
 
         <Link
           href="/faculty"
-          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-[#23804A] px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
+          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-portal-primary px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
         >
           <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Dashboard
         </Link>
@@ -177,7 +177,7 @@ function FacultyLeavesContent() {
       )}
 
       {/* Filter Bar */}
-      <div className="p-4 bg-white rounded-xl border border-[#E3EAE5] shadow-2xs flex flex-col md:flex-row items-center gap-3">
+      <div className="p-4 bg-white rounded-xl border border-portal-border shadow-2xs flex flex-col md:flex-row items-center gap-3">
         <div className="relative flex-1 w-full">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -185,7 +185,7 @@ function FacultyLeavesContent() {
             placeholder="Search leaves by student name, reg number, or reason..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A]"
+            className="w-full pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary"
           />
         </div>
 
@@ -194,7 +194,7 @@ function FacultyLeavesContent() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="w-full md:w-44 py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] bg-white text-slate-700 font-medium"
+            className="w-full md:w-44 py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary bg-white text-slate-700 font-medium"
           >
             <option value="PENDING">Pending Review</option>
             <option value="APPROVED">Approved</option>
@@ -207,7 +207,7 @@ function FacultyLeavesContent() {
       {/* Leaves List */}
       <div className="space-y-4">
         {filteredLeaves.length === 0 ? (
-          <div className="p-12 text-center bg-white rounded-xl border border-[#E3EAE5] space-y-2">
+          <div className="p-12 text-center bg-white rounded-xl border border-portal-border space-y-2">
             <FileCheck className="w-10 h-10 text-slate-300 mx-auto" />
             <p className="text-sm font-bold text-slate-700">No leave requests found</p>
             <p className="text-xs text-slate-400">
@@ -223,7 +223,7 @@ function FacultyLeavesContent() {
             return (
               <div
                 key={leave._id}
-                className="p-5 bg-white rounded-xl border border-[#E3EAE5] shadow-2xs space-y-3.5"
+                className="p-5 bg-white rounded-xl border border-portal-border shadow-2xs space-y-3.5"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                   <div className="flex items-center space-x-3">
@@ -232,7 +232,7 @@ function FacultyLeavesContent() {
                     </div>
                     <div>
                       <div className="flex items-center space-x-2">
-                        <h3 className="font-bold text-sm text-[#171D19]">
+                        <h3 className="font-bold text-sm text-portal-foreground">
                           {student?.nameEnglish || 'Student'}
                         </h3>
                         <span className="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">
@@ -251,7 +251,7 @@ function FacultyLeavesContent() {
                   {/* Dates */}
                   <div className="flex items-center space-x-4 text-xs font-semibold text-slate-700">
                     <div className="flex items-center space-x-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
-                      <Calendar className="w-3.5 h-3.5 text-[#23804A]" />
+                      <Calendar className="w-3.5 h-3.5 text-portal-primary" />
                       <span>
                         {new Date(leave.dateRange.startDate).toLocaleDateString()} – {new Date(leave.dateRange.endDate).toLocaleDateString()}
                       </span>
@@ -281,7 +281,7 @@ function FacultyLeavesContent() {
                     <button
                       type="button"
                       onClick={() => handleOpenReview(leave, 'APPROVE')}
-                      className="inline-flex items-center px-4 py-1.5 text-xs font-bold text-white bg-[#23804A] hover:bg-[#1B6F41] rounded-lg shadow-2xs transition-colors"
+                      className="inline-flex items-center px-4 py-1.5 text-xs font-bold text-white bg-portal-primary hover:bg-portal-secondary rounded-lg shadow-2xs transition-colors"
                     >
                       <Check className="w-3.5 h-3.5 mr-1" />
                       <span>Approve Leave</span>
@@ -305,7 +305,7 @@ function FacultyLeavesContent() {
       {selectedLeave && reviewAction && (
         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
-            <h3 className="font-bold text-base text-[#171D19]">
+            <h3 className="font-bold text-base text-portal-foreground">
               {reviewAction === 'APPROVE' ? 'Approve Leave Application' : 'Reject Leave Application'}
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -323,7 +323,7 @@ function FacultyLeavesContent() {
                 value={reviewRemarks}
                 onChange={(e) => setReviewRemarks(e.target.value)}
                 placeholder="Enter remarks or approval notes..."
-                className="w-full p-2.5 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A]"
+                className="w-full p-2.5 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary"
               />
             </div>
 
@@ -345,7 +345,7 @@ function FacultyLeavesContent() {
                 disabled={submittingReview}
                 className={`px-4 py-2 text-xs font-bold text-white rounded-lg shadow-2xs transition-colors ${
                   reviewAction === 'APPROVE'
-                    ? 'bg-[#23804A] hover:bg-[#1B6F41]'
+                    ? 'bg-portal-primary hover:bg-portal-secondary'
                     : 'bg-red-600 hover:bg-red-700'
                 }`}
               >

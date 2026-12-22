@@ -147,27 +147,27 @@ export const OtpVerificationModalClient: React.FC<OtpVerificationModalClientProp
     <div className="space-y-6">
       {/* Header */}
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#2F7C7A]/10 text-[#2F7C7A] mb-2">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-portal-secondary/10 text-portal-secondary mb-2">
           <ShieldCheck className="w-8 h-8" />
         </div>
-        <h2 className="font-serif text-2xl font-bold text-[#132238] tracking-tight">
+        <h2 className="font-serif text-2xl font-bold text-portal-foreground tracking-tight">
           2-Step Verification
         </h2>
         <p className="text-xs text-slate-500 leading-relaxed max-w-sm mx-auto">
           We have sent a 6-digit security code to{' '}
-          <strong className="text-[#132238] font-mono">{maskedEmail || 'your email'}</strong>.
+          <strong className="text-portal-foreground font-mono">{maskedEmail || 'your email'}</strong>.
         </p>
       </div>
 
       {/* Countdown Banner */}
       <div className="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
         <div className="flex items-center space-x-2 text-slate-600">
-          <Clock className="w-4 h-4 text-[#2F7C7A]" />
+          <Clock className="w-4 h-4 text-portal-secondary" />
           <span>Code Expires In:</span>
         </div>
         <span
           className={`font-mono font-bold px-2 py-0.5 rounded ${
-            expirySeconds < 60 ? 'bg-rose-100 text-rose-700' : 'bg-[#2F7C7A]/10 text-[#2F7C7A]'
+            expirySeconds < 60 ? 'bg-rose-100 text-rose-700' : 'bg-portal-secondary/10 text-portal-secondary'
           }`}
         >
           {formatTime(expirySeconds)}
@@ -206,7 +206,7 @@ export const OtpVerificationModalClient: React.FC<OtpVerificationModalClientProp
                 value={digit}
                 onChange={(e) => handleDigitChange(idx, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(idx, e)}
-                className="w-11 h-13 text-center text-xl font-bold font-mono border-2 border-[#E2E8E0] rounded-xl bg-white text-[#132238] focus:outline-none focus:border-[#2F7C7A] focus:ring-2 focus:ring-[#2F7C7A]/20 transition-all"
+                className="w-11 h-13 text-center text-xl font-bold font-mono border-2 border-portal-border rounded-xl bg-white text-portal-foreground focus:outline-none focus:border-portal-secondary focus:ring-2 focus:ring-portal-secondary/20 transition-all"
               />
             ))}
           </div>
@@ -216,7 +216,7 @@ export const OtpVerificationModalClient: React.FC<OtpVerificationModalClientProp
           <button
             type="submit"
             disabled={loading || expirySeconds <= 0}
-            className="w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs flex items-center justify-center cursor-pointer"
+            className="w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary focus:outline-none focus:ring-2 focus:ring-portal-secondary transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs flex items-center justify-center cursor-pointer"
           >
             {loading ? (
               <>
@@ -244,7 +244,7 @@ export const OtpVerificationModalClient: React.FC<OtpVerificationModalClientProp
           type="button"
           onClick={handleResend}
           disabled={resendCooldown > 0 || isResending}
-          className="text-[#2F7C7A] font-bold hover:underline disabled:opacity-50 disabled:hover:no-underline inline-flex items-center cursor-pointer"
+          className="text-portal-secondary font-bold hover:underline disabled:opacity-50 disabled:hover:no-underline inline-flex items-center cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 mr-1 ${isResending ? 'animate-spin' : ''}`} />
           {resendCooldown > 0 ? `Resend Code (${resendCooldown}s)` : 'Resend Code'}

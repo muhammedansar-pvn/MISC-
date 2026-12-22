@@ -167,15 +167,15 @@ function ParentLoginForm() {
   };
 
   return (
-    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-[#E2E8E0] shadow-xs">
+    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-portal-border shadow-xs">
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#2F7C7A]/10 text-[#2F7C7A] mb-2">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-portal-secondary/10 text-portal-secondary mb-2">
           {step === 'EMAIL' ? <Mail className="w-8 h-8" /> : <KeyRound className="w-8 h-8" />}
         </div>
-        <h2 className="font-serif text-3xl font-bold text-[#132238] tracking-tight">
+        <h2 className="font-serif text-3xl font-bold text-portal-foreground tracking-tight">
           Parent Portal Sign In
         </h2>
-        <p className="text-sm text-[#475569]">
+        <p className="text-sm text-portal-muted">
           {step === 'EMAIL'
             ? 'Sign in password-free using your registered parent email address.'
             : `Enter the 6-digit one-time code sent to ${maskedEmail || email}.`}
@@ -192,7 +192,7 @@ function ParentLoginForm() {
             <div>
               <Link
                 href={`/auth/parent/verify-email?email=${encodeURIComponent(unverifiedEmail)}`}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2F7C7A] hover:underline bg-white px-3 py-1.5 rounded-lg border border-[#2F7C7A]/20 shadow-2xs transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-portal-secondary hover:underline bg-white px-3 py-1.5 rounded-lg border border-portal-secondary/20 shadow-2xs transition-colors"
               >
                 Verify Parent Email Now &rarr;
               </Link>
@@ -213,12 +213,12 @@ function ParentLoginForm() {
           <div>
             <label
               htmlFor="parent-email"
-              className="block text-xs font-bold uppercase tracking-wider text-[#132238] mb-2"
+              className="block text-xs font-bold uppercase tracking-wider text-portal-foreground mb-2"
             >
               Registered Parent Email Address
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-portal-muted">
                 <Mail className="w-4 h-4" />
               </div>
               <input
@@ -229,10 +229,10 @@ function ParentLoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="father@example.com"
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#E2E8E0] bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-portal-border bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all"
               />
             </div>
-            <p className="text-xs text-[#64748B] mt-2">
+            <p className="text-xs text-portal-muted mt-2">
               Markaz Sanaviyya parent accounts are 100% password-free. We verify identity via one-time email OTP.
             </p>
           </div>
@@ -241,7 +241,7 @@ function ParentLoginForm() {
             <button
               type="submit"
               disabled={loading || !email}
-              className="w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:ring-offset-2 transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer flex items-center justify-center space-x-2"
+              className="w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:ring-offset-2 transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer flex items-center justify-center space-x-2"
             >
               {loading ? (
                 <span>SENDING ONE-TIME CODE...</span>
@@ -258,7 +258,7 @@ function ParentLoginForm() {
         <form className="mt-8 space-y-6" onSubmit={handleVerifyOtp}>
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#132238]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-portal-foreground">
                 6-Digit Login Code
               </label>
               <button
@@ -269,7 +269,7 @@ function ParentLoginForm() {
                   setError('');
                   setSuccessMsg('');
                 }}
-                className="text-xs text-[#2F7C7A] hover:underline cursor-pointer flex items-center space-x-1"
+                className="text-xs text-portal-secondary hover:underline cursor-pointer flex items-center space-x-1"
               >
                 <ArrowLeft className="w-3 h-3" />
                 <span>Change email</span>
@@ -289,21 +289,21 @@ function ParentLoginForm() {
                   value={digit}
                   onChange={(e) => handleOtpChange(idx, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                  className="w-12 h-14 text-center font-mono text-2xl font-bold rounded-xl border border-[#E2E8E0] bg-white text-[#132238] focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all"
+                  className="w-12 h-14 text-center font-mono text-2xl font-bold rounded-xl border border-portal-border bg-white text-portal-foreground focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all"
                 />
               ))}
             </div>
 
-            <div className="flex items-center justify-between text-xs text-[#64748B] pt-2">
+            <div className="flex items-center justify-between text-xs text-portal-muted pt-2">
               <span className="flex items-center space-x-1">
-                <ShieldCheck className="w-4 h-4 text-[#2F7C7A]" />
+                <ShieldCheck className="w-4 h-4 text-portal-secondary" />
                 <span>Valid for 10 minutes</span>
               </span>
               <button
                 type="button"
                 disabled={resendCooldown > 0 || loading}
                 onClick={handleResend}
-                className="text-[#2F7C7A] hover:underline disabled:text-gray-400 font-semibold cursor-pointer flex items-center space-x-1"
+                className="text-portal-secondary hover:underline disabled:text-gray-400 font-semibold cursor-pointer flex items-center space-x-1"
               >
                 <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
                 <span>
@@ -317,7 +317,7 @@ function ParentLoginForm() {
             <button
               type="submit"
               disabled={loading || otpDigits.join('').length !== 6}
-              className="w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:ring-offset-2 transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer flex items-center justify-center space-x-2"
+              className="w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:ring-offset-2 transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer flex items-center justify-center space-x-2"
             >
               {loading ? (
                 <span>VERIFYING & SIGNING IN...</span>
@@ -332,10 +332,10 @@ function ParentLoginForm() {
         </form>
       )}
 
-      <div className="text-center pt-4 border-t border-[#E2E8E0]">
+      <div className="text-center pt-4 border-t border-portal-border">
         <Link
           href="/login"
-          className="text-xs font-semibold text-[#475569] hover:text-[#2F7C7A] transition-colors cursor-pointer"
+          className="text-xs font-semibold text-portal-muted hover:text-portal-secondary transition-colors cursor-pointer"
         >
           Staff / Student Login Portal &rarr;
         </Link>
@@ -348,8 +348,8 @@ export default function ParentLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-md w-full bg-white p-12 rounded-2xl border border-[#E2E8E0] text-center space-y-3">
-          <div className="w-8 h-8 border-4 border-[#2F7C7A] border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="max-w-md w-full bg-white p-12 rounded-2xl border border-portal-border text-center space-y-3">
+          <div className="w-8 h-8 border-4 border-portal-secondary border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-xs font-semibold text-slate-600">Loading parent portal sign-in...</p>
         </div>
       }

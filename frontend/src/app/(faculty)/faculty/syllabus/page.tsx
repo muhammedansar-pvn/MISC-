@@ -202,13 +202,13 @@ function FacultySyllabusContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/faculty" className="hover:text-[#23804A] transition-colors">
+            <Link href="/faculty" className="hover:text-portal-primary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Syllabus & Teaching Progress</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Curriculum Syllabuses & Teaching Progress
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -218,7 +218,7 @@ function FacultySyllabusContent() {
 
         <Link
           href="/faculty"
-          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-[#23804A] px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
+          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-portal-primary px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
         >
           <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Dashboard
         </Link>
@@ -238,7 +238,7 @@ function FacultySyllabusContent() {
       )}
 
       {/* Filter Bar */}
-      <div className="p-4 bg-white rounded-xl border border-[#E3EAE5] shadow-2xs flex flex-col md:flex-row items-center gap-3">
+      <div className="p-4 bg-white rounded-xl border border-portal-border shadow-2xs flex flex-col md:flex-row items-center gap-3">
         <div className="relative flex-1 w-full">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -246,7 +246,7 @@ function FacultySyllabusContent() {
             placeholder="Search syllabus by title, kitab, or subject..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A]"
+            className="w-full pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary"
           />
         </div>
 
@@ -255,7 +255,7 @@ function FacultySyllabusContent() {
           <select
             value={selectedSubjectId}
             onChange={(e) => setSelectedSubjectId(e.target.value)}
-            className="w-full md:w-56 py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#23804A] bg-white text-slate-700 font-medium"
+            className="w-full md:w-56 py-2 px-3 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-primary bg-white text-slate-700 font-medium"
           >
             <option value="">All Assigned Subjects</option>
             {subjects.map((sub) => (
@@ -270,7 +270,7 @@ function FacultySyllabusContent() {
       {/* Syllabus Accordion */}
       <div className="space-y-4">
         {filteredSyllabuses.length === 0 ? (
-          <div className="p-12 text-center bg-white rounded-xl border border-[#E3EAE5] space-y-3">
+          <div className="p-12 text-center bg-white rounded-xl border border-portal-border space-y-3">
             <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
             <p className="text-sm font-bold text-slate-700">No syllabus documents found</p>
             <p className="text-xs text-slate-400 max-w-sm mx-auto">
@@ -287,7 +287,7 @@ function FacultySyllabusContent() {
             return (
               <div
                 key={syl._id}
-                className="bg-white rounded-xl border border-[#E3EAE5] shadow-2xs overflow-hidden transition-all"
+                className="bg-white rounded-xl border border-portal-border shadow-2xs overflow-hidden transition-all"
               >
                 {/* Accordion Header */}
                 <button
@@ -299,11 +299,11 @@ function FacultySyllabusContent() {
                       <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-100 text-slate-800">
                         {subject?.code || subject?.subjectCode || 'COURSE'}
                       </span>
-                      <h3 className="font-bold text-base text-[#171D19]">
+                      <h3 className="font-bold text-base text-portal-foreground">
                         {syl.title || syl.kitabName}
                       </h3>
                       {syl.version && (
-                        <span className="text-[11px] font-semibold text-[#23804A] bg-[#EAF2EC] px-2 py-0.5 rounded">
+                        <span className="text-[11px] font-semibold text-portal-primary bg-portal-page px-2 py-0.5 rounded">
                           v{syl.version}
                         </span>
                       )}
@@ -322,11 +322,11 @@ function FacultySyllabusContent() {
                     <div className="w-36 text-right space-y-1">
                       <div className="flex justify-between text-[11px] font-bold">
                         <span className="text-slate-500">Progress</span>
-                        <span className="text-[#23804A]">{progress}%</span>
+                        <span className="text-portal-primary">{progress}%</span>
                       </div>
                       <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                         <div
-                          className="bg-[#23804A] h-full rounded-full transition-all duration-300"
+                          className="bg-portal-primary h-full rounded-full transition-all duration-300"
                           style={{ width: `${progress}%` }}
                         />
                       </div>
@@ -345,14 +345,14 @@ function FacultySyllabusContent() {
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center space-x-1.5">
-                          <Layers className="w-4 h-4 text-[#23804A]" />
+                          <Layers className="w-4 h-4 text-portal-primary" />
                           <span>Curriculum Units & Teaching Milestones</span>
                         </span>
                         <button
                           type="button"
                           onClick={() => handleSaveProgress(syl)}
                           disabled={savingId === syl._id}
-                          className="inline-flex items-center px-3.5 py-1.5 text-xs font-bold text-white bg-[#23804A] hover:bg-[#1B6F41] rounded-lg shadow-2xs transition-colors disabled:opacity-50"
+                          className="inline-flex items-center px-3.5 py-1.5 text-xs font-bold text-white bg-portal-primary hover:bg-portal-secondary rounded-lg shadow-2xs transition-colors disabled:opacity-50"
                         >
                           <Save className="w-3.5 h-3.5 mr-1.5" />
                           {savingId === syl._id ? 'Saving...' : 'Save Teaching Progress'}
@@ -375,10 +375,10 @@ function FacultySyllabusContent() {
                                   <button
                                     type="button"
                                     onClick={() => handleToggleUnit(sylIdx, uIdx)}
-                                    className="text-slate-400 hover:text-[#23804A] transition-colors"
+                                    className="text-slate-400 hover:text-portal-primary transition-colors"
                                   >
                                     {unit.isCompleted ? (
-                                      <CheckCircle2 className="w-5 h-5 text-[#23804A]" />
+                                      <CheckCircle2 className="w-5 h-5 text-portal-primary" />
                                     ) : (
                                       <Circle className="w-5 h-5" />
                                     )}
@@ -436,7 +436,7 @@ function FacultySyllabusContent() {
                                           }`}
                                         >
                                           {isDone ? (
-                                            <CheckSquare className="w-3.5 h-3.5 text-[#23804A] shrink-0" />
+                                            <CheckSquare className="w-3.5 h-3.5 text-portal-primary shrink-0" />
                                           ) : (
                                             <div className="w-3.5 h-3.5 rounded border border-slate-300 shrink-0" />
                                           )}
@@ -461,7 +461,7 @@ function FacultySyllabusContent() {
                         <button
                           type="button"
                           onClick={() => openSecureFile(syl.fileUrl)}
-                          className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#23804A] hover:bg-[#1B6F41] text-white text-xs font-semibold cursor-pointer"
+                          className="inline-flex items-center px-3 py-1.5 rounded-lg bg-portal-primary hover:bg-portal-secondary text-white text-xs font-semibold cursor-pointer"
                         >
                           <FileText className="w-3.5 h-3.5 mr-1.5" /> View Document
                         </button>

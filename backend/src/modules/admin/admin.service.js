@@ -23,7 +23,6 @@ const syncFacultyProfileStatus = async (user) => {
 const getExternalModels = () => ({
   Event: require("../events/event.model"),
   Exam: require("../exams/exam.model"),
-  Payment: require("../payments/payment.model"),
 });
 
 const createUserInvitation = async ({ name, email, username, role, department, mobile, status }) => {
@@ -504,9 +503,9 @@ const deleteUser = async (id, currentAdminId) => {
 };
 
 const getDashboardStats = async () => {
-  const { Event, Exam, Payment } = getExternalModels();
+  const { Event, Exam } = getExternalModels();
 
-  const [userStatsFacet, events, exams, payments] = await Promise.all([
+  const [userStatsFacet, events, exams] = await Promise.all([
     User.aggregate([
       { $match: { isDeleted: { $ne: true } } },
       {
@@ -517,12 +516,12 @@ const getDashboardStats = async () => {
           institutions: [{ $match: { role: "INSTITUTION" } }, { $count: "count" }],
           students: [{ $match: { role: "STUDENT" } }, { $count: "count" }],
           faculty: [{ $match: { role: "FACULTY" } }, { $count: "count" }],
+          
         },
       },
     ]),
     Event.countDocuments().catch(() => 0),
     Exam.countDocuments().catch(() => 0),
-    Payment.countDocuments().catch(() => 0),
   ]);
 
   const facet = (userStatsFacet && userStatsFacet[0]) || {};
@@ -537,7 +536,6 @@ const getDashboardStats = async () => {
     faculty: extractCount(facet.faculty),
     events,
     exams,
-    payments,
   };
 };
 

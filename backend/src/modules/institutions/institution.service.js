@@ -49,7 +49,7 @@ const updateInstitution = async (id, updateData) => {
   if (updateData.institutionCode) {
     updateData.institutionCode = updateData.institutionCode.toUpperCase();
   }
-  return InstitutionProfile.findByIdAndUpdate(id, updateData, { new: true, runValidators: true });
+  return InstitutionProfile.findByIdAndUpdate(id, updateData, { returnDocument: "after", runValidators: true });
 };
 
 module.exports = {

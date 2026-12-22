@@ -64,12 +64,12 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
     <button
       onClick={handleExport}
       disabled={loading}
-      className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#132238] transition-all shadow-2xs cursor-pointer disabled:opacity-50"
+      className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-portal-foreground transition-all shadow-2xs cursor-pointer disabled:opacity-50"
     >
       {loading ? (
-        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#2F7C7A]" />
+        <Loader2 className="w-3.5 h-3.5 animate-spin text-portal-secondary" />
       ) : (
-        <Download className="w-3.5 h-3.5 text-[#2F7C7A]" />
+        <Download className="w-3.5 h-3.5 text-portal-secondary" />
       )}
       <span>{label}</span>
     </button>

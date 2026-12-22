@@ -63,7 +63,7 @@ export default function StudentProgressPage() {
 
   const getScoreColor = (score: number) => {
     if (score >= 85) return 'from-emerald-500 to-green-600';
-    if (score >= 70) return 'from-[#23804A] to-cyan-600';
+    if (score >= 70) return 'from-portal-primary to-cyan-600';
     if (score >= 50) return 'from-amber-500 to-amber-600';
     return 'from-rose-500 to-rose-600';
   };
@@ -97,13 +97,13 @@ export default function StudentProgressPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/student" className="hover:text-[#23804A] transition-colors">
+            <Link href="/student" className="hover:text-portal-primary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Development</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Holistic Development & Progress
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
@@ -118,7 +118,7 @@ export default function StudentProgressPage() {
               <select
                 value={selectedScoreId}
                 onChange={(e) => setSelectedScoreId(e.target.value)}
-                className="py-2 pl-3 pr-8 text-xs font-semibold text-slate-800 bg-white border border-[#E3EAE5] rounded-lg shadow-2xs focus:outline-hidden focus:border-[#23804A] appearance-none cursor-pointer"
+                className="py-2 pl-3 pr-8 text-xs font-semibold text-slate-800 bg-white border border-portal-border rounded-lg shadow-2xs focus:outline-hidden focus:border-portal-primary appearance-none cursor-pointer"
               >
                 {scores.map((sc) => (
                   <option key={sc._id} value={sc._id}>
@@ -133,11 +133,11 @@ export default function StudentProgressPage() {
           <button
             onClick={() => loadScores(true)}
             disabled={loading || refreshing}
-            className="p-2 rounded-lg border border-[#E3EAE5] bg-white text-slate-600 hover:text-[#23804A] hover:bg-slate-50 shadow-2xs transition-all disabled:opacity-50"
+            className="p-2 rounded-lg border border-portal-border bg-white text-slate-600 hover:text-portal-primary hover:bg-slate-50 shadow-2xs transition-all disabled:opacity-50"
             title="Refresh progress scores"
             aria-label="Refresh progress scores"
           >
-            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-[#23804A]' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-portal-primary' : ''}`} />
           </button>
         </div>
       </div>
@@ -153,7 +153,7 @@ export default function StudentProgressPage() {
           </div>
         </div>
       ) : error ? (
-        <div className="bg-white rounded-xl border border-[#E3EAE5] p-12 text-center space-y-3 shadow-2xs">
+        <div className="bg-white rounded-xl border border-portal-border p-12 text-center space-y-3 shadow-2xs">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto border border-rose-200">
             <AlertCircle className="w-6 h-6" />
           </div>
@@ -161,18 +161,18 @@ export default function StudentProgressPage() {
           <p className="text-xs text-slate-500 max-w-md mx-auto">{error}</p>
           <button
             onClick={() => loadScores(true)}
-            className="text-xs font-semibold px-4 py-2 rounded-lg bg-[#23804A] text-white hover:bg-[#1B6F41] transition-all"
+            className="text-xs font-semibold px-4 py-2 rounded-lg bg-portal-primary text-white hover:bg-portal-secondary transition-all"
           >
             Try Again
           </button>
         </div>
       ) : !activeScore ? (
         /* Empty State */
-        <div className="bg-white rounded-xl border border-[#E3EAE5] p-12 sm:p-16 text-center space-y-3 shadow-2xs">
-          <div className="w-16 h-16 rounded-2xl bg-[#EAF2EC] text-[#23804A] flex items-center justify-center mx-auto border border-[#23804A]/20">
+        <div className="bg-white rounded-xl border border-portal-border p-12 sm:p-16 text-center space-y-3 shadow-2xs">
+          <div className="w-16 h-16 rounded-2xl bg-portal-page text-portal-primary flex items-center justify-center mx-auto border border-portal-primary/20">
             <TrendingUp className="w-8 h-8" />
           </div>
-          <h3 className="text-base font-bold text-[#171D19]">No development scores recorded yet</h3>
+          <h3 className="text-base font-bold text-portal-foreground">No development scores recorded yet</h3>
           <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
             Your periodic holistic development evaluations will appear here once submitted by your designated Usthad and faculty advisors.
           </p>
@@ -181,18 +181,18 @@ export default function StudentProgressPage() {
         /* Populated Development View */
         <div className="space-y-6">
           {/* Overall Composite Score Banner */}
-          <div className="bg-white rounded-2xl border border-[#E3EAE5] p-6 sm:p-8 shadow-2xs">
+          <div className="bg-white rounded-2xl border border-portal-border p-6 sm:p-8 shadow-2xs">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EAF2EC] text-[#23804A] border border-[#23804A]/20">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-portal-page text-portal-primary border border-portal-primary/20">
                     {formatTermLabel(activeScore.term)}
                   </span>
                   <span className="text-xs text-slate-500 font-medium">
                     {activeScore.academicYearId?.yearName || 'Academic Year'}
                   </span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#171D19]">
+                <h2 className="text-xl sm:text-2xl font-bold font-serif text-portal-foreground">
                   Overall Holistic Development Aggregate
                 </h2>
                 <p className="text-xs text-slate-500 max-w-xl">
@@ -207,7 +207,7 @@ export default function StudentProgressPage() {
                     Composite Score
                   </span>
                   <div className="flex items-baseline space-x-1">
-                    <span className="text-3xl sm:text-4xl font-mono font-bold text-[#171D19]">
+                    <span className="text-3xl sm:text-4xl font-mono font-bold text-portal-foreground">
                       {activeScore.overallDevelopmentScore}
                     </span>
                     <span className="text-xs text-slate-400 font-mono">/ 100</span>
@@ -220,7 +220,7 @@ export default function StudentProgressPage() {
                     {getScoreBadge(activeScore.overallDevelopmentScore).label}
                   </span>
                 </div>
-                <div className="w-14 h-14 rounded-xl bg-gradient-to-tr from-[#23804A] to-[#78A887] text-white flex items-center justify-center shadow-md shadow-[#23804A]/20">
+                <div className="w-14 h-14 rounded-xl bg-gradient-to-tr from-portal-primary to-portal-success text-white flex items-center justify-center shadow-md shadow-portal-primary/20">
                   <Award className="w-7 h-7" />
                 </div>
               </div>
@@ -244,7 +244,7 @@ export default function StudentProgressPage() {
           {/* 5 Core Dimensions Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* 1. Academic Performance */}
-            <div className="bg-white rounded-xl border border-[#E3EAE5] p-5 shadow-2xs space-y-4">
+            <div className="bg-white rounded-xl border border-portal-border p-5 shadow-2xs space-y-4">
               <div className="flex items-start justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="w-9 h-9 rounded-lg bg-green-50 text-green-700 flex items-center justify-center shrink-0">
@@ -281,7 +281,7 @@ export default function StudentProgressPage() {
             </div>
 
             {/* 2. Spiritual Growth */}
-            <div className="bg-white rounded-xl border border-[#E3EAE5] p-5 shadow-2xs space-y-4">
+            <div className="bg-white rounded-xl border border-portal-border p-5 shadow-2xs space-y-4">
               <div className="flex items-start justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
@@ -318,7 +318,7 @@ export default function StudentProgressPage() {
             </div>
 
             {/* 3. Skill & Creativity */}
-            <div className="bg-white rounded-xl border border-[#E3EAE5] p-5 shadow-2xs space-y-4">
+            <div className="bg-white rounded-xl border border-portal-border p-5 shadow-2xs space-y-4">
               <div className="flex items-start justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="w-9 h-9 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
@@ -355,7 +355,7 @@ export default function StudentProgressPage() {
             </div>
 
             {/* 4. Leadership & Social Conduct */}
-            <div className="bg-white rounded-xl border border-[#E3EAE5] p-5 shadow-2xs space-y-4">
+            <div className="bg-white rounded-xl border border-portal-border p-5 shadow-2xs space-y-4">
               <div className="flex items-start justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="w-9 h-9 rounded-lg bg-green-50 text-green-700 flex items-center justify-center shrink-0">
@@ -393,10 +393,10 @@ export default function StudentProgressPage() {
           </div>
 
           {/* 5. Linguistic Competency with Arabic / English / Urdu Breakdown */}
-          <div className="bg-white rounded-xl border border-[#E3EAE5] p-6 shadow-2xs space-y-5">
+          <div className="bg-white rounded-xl border border-portal-border p-6 shadow-2xs space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-green-50 text-[#23804A] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-green-50 text-portal-primary flex items-center justify-center shrink-0">
                   <Languages className="w-5 h-5" />
                 </div>
                 <div>
@@ -412,7 +412,7 @@ export default function StudentProgressPage() {
                 <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
                   Linguistic Overall
                 </span>
-                <span className="text-xl font-bold font-mono text-[#23804A]">
+                <span className="text-xl font-bold font-mono text-portal-primary">
                   {activeScore.linguisticScore?.overall ?? 0}
                   <span className="text-xs text-slate-400 font-normal"> /100</span>
                 </span>
@@ -482,8 +482,8 @@ export default function StudentProgressPage() {
 
           {/* Evaluator Remarks (if present) */}
           {activeScore.remarks && (
-            <div className="bg-white rounded-xl border border-[#E3EAE5] p-5 shadow-2xs space-y-2">
-              <div className="flex items-center space-x-2 text-[#23804A]">
+            <div className="bg-white rounded-xl border border-portal-border p-5 shadow-2xs space-y-2">
+              <div className="flex items-center space-x-2 text-portal-primary">
                 <MessageSquare className="w-4 h-4" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
                   Evaluator Observations & Recommendations

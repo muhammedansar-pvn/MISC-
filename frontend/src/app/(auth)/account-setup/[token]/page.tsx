@@ -75,8 +75,8 @@ export default function AccountSetupPage() {
       return;
     }
 
-    if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters long.');
+    if (formData.password.length < 8 || !/[A-Za-z]/.test(formData.password) || !/[0-9]/.test(formData.password)) {
+      setError('Password must be at least 8 characters and include a letter and a number.');
       return;
     }
 
@@ -105,23 +105,23 @@ export default function AccountSetupPage() {
 
   if (verifying) {
     return (
-      <div className="max-w-md w-full bg-white p-12 rounded-2xl border border-[#E2E8E0] text-center space-y-4 shadow-xs">
-        <div className="w-10 h-10 border-4 border-[#2F7C7A] border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-sm font-semibold text-[#132238]">Verifying invitation token...</p>
+      <div className="max-w-md w-full bg-white p-12 rounded-2xl border border-portal-border text-center space-y-4 shadow-xs">
+        <div className="w-10 h-10 border-4 border-portal-secondary border-t-transparent rounded-full animate-spin mx-auto" />
+        <p className="text-sm font-semibold text-portal-foreground">Verifying invitation token...</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-[#E2E8E0] shadow-xs">
+    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-portal-border shadow-xs">
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#2F7C7A]/10 text-[#2F7C7A] mb-2">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-portal-secondary/10 text-portal-secondary mb-2">
           <UserCheck className="w-8 h-8" />
         </div>
-        <h2 className="font-serif text-3xl font-bold text-[#132238] tracking-tight">
+        <h2 className="font-serif text-3xl font-bold text-portal-foreground tracking-tight">
           Account Setup
         </h2>
-        <p className="text-sm text-[#475569]">
+        <p className="text-sm text-portal-muted">
           Complete your MISC Portal user registration
         </p>
       </div>
@@ -135,7 +135,7 @@ export default function AccountSetupPage() {
           </p>
           <Link
             href="/login"
-            className="inline-block w-full bg-[#2F7C7A] text-white py-3 px-4 rounded-xl font-bold hover:bg-[#256361] transition-all text-xs tracking-wider uppercase text-center cursor-pointer"
+            className="inline-block w-full bg-portal-secondary text-white py-3 px-4 rounded-xl font-bold hover:bg-portal-secondary transition-all text-xs tracking-wider uppercase text-center cursor-pointer"
           >
             RETURN TO LOGIN
           </Link>
@@ -150,7 +150,7 @@ export default function AccountSetupPage() {
           <button
             type="button"
             onClick={() => router.push('/login')}
-            className="w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] transition-all text-xs tracking-wider uppercase cursor-pointer"
+            className="w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary transition-all text-xs tracking-wider uppercase cursor-pointer"
           >
             GO TO LOGIN
           </button>
@@ -172,11 +172,11 @@ export default function AccountSetupPage() {
 
           <div className="space-y-4">
             <div>
-              <label htmlFor="username" className="block text-xs font-bold uppercase tracking-wider text-[#132238] mb-2">
+              <label htmlFor="username" className="block text-xs font-bold uppercase tracking-wider text-portal-foreground mb-2">
                 Username *
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-portal-muted">
                   <User className="w-4 h-4" />
                 </div>
                 <input
@@ -188,17 +188,17 @@ export default function AccountSetupPage() {
                   value={formData.username}
                   onChange={handleChange}
                   placeholder="choose_username"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#E2E8E0] bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-portal-border bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-xs font-bold uppercase tracking-wider text-[#132238] mb-2">
+              <label htmlFor="password" className="block text-xs font-bold uppercase tracking-wider text-portal-foreground mb-2">
                 Create Password *
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-portal-muted">
                   <Lock className="w-4 h-4" />
                 </div>
                 <input
@@ -210,12 +210,12 @@ export default function AccountSetupPage() {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-12 py-3 rounded-xl border border-[#E2E8E0] bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all"
+                  className="w-full pl-10 pr-12 py-3 rounded-xl border border-portal-border bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#64748B] hover:text-[#132238] cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-portal-muted hover:text-portal-foreground cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -223,11 +223,11 @@ export default function AccountSetupPage() {
             </div>
 
             <div>
-              <label htmlFor="confirmPassword" className="block text-xs font-bold uppercase tracking-wider text-[#132238] mb-2">
+              <label htmlFor="confirmPassword" className="block text-xs font-bold uppercase tracking-wider text-portal-foreground mb-2">
                 Confirm Password *
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-portal-muted">
                   <Lock className="w-4 h-4" />
                 </div>
                 <input
@@ -239,12 +239,12 @@ export default function AccountSetupPage() {
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-12 py-3 rounded-xl border border-[#E2E8E0] bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all"
+                  className="w-full pl-10 pr-12 py-3 rounded-xl border border-portal-border bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#64748B] hover:text-[#132238] cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-portal-muted hover:text-portal-foreground cursor-pointer"
                 >
                   {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -255,7 +255,7 @@ export default function AccountSetupPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] focus:outline-none transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer"
+            className="w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary focus:outline-none transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer"
           >
             {loading ? 'ACTIVATING ACCOUNT...' : 'COMPLETE ACCOUNT SETUP'}
           </button>

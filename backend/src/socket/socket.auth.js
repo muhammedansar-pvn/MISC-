@@ -27,7 +27,7 @@ const socketAuthMiddleware = async (socket, next) => {
     try {
       decoded = verifyToken(token);
     } catch (jwtErr) {
-      return next(new Error(`Authentication failed: ${jwtErr.message || "Invalid or expired token"}`));
+      return next(new Error("Authentication failed: invalid or expired token"));
     }
 
     const userId = decoded.userId || decoded.id;
@@ -36,8 +36,13 @@ const socketAuthMiddleware = async (socket, next) => {
     }
 
     // Verify account exists and is not deleted/inactive
-    const user = await User.findById(userId).select("role status isDeleted").lean();
-    if (!user || user.isDeleted === true || (user.status !== "ACTIVE" && user.status !== "EMAIL_VERIFIED")) {
+    const user = await User.findById(userId).select("role status isDeleted tokenVersion").lean();
+    if (
+      !user ||
+      user.isDeleted === true ||
+      (user.status !== "ACTIVE" && user.status !== "EMAIL_VERIFIED") ||
+      (decoded.tv || 0) !== (user.tokenVersion || 0)
+    ) {
       return next(new Error("Authentication failed: user account inactive or deleted"));
     }
 

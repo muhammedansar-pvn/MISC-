@@ -7,7 +7,6 @@ const studentRoutes = require("../modules/students/student.routes");
 const facultyRoutes = require("../modules/faculty/faculty.routes");
 const examRoutes = require("../modules/exams/exam.routes");
 const eventRoutes = require("../modules/events/event.routes");
-const paymentRoutes = require("../modules/payments/payment.routes");
 const cmsRoutes = require("../modules/cms/cms.routes");
 const downloadRoutes = require("../modules/downloads/download.routes");
 const enquiryRoutes = require("../modules/enquiries/enquiry.routes");
@@ -60,7 +59,6 @@ const { requireAuth } = require("../middleware/auth.middleware");
 const { requireRole } = require("../middleware/role.middleware");
 const { generateFileAccessToken } = require("../shared/utils/jwt");
 const path = require("path");
-const env = require("../config/env");
 
 const { canAccessUploadedFile } = require("../shared/utils/file-access");
 
@@ -94,7 +92,7 @@ router.get("/uploads/signed-url", requireAuth, async (req, res) => {
 });
 
 // Dev/Test Email Endpoint (Restricted to non-production and ADMIN only)
-if (env.NODE_ENV !== "production") {
+if (process.env.NODE_ENV !== "production") {
   router.get("/test-email", requireAuth, requireRole("ADMIN"), async (req, res) => {
     try {
       const recipient = req.query.to || process.env.SMTP_USER || process.env.SMTP_FROM_EMAIL;
@@ -125,7 +123,6 @@ router.use("/students", studentRoutes);
 router.use("/faculty", facultyRoutes);
 router.use("/exams", examRoutes);
 router.use("/events", eventRoutes);
-router.use("/payments", paymentRoutes);
 router.use("/attendance", attendanceRoutes);
 router.use("/leaves", leaveRoutes);
 router.use("/mentorship", mentorshipRoutes);

@@ -28,7 +28,7 @@ router.get(
 router.post(
   "/",
   requireAuth,
-  requireRole("FACULTY", "ADMIN", "PRINCIPAL", "HOD"),
+  requireRole("FACULTY", "ADMIN", "PRINCIPAL" ),
   uploadArray("attachments", 5),
   handleCreateAssignment
 );
@@ -62,7 +62,7 @@ router.post(
 router.post(
   "/:id/submissions/:submissionId/grade",
   requireAuth,
-  requireRole("FACULTY", "ADMIN", "PRINCIPAL", "HOD"),
+  requireRole("FACULTY", "ADMIN", "PRINCIPAL"),
   handleGradeSubmission
 );
 
@@ -78,7 +78,7 @@ router.get(
 router.put(
   "/:id",
   requireAuth,
-  requireRole("FACULTY", "ADMIN", "PRINCIPAL", "HOD"),
+  requireRole("FACULTY", "ADMIN", "PRINCIPAL"),
   handleUpdateAssignment
 );
 
@@ -86,7 +86,7 @@ router.put(
 router.delete(
   "/:id",
   requireAuth,
-  requireRole("FACULTY", "ADMIN", "PRINCIPAL", "HOD"),
+  requireRole("FACULTY", "ADMIN", "PRINCIPAL"),
   handleDeleteAssignment
 );
 

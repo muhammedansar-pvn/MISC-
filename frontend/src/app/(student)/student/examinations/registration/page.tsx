@@ -6,9 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   getAvailableExamsForRegistration,
   registerStudentForExam,
-  checkExamFeePayment,
 } from '@/services/exam.service';
-import { createPaymentOrder, verifyPayment } from '@/services/payment.service';
 import { getStudentProfile } from '@/services/student.service';
 import { AvailableExamForRegistration, StudentProfile } from '@/types';
 import {
@@ -49,8 +47,6 @@ export default function StudentExamRegistrationPage() {
     isPaid: boolean;
   } | null>(null);
 
-  // Payment states
-  const [payingExamId, setPayingExamId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{
     id: string;
     message: string;
@@ -88,20 +84,6 @@ export default function StudentExamRegistrationPage() {
       ...prev,
       [examId]: !prev[examId],
     }));
-  };
-
-  // Helper to load Razorpay script
-  const loadRazorpayScript = (): Promise<boolean> => {
-    return new Promise((resolve) => {
-      if (typeof window === 'undefined') return resolve(false);
-      if ((window as any).Razorpay) return resolve(true);
-      const script = document.createElement('script');
-      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-      script.async = true;
-      script.onload = () => resolve(true);
-      script.onerror = () => resolve(false);
-      document.body.appendChild(script);
-    });
   };
 
   // Handle student registration submission
@@ -142,7 +124,7 @@ export default function StudentExamRegistrationPage() {
                   _id: reg._id,
                   rollNumber: reg.rollNumber || '',
                   registrationStatus: reg.registrationStatus || 'REGISTERED',
-                  paymentStatus: isPaid ? 'PAID' : 'UNPAID',
+                  feeStatus: isPaid ? 'PAID' : 'PAY_AT_OFFICE',
                   isPaid,
                   createdAt: reg.createdAt,
                 },
@@ -163,124 +145,6 @@ export default function StudentExamRegistrationPage() {
       setConfirmModalExam(null);
     } finally {
       setRegistering(false);
-    }
-  };
-
-  // Handle immediate payment for an exam registration
-  const handleInitiatePayment = async (exam: AvailableExamForRegistration) => {
-    const registrationId = exam.registration?._id;
-    if (!registrationId) {
-      setFeedback({
-        id: exam._id,
-        message: 'Registration record not found. Please register first.',
-        type: 'error',
-      });
-      return;
-    }
-
-    try {
-      setPayingExamId(exam._id);
-      setFeedback(null);
-
-      const orderRes = await createPaymentOrder(registrationId);
-      if (!orderRes.success || !orderRes.data) {
-        throw new Error(orderRes.message || 'Failed to create payment order');
-      }
-
-      const order = orderRes.data;
-
-      // Auto-cleared zero fee exam
-      if (order.freeExam) {
-        setFeedback({
-          id: exam._id,
-          message: 'Exam fee is ₹0. Registration confirmed and Admit Card issued!',
-          type: 'success',
-        });
-        await checkExamFeePayment(registrationId);
-        await loadData();
-        return;
-      }
-
-      const isLoaded = await loadRazorpayScript();
-      if (!isLoaded) {
-        throw new Error('Razorpay SDK failed to load. Please check your network connection.');
-      }
-
-      const options = {
-        key: order.keyId,
-        amount: order.amount,
-        currency: order.currency || 'INR',
-        name: 'Markaz Sanaviyya',
-        description: `Examination Fee - ${exam.title || exam.code}`,
-        order_id: order.orderId,
-        prefill: {
-          name: profile?.nameEnglish || '',
-          email: (profile?.userId as any)?.email || '',
-          contact: profile?.emergencyContactNumber || (profile?.userId as any)?.mobile || '',
-        },
-        theme: {
-          color: '#23804A',
-        },
-        handler: async (response: any) => {
-          try {
-            setFeedback({
-              id: exam._id,
-              message: 'Verifying payment cryptographic signature with Sanaviyya server...',
-              type: 'info',
-            });
-
-            const verifyRes = await verifyPayment({
-              transactionId: order.transactionId,
-              paymentId: order.paymentId,
-              examRegistrationId: registrationId,
-              razorpayOrderId: response.razorpay_order_id || order.orderId,
-              razorpayPaymentId: response.razorpay_payment_id,
-              razorpaySignature: response.razorpay_signature,
-              razorpay_order_id: response.razorpay_order_id || order.orderId,
-              razorpay_payment_id: response.razorpay_payment_id,
-              razorpay_signature: response.razorpay_signature,
-              gateway: 'RAZORPAY',
-            });
-
-            if (verifyRes.success) {
-              setFeedback({
-                id: exam._id,
-                message: 'Payment verified successfully! Hall Ticket has been issued.',
-                type: 'success',
-              });
-              await loadData();
-            } else {
-              setFeedback({
-                id: exam._id,
-                message: verifyRes.message || 'Payment verification failed.',
-                type: 'error',
-              });
-            }
-          } catch (verErr: any) {
-            setFeedback({
-              id: exam._id,
-              message: verErr.response?.data?.message || verErr.message || 'Payment verification failed.',
-              type: 'error',
-            });
-          }
-        },
-        modal: {
-          ondismiss: () => {
-            setPayingExamId(null);
-          },
-        },
-      };
-
-      const razorpayInstance = new (window as any).Razorpay(options);
-      razorpayInstance.open();
-    } catch (err: any) {
-      setFeedback({
-        id: exam._id,
-        message: err.response?.data?.message || err.message || 'Payment initialization failed.',
-        type: 'error',
-      });
-    } finally {
-      setPayingExamId(null);
     }
   };
 
@@ -307,17 +171,17 @@ export default function StudentExamRegistrationPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/student" className="hover:text-[#23804A] transition-colors">
+            <Link href="/student" className="hover:text-portal-primary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
-            <Link href="/student/examinations" className="hover:text-[#23804A] transition-colors">
+            <Link href="/student/examinations" className="hover:text-portal-primary transition-colors">
               Examinations
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Exam Registration</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Examination Registration & Enrolment
           </h1>
           <p className="text-sm text-slate-600 mt-1 max-w-2xl">
@@ -330,11 +194,11 @@ export default function StudentExamRegistrationPage() {
             href="/student/examinations/registrations"
             className="inline-flex items-center text-xs font-semibold text-slate-700 hover:text-slate-900 px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 transition-all shadow-2xs"
           >
-            <FileCheck className="w-3.5 h-3.5 mr-1.5 text-[#23804A]" /> Hall Tickets & Status
+            <FileCheck className="w-3.5 h-3.5 mr-1.5 text-portal-primary" /> Hall Tickets & Status
           </Link>
           <Link
             href="/student/examinations"
-            className="inline-flex items-center text-xs font-semibold text-white px-3.5 py-2 rounded-lg bg-[#23804A] hover:bg-[#1B6F41] transition-all shadow-2xs"
+            className="inline-flex items-center text-xs font-semibold text-white px-3.5 py-2 rounded-lg bg-portal-primary hover:bg-portal-secondary transition-all shadow-2xs"
           >
             <Calendar className="w-3.5 h-3.5 mr-1.5" /> Exam Schedules
           </Link>
@@ -346,7 +210,7 @@ export default function StudentExamRegistrationPage() {
         <div className="bg-gradient-to-r from-emerald-50/60 via-slate-50 to-emerald-50/40 border border-emerald-900/10 rounded-2xl p-5 shadow-2xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-start sm:items-center space-x-3.5">
-              <div className="w-12 h-12 rounded-xl bg-white border border-emerald-900/10 flex items-center justify-center text-[#23804A] shadow-2xs shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-white border border-emerald-900/10 flex items-center justify-center text-portal-primary shadow-2xs shrink-0">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
@@ -389,7 +253,7 @@ export default function StudentExamRegistrationPage() {
               <div className="h-8 w-px bg-slate-200" />
               <div className="text-left md:text-right text-xs">
                 <span className="text-slate-500 block">Enrolled Exams</span>
-                <span className="text-base font-bold text-[#23804A]">{registeredExamsCount}</span>
+                <span className="text-base font-bold text-portal-primary">{registeredExamsCount}</span>
               </div>
             </div>
           </div>
@@ -400,7 +264,7 @@ export default function StudentExamRegistrationPage() {
       {registrationSuccess && (
         <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex items-start justify-between shadow-2xs">
           <div className="flex items-start space-x-3.5">
-            <CheckCircle2 className="w-5 h-5 text-[#23804A] mt-0.5 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-portal-primary mt-0.5 shrink-0" />
             <div>
               <h4 className="font-semibold text-emerald-950 text-sm">
                 Enrolment Confirmed for {registrationSuccess.examTitle}
@@ -410,26 +274,20 @@ export default function StudentExamRegistrationPage() {
                 <strong className="font-mono font-bold text-emerald-900">{registrationSuccess.rollNumber}</strong>.
                 {registrationSuccess.isPaid
                   ? ' Your examination fee is satisfied and your official Hall Ticket (Admit Card) is ready for download!'
-                  : ` Please complete the examination fee of ₹${registrationSuccess.fee} to activate your Hall Ticket.`}
+                  : ` Please pay the examination fee of ₹${registrationSuccess.fee} at the office. Your Hall Ticket will be available here once the office confirms the payment.`}
               </p>
               <div className="flex flex-wrap items-center gap-3 mt-3">
                 {registrationSuccess.isPaid ? (
                   <Link
                     href="/student/examinations/registrations"
-                    className="inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#23804A] text-white hover:bg-[#1B6F41] transition-all"
+                    className="inline-flex items-center text-xs font-semibold px-3 py-1.5 rounded-lg bg-portal-primary text-white hover:bg-portal-secondary transition-all"
                   >
                     <FileCheck className="w-3.5 h-3.5 mr-1.5" /> View & Print Hall Ticket
                   </Link>
                 ) : (
-                  <button
-                    onClick={() => {
-                      const ex = exams.find((e) => e.registration?._id === registrationSuccess.registrationId);
-                      if (ex) handleInitiatePayment(ex);
-                    }}
-                    className="inline-flex items-center text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#23804A] text-white hover:bg-[#1B6F41] transition-all"
-                  >
-                    <CreditCard className="w-3.5 h-3.5 mr-1.5" /> Pay Exam Fee ₹{registrationSuccess.fee} Now
-                  </button>
+                  <span className="inline-flex items-center text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-amber-100 text-amber-900">
+                    <Building2 className="w-3.5 h-3.5 mr-1.5" /> Pay ₹{registrationSuccess.fee} at the office
+                  </span>
                 )}
                 <button
                   onClick={() => setRegistrationSuccess(null)}
@@ -452,8 +310,8 @@ export default function StudentExamRegistrationPage() {
       {/* Available Examinations Section */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold font-serif text-[#171D19] flex items-center gap-2">
-            <ClipboardList className="w-5 h-5 text-[#23804A]" />
+          <h2 className="text-lg font-bold font-serif text-portal-foreground flex items-center gap-2">
+            <ClipboardList className="w-5 h-5 text-portal-primary" />
             Examinations Configured for Your Enrolment
           </h2>
           <button
@@ -478,7 +336,7 @@ export default function StudentExamRegistrationPage() {
             <div className="mt-5">
               <Link
                 href="/student/examinations"
-                className="inline-flex items-center text-xs font-semibold text-[#23804A] hover:underline"
+                className="inline-flex items-center text-xs font-semibold text-portal-primary hover:underline"
               >
                 View General Examination Timetables <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Link>
@@ -492,7 +350,6 @@ export default function StudentExamRegistrationPage() {
               const registration = exam.registration;
               const isPaid = registration?.isPaid || false;
               const hasFee = (exam.fee || 0) > 0;
-              const isPaying = payingExamId === exam._id;
               const examFeedback = feedback && feedback.id === exam._id ? feedback : null;
 
               return (
@@ -504,7 +361,7 @@ export default function StudentExamRegistrationPage() {
                         ? 'border-emerald-300 shadow-2xs'
                         : 'border-amber-300 shadow-2xs'
                       : exam.isRegistrationOpen
-                      ? 'border-slate-200 hover:border-[#23804A]/40 shadow-2xs'
+                      ? 'border-slate-200 hover:border-portal-primary/40 shadow-2xs'
                       : 'border-slate-200 opacity-90'
                   }`}
                 >
@@ -549,7 +406,7 @@ export default function StudentExamRegistrationPage() {
                           )}
                         </div>
 
-                        <h3 className="text-lg sm:text-xl font-bold font-serif text-[#171D19]">
+                        <h3 className="text-lg sm:text-xl font-bold font-serif text-portal-foreground">
                           {exam.title || exam.name}
                         </h3>
 
@@ -631,7 +488,7 @@ export default function StudentExamRegistrationPage() {
                         {!isRegistered && exam.isRegistrationOpen && (
                           <button
                             onClick={() => setConfirmModalExam(exam)}
-                            className="inline-flex items-center justify-center text-xs font-semibold text-white px-5 py-2.5 rounded-xl bg-[#23804A] hover:bg-[#1B6F41] transition-all shadow-2xs hover:shadow-sm"
+                            className="inline-flex items-center justify-center text-xs font-semibold text-white px-5 py-2.5 rounded-xl bg-portal-primary hover:bg-portal-secondary transition-all shadow-2xs hover:shadow-sm"
                           >
                             <ClipboardList className="w-4 h-4 mr-1.5" /> Register Now
                           </button>
@@ -640,14 +497,12 @@ export default function StudentExamRegistrationPage() {
                         {/* Action State 2: Registered, Fee Pending */}
                         {isRegistered && !isPaid && hasFee && (
                           <div className="flex flex-col sm:flex-row lg:flex-col gap-2">
-                            <button
-                              onClick={() => handleInitiatePayment(exam)}
-                              disabled={isPaying}
-                              className="inline-flex items-center justify-center text-xs font-semibold text-white px-5 py-2.5 rounded-xl bg-[#23804A] hover:bg-[#1B6F41] transition-all shadow-2xs hover:shadow-sm disabled:opacity-60"
-                            >
-                              <CreditCard className="w-4 h-4 mr-1.5" />
-                              {isPaying ? 'Processing...' : `Pay Exam Fee ₹${exam.fee}`}
-                            </button>
+                            <div className="inline-flex items-start text-xs font-semibold text-amber-900 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 max-w-xs">
+                              <Building2 className="w-4 h-4 mr-1.5 mt-0.5 shrink-0" />
+                              <span>
+                                Pay ₹{exam.fee} at the office. Your Hall Ticket unlocks once the office confirms the payment.
+                              </span>
+                            </div>
                             <Link
                               href="/student/examinations/registrations"
                               className="inline-flex items-center justify-center text-xs font-semibold text-slate-700 hover:text-slate-900 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 transition-all text-center"
@@ -731,7 +586,7 @@ export default function StudentExamRegistrationPage() {
                     <div className="bg-slate-50/70 border-t border-slate-100 p-5 sm:p-6">
                       <div className="flex items-center justify-between mb-3">
                         <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                          <BookOpen className="w-3.5 h-3.5 text-[#23804A]" />
+                          <BookOpen className="w-3.5 h-3.5 text-portal-primary" />
                           Scheduled Papers & Timings for Your Class
                         </h4>
                         <span className="text-xs text-slate-500">
@@ -795,7 +650,7 @@ export default function StudentExamRegistrationPage() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-100 space-y-5">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-bold tracking-wider uppercase text-[#23804A] bg-emerald-50 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold tracking-wider uppercase text-portal-primary bg-emerald-50 px-2 py-0.5 rounded">
                   Examination Enrolment
                 </span>
                 <h3 className="text-lg font-bold font-serif text-slate-900 mt-1">
@@ -843,7 +698,7 @@ export default function StudentExamRegistrationPage() {
               </div>
               <div className="flex justify-between py-1">
                 <span className="text-slate-700 font-bold">Examination Fee:</span>
-                <span className="font-bold text-base text-[#23804A]">
+                <span className="font-bold text-base text-portal-primary">
                   {(confirmModalExam.fee || 0) > 0 ? `₹${confirmModalExam.fee}` : 'Free (₹0)'}
                 </span>
               </div>
@@ -852,7 +707,7 @@ export default function StudentExamRegistrationPage() {
             <p className="text-xs text-slate-500 leading-relaxed">
               By confirming, you will be formally registered as an examination candidate with an institutional roll number assigned.
               {(confirmModalExam.fee || 0) > 0
-                ? ' After registering, you will be prompted to complete the examination fee online to receive your official Hall Ticket.'
+                ? ' After registering, pay the examination fee at the office. Your official Hall Ticket can be downloaded once the office confirms the payment.'
                 : ' As this examination has zero fee, your official Hall Ticket will be issued immediately upon confirmation.'}
             </p>
 
@@ -869,7 +724,7 @@ export default function StudentExamRegistrationPage() {
                 type="button"
                 onClick={handleConfirmRegistration}
                 disabled={registering}
-                className="px-5 py-2 text-xs font-semibold text-white bg-[#23804A] hover:bg-[#1B6F41] rounded-xl transition-all shadow-2xs hover:shadow-sm disabled:opacity-60 flex items-center gap-1.5"
+                className="px-5 py-2 text-xs font-semibold text-white bg-portal-primary hover:bg-portal-secondary rounded-xl transition-all shadow-2xs hover:shadow-sm disabled:opacity-60 flex items-center gap-1.5"
               >
                 {registering ? (
                   <>

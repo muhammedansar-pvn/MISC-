@@ -68,7 +68,6 @@ export const API_ENDPOINTS = {
     accountSetup: '/auth/account-setup',
     accountSetupToken: (token) => `/auth/account-setup/${token}`,
     resendSetupLink: '/auth/resend-setup-link',
-    sendOtp: '/auth/send-otp',
     parentRequestOtp: '/auth/parent/request-otp',
     parentVerifyOtp: '/auth/parent/verify-otp',
   },
@@ -172,14 +171,6 @@ export const API_ENDPOINTS = {
     registrations: '/events/event-registrations',
   },
 
-  payments: {
-    list: '/payments',
-    createOrder: '/payments/create-order',
-    byTransactionId: (txId) => `/payments/${txId}`,
-    verify: '/payments/verify',
-    overview: '/payments/overview',
-  },
-
   exams: {
     list: '/exams/exams',
     byId: (id) => `/exams/exams/${id}`,
@@ -192,7 +183,8 @@ export const API_ENDPOINTS = {
     registrations: '/exams/exam-registrations',
     availableForRegistration: '/exams/available-for-registration',
     registrationById: (id) => `/exams/exam-registrations/${id}`,
-    registrationPayment: (id) => `/exams/exam-registrations/${id}/payment`,
+    registrationFeeStatus: (id) => `/exams/exam-registrations/${id}/fee-status`,
+    confirmOfficeFee: (id) => `/exams/exam-registrations/${id}/confirm-office-fee`,
     registrationStatus: (id) => `/exams/exam-registrations/${id}/status`,
     markEntries: '/exams/mark-entries',
     verifyMarkEntries: (scheduleId) => `/exams/mark-entries/verify/${scheduleId}`,

@@ -12,7 +12,7 @@ const getDownloadResources = async (filter = {}, pagination = null) => {
   return DownloadResource.find(filter).sort({ publishedAt: -1 }).lean();
 };
 const updateDownloadResource = async (id, data) =>
-  DownloadResource.findByIdAndUpdate(id, data, { new: true });
+  DownloadResource.findByIdAndUpdate(id, data, { returnDocument: "after" });
 const deleteDownloadResource = async (id) => DownloadResource.findByIdAndDelete(id);
 
 module.exports = {

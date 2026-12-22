@@ -1,7 +1,8 @@
 const mongoose = require("mongoose");
 const http = require("http");
 const app = require("../src/app");
-const env = require("../src/config/env");
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 const { generateToken } = require("../src/shared/utils/jwt");
 
 // Models
@@ -23,7 +24,7 @@ async function runPhase2Verification() {
   console.log("==================================================================");
 
   // 1. Connect DB
-  await mongoose.connect(env.MONGODB_URI, { dbName: env.DB_NAME });
+  await mongoose.connect(process.env.MONGODB_URI || "mongodb://localhost:27017/misc", process.env.DB_NAME ? { dbName: process.env.DB_NAME } : undefined);
   console.log("[1/5] Connected to MongoDB Atlas.");
 
   // 2. Start HTTP server

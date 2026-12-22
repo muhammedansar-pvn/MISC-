@@ -15,7 +15,7 @@ function httpRequest({ port = 5000, path, method = 'GET', headers = {}, body = n
         hostname: '127.0.0.1',
         port,
         path,
-        method,
+        metVision,
         headers: reqHeaders,
       },
       (res) => {

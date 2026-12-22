@@ -305,10 +305,10 @@ export default function AdminFacultyPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E3EAE5] shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-portal-border shadow-xs">
         <div>
           <div className="flex items-center space-x-2">
-            <h1 className="text-2xl font-serif font-bold text-[#171D19]">Faculty Profiles Directory</h1>
+            <h1 className="text-2xl font-serif font-bold text-portal-foreground">Faculty Profiles Directory</h1>
             <span className="px-2.5 py-0.5 text-xs font-bold bg-green-100 text-green-800 rounded-full">
               {total} Faculty Profiles
             </span>
@@ -316,12 +316,12 @@ export default function AdminFacultyPage() {
           <p className="text-sm text-slate-500 mt-1">Manage faculty accounts, profiles, and academic responsibilities.</p>
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => fetchData(page)} disabled={loading} className="inline-flex items-center justify-center px-3 py-2.5 border border-[#E3EAE5] text-slate-700 font-bold text-xs rounded-xl hover:bg-slate-50 disabled:opacity-50 cursor-pointer">
+          <button type="button" onClick={() => fetchData(page)} disabled={loading} className="inline-flex items-center justify-center px-3 py-2.5 border border-portal-border text-slate-700 font-bold text-xs rounded-xl hover:bg-slate-50 disabled:opacity-50 cursor-pointer">
             <RefreshCw className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`} /> Refresh
           </button>
           <button
             onClick={() => handleOpenModal()}
-            className="inline-flex items-center justify-center px-4 py-2.5 bg-[#23804A] text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-[#1B6F41] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center px-4 py-2.5 bg-portal-primary text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-portal-secondary transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4 mr-2" /> Add Faculty Profile
           </button>
@@ -336,7 +336,7 @@ export default function AdminFacultyPage() {
       )}
 
       {/* Search and filters */}
-      <div className="bg-white p-4 rounded-2xl border border-[#E3EAE5] shadow-xs grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div className="bg-white p-4 rounded-2xl border border-portal-border shadow-xs grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className="relative">
           <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
           <input
@@ -344,13 +344,13 @@ export default function AdminFacultyPage() {
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             placeholder="Search name, email, or employee ID..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-[#E3EAE5] text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#23804A]"
+            className="w-full pl-9 pr-4 py-2 rounded-xl border border-portal-border text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-portal-primary"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-          className="w-full px-3 py-2 rounded-xl border border-[#E3EAE5] text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#23804A] bg-white"
+          className="w-full px-3 py-2 rounded-xl border border-portal-border text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-portal-primary bg-white"
           aria-label="Filter faculty by status"
         >
           <option value="">All statuses</option>
@@ -365,30 +365,30 @@ export default function AdminFacultyPage() {
           value={departmentFilter}
           onChange={(e) => { setDepartmentFilter(e.target.value); setPage(1); }}
           placeholder="Filter by department..."
-          className="w-full px-3 py-2 rounded-xl border border-[#E3EAE5] text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#23804A]"
+          className="w-full px-3 py-2 rounded-xl border border-portal-border text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-portal-primary"
           aria-label="Filter faculty by department"
         />
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-2xl border border-[#E3EAE5] shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-portal-border shadow-xs overflow-hidden">
         {loading ? (
           <div className="p-12 text-center space-y-3">
-            <div className="w-8 h-8 border-4 border-[#23804A] border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="w-8 h-8 border-4 border-portal-primary border-t-transparent rounded-full animate-spin mx-auto" />
             <p className="text-sm font-semibold text-slate-600">Loading faculty directory...</p>
           </div>
         ) : error ? (
           <div className="p-12 text-center space-y-4">
             <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
             <p className="text-sm font-semibold text-rose-700">{error}</p>
-            <button onClick={() => fetchData(page)} className="px-4 py-2 bg-[#23804A] text-white font-bold text-xs rounded-lg uppercase cursor-pointer">
+            <button onClick={() => fetchData(page)} className="px-4 py-2 bg-portal-primary text-white font-bold text-xs rounded-lg uppercase cursor-pointer">
               <RefreshCw className="w-4 h-4 mr-2 inline" /> Retry
             </button>
           </div>
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center space-y-3">
             <UserCheck className="w-12 h-12 text-slate-300 mx-auto" />
-            <h3 className="text-base font-bold text-[#171D19]">No faculty profiles found</h3>
+            <h3 className="text-base font-bold text-portal-foreground">No faculty profiles found</h3>
             <p className="text-sm text-slate-500">
               {search || statusFilter || departmentFilter
                 ? 'No faculty members match the current search and filters.'
@@ -398,7 +398,7 @@ export default function AdminFacultyPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#FBFCFB] text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-[#E3EAE5]">
+              <thead className="bg-portal-page text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-portal-border">
                 <tr>
                   <th className="px-5 py-4">Faculty</th>
                   <th className="px-5 py-4">Mobile</th>
@@ -409,15 +409,15 @@ export default function AdminFacultyPage() {
                   <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3EAE5]">
+              <tbody className="divide-y divide-portal-border">
                 {filtered.map((fac) => (
                   <tr key={fac._id} className="hover:bg-slate-50 transition-colors">
-                    <td className="px-5 py-4 font-bold text-[#171D19]">
+                    <td className="px-5 py-4 font-bold text-portal-foreground">
                       {(fac.userId as any)?.name || fac.nameEnglish || 'N/A'}
                       <p className="text-xs text-slate-400 font-normal">{(fac.userId as any)?.email || 'No email'}</p>
                     </td>
                     <td className="px-5 py-4 text-xs text-slate-700">{(fac.userId as any)?.mobile || fac.contactNumber || '—'}</td>
-                    <td className="px-5 py-4 font-mono text-[#23804A] font-semibold">{fac.facultyId || '—'}</td>
+                    <td className="px-5 py-4 font-mono text-portal-primary font-semibold">{fac.facultyId || '—'}</td>
                     <td className="px-5 py-4 text-xs text-slate-600">
                       <p className="font-semibold text-slate-800">{fac.department || '—'}</p>
                       <p className="text-slate-400">{fac.designation || '—'}</p>
@@ -437,7 +437,7 @@ export default function AdminFacultyPage() {
                           {actionLoadingId === fac._id ? <span className="text-xs">Saving…</span> : <MoreVertical className="w-4 h-4" />}
                         </button>
                         {activeMenuId === fac._id && actionLoadingId !== fac._id && (
-                          <div className="absolute right-0 top-full mt-1 w-44 bg-white rounded-xl shadow-lg border border-[#E3EAE5] py-1.5 z-20">
+                          <div className="absolute right-0 top-full mt-1 w-44 bg-white rounded-xl shadow-lg border border-portal-border py-1.5 z-20">
                             <button type="button" onClick={() => handleView(fac)} className="w-full px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2">
                               <Eye className="w-3.5 h-3.5" /> View details
                             </button>
@@ -474,7 +474,7 @@ export default function AdminFacultyPage() {
           </div>
         )}
         {!loading && !error && total > 0 && (
-          <div className="px-5 py-3 bg-[#FBFCFB] border-t border-[#E3EAE5] flex items-center justify-between text-xs text-slate-600">
+          <div className="px-5 py-3 bg-portal-page border-t border-portal-border flex items-center justify-between text-xs text-slate-600">
             <span>Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, total)} of {total} faculty</span>
             <div className="flex items-center gap-2">
               <button type="button" disabled={page <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))} className="p-1.5 border rounded-lg disabled:opacity-40 hover:bg-white" aria-label="Previous page">
@@ -492,11 +492,11 @@ export default function AdminFacultyPage() {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white max-w-xl w-full rounded-2xl shadow-xl border border-[#E3EAE5] flex flex-col max-h-[88vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white max-w-xl w-full rounded-2xl shadow-xl border border-portal-border flex flex-col max-h-[88vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="px-5 py-3.5 border-b border-[#E3EAE5] flex items-center justify-between shrink-0 bg-white">
+            <div className="px-5 py-3.5 border-b border-portal-border flex items-center justify-between shrink-0 bg-white">
               <div>
-                <h3 className="text-base font-bold text-[#171D19]">
+                <h3 className="text-base font-bold text-portal-foreground">
                   {editingFaculty ? 'Edit Faculty Profile' : 'Add Faculty Profile'}
                 </h3>
                 <p className="text-[11px] text-slate-500">
@@ -536,7 +536,7 @@ export default function AdminFacultyPage() {
                       <select
                         value={formData.userId}
                         onChange={(e) => handleUserSelect(e.target.value)}
-                        className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 text-slate-800 font-medium focus:outline-none focus:ring-1.5 focus:ring-[#23804A] focus:border-[#23804A] cursor-pointer"
+                        className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 text-slate-800 font-medium focus:outline-none focus:ring-1.5 focus:ring-portal-primary focus:border-portal-primary cursor-pointer"
                         required
                       >
                         {availableUsers.map((u) => (
@@ -551,10 +551,10 @@ export default function AdminFacultyPage() {
 
                 {/* Read-only Account Info Card */}
                 {selectedUser && (
-                  <div className="p-2.5 bg-[#FBFCFB] rounded-xl border border-[#E3EAE5] space-y-1">
-                    <div className="flex items-center justify-between font-bold text-[#171D19] uppercase tracking-wider text-[11px]">
+                  <div className="p-2.5 bg-portal-page rounded-xl border border-portal-border space-y-1">
+                    <div className="flex items-center justify-between font-bold text-portal-foreground uppercase tracking-wider text-[11px]">
                       <span className="flex items-center gap-1.5">
-                        <UserIcon className="w-3.5 h-3.5 text-[#23804A]" /> Linked Account Info
+                        <UserIcon className="w-3.5 h-3.5 text-portal-primary" /> Linked Account Info
                       </span>
                       <span className="px-2 py-0.5 bg-green-100 text-green-800 rounded-full font-bold text-[10px]">
                         {selectedUser.role}
@@ -579,7 +579,7 @@ export default function AdminFacultyPage() {
                       minLength={2}
                       value={formData.nameEnglish}
                       onChange={(e) => setFormData({ ...formData, nameEnglish: e.target.value })}
-                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-[#23804A] focus:border-[#23804A] bg-white transition-shadow"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-portal-primary focus:border-portal-primary bg-white transition-shadow"
                     />
                   </div>
                   <div>
@@ -589,7 +589,7 @@ export default function AdminFacultyPage() {
                       value={formData.email}
                       readOnly={!editingFaculty}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-[#23804A] focus:border-[#23804A] read-only:bg-slate-50 read-only:text-slate-500 bg-white transition-shadow"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-portal-primary focus:border-portal-primary read-only:bg-slate-50 read-only:text-slate-500 bg-white transition-shadow"
                     />
                     {editingFaculty && <p className="text-[10px] text-slate-500 mt-0.5">Email changes require faculty verification.</p>}
                   </div>
@@ -605,7 +605,7 @@ export default function AdminFacultyPage() {
                       value={formData.facultyId}
                       onChange={(e) => setFormData({ ...formData, facultyId: e.target.value })}
                       placeholder="FAC-1001"
-                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-[#23804A] focus:border-[#23804A] bg-white transition-shadow"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-portal-primary focus:border-portal-primary bg-white transition-shadow"
                     />
                   </div>
                   <div>
@@ -615,7 +615,7 @@ export default function AdminFacultyPage() {
                       value={formData.designation}
                       onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
                       placeholder="e.g. Senior Lecturer"
-                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-[#23804A] focus:border-[#23804A] bg-white transition-shadow"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-portal-primary focus:border-portal-primary bg-white transition-shadow"
                     />
                   </div>
                 </div>
@@ -629,7 +629,7 @@ export default function AdminFacultyPage() {
                       value={formData.academicQualification}
                       onChange={(e) => setFormData({ ...formData, academicQualification: e.target.value })}
                       placeholder="e.g. M.A., Ph.D."
-                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-[#23804A] focus:border-[#23804A] bg-white transition-shadow"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-portal-primary focus:border-portal-primary bg-white transition-shadow"
                     />
                   </div>
                   <div>
@@ -639,7 +639,7 @@ export default function AdminFacultyPage() {
                       value={formData.islamicQualification}
                       onChange={(e) => setFormData({ ...formData, islamicQualification: e.target.value })}
                       placeholder="e.g. Al-Azhar, Fazil"
-                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-[#23804A] focus:border-[#23804A] bg-white transition-shadow"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-portal-primary focus:border-portal-primary bg-white transition-shadow"
                     />
                   </div>
                 </div>
@@ -654,7 +654,7 @@ export default function AdminFacultyPage() {
                       max="2100"
                       value={formData.joiningYear}
                       onChange={(e) => setFormData({ ...formData, joiningYear: parseInt(e.target.value, 10) || '' })}
-                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-[#23804A] focus:border-[#23804A] bg-white transition-shadow"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-portal-primary focus:border-portal-primary bg-white transition-shadow"
                     />
                   </div>
                   <div>
@@ -664,7 +664,7 @@ export default function AdminFacultyPage() {
                       value={formData.contactNumber}
                       onChange={(e) => setFormData({ ...formData, contactNumber: e.target.value })}
                       placeholder="+91 9876543210"
-                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-[#23804A] focus:border-[#23804A] bg-white transition-shadow"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-portal-primary focus:border-portal-primary bg-white transition-shadow"
                     />
                   </div>
                 </div>
@@ -678,7 +678,7 @@ export default function AdminFacultyPage() {
                       value={formData.department}
                       onChange={(e) => setFormData({ ...formData, department: e.target.value })}
                       placeholder="e.g. Arabic"
-                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-[#23804A] focus:border-[#23804A] bg-white transition-shadow"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-portal-primary focus:border-portal-primary bg-white transition-shadow"
                     />
                   </div>
                   <div>
@@ -686,7 +686,7 @@ export default function AdminFacultyPage() {
                     <select
                       value={formData.institutionId}
                       onChange={(e) => setFormData({ ...formData, institutionId: e.target.value })}
-                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-[#23804A] focus:border-[#23804A] bg-white cursor-pointer transition-shadow"
+                      className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1.5 focus:ring-portal-primary focus:border-portal-primary bg-white cursor-pointer transition-shadow"
                     >
                       <option value="">-- Select Institution --</option>
                       {institutions.map((i) => <option key={i._id} value={i._id}>{i.institutionName || i.name}</option>)}
@@ -696,7 +696,7 @@ export default function AdminFacultyPage() {
               </div>
 
               {/* Modal Footer */}
-              <div className="px-5 py-3 border-t border-[#E3EAE5] flex items-center justify-end gap-2.5 shrink-0 bg-slate-50/70">
+              <div className="px-5 py-3 border-t border-portal-border flex items-center justify-end gap-2.5 shrink-0 bg-slate-50/70">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
@@ -707,7 +707,7 @@ export default function AdminFacultyPage() {
                 <button
                   type="submit"
                   disabled={formLoading || (!editingFaculty && availableUsers.length === 0)}
-                  className="px-4 py-1.5 bg-[#23804A] text-white rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-[#1B6F41] disabled:opacity-50 transition-colors cursor-pointer shadow-sm shadow-[#23804A]/20"
+                  className="px-4 py-1.5 bg-portal-primary text-white rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-portal-secondary disabled:opacity-50 transition-colors cursor-pointer shadow-sm shadow-portal-primary/20"
                 >
                   {formLoading ? 'Saving...' : editingFaculty ? 'Update Profile' : 'Save Profile'}
                 </button>
@@ -719,10 +719,10 @@ export default function AdminFacultyPage() {
 
       {viewingFaculty && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-white max-w-3xl w-full rounded-2xl shadow-xl border border-[#E3EAE5] p-6 space-y-5 my-8">
+          <div className="bg-white max-w-3xl w-full rounded-2xl shadow-xl border border-portal-border p-6 space-y-5 my-8">
             <div className="flex items-center justify-between border-b pb-3">
               <div>
-                <h3 className="text-lg font-bold text-[#171D19]">Faculty Details</h3>
+                <h3 className="text-lg font-bold text-portal-foreground">Faculty Details</h3>
                 {!detailsLoading && viewingFaculty.userId && <p className="text-xs text-slate-500 mt-1">{viewingFaculty.facultyId}</p>}
               </div>
               <button type="button" onClick={() => { setViewingFaculty(null); setDetailsError(''); }} className="text-slate-400 hover:text-slate-600 cursor-pointer" aria-label="Close faculty details">
@@ -783,9 +783,9 @@ export default function AdminFacultyPage() {
                       ['Marks evaluated', 'marksEvaluatedCount'],
                       ['Mentees', 'menteesCount'],
                     ].map(([label, key]) => (
-                      <div key={key} className="p-3 rounded-xl bg-[#FBFCFB] border border-[#E3EAE5]">
+                      <div key={key} className="p-3 rounded-xl bg-portal-page border border-portal-border">
                         <p className="text-[11px] text-slate-500">{label}</p>
-                        <p className="text-lg font-bold text-[#171D19]">{viewingFaculty.academicActivity?.[key] ?? '—'}</p>
+                        <p className="text-lg font-bold text-portal-foreground">{viewingFaculty.academicActivity?.[key] ?? '—'}</p>
                       </div>
                     ))}
                   </div>

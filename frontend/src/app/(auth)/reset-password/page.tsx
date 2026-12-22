@@ -41,8 +41,8 @@ function ResetPasswordForm() {
       return;
     }
 
-    if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters long.');
+    if (formData.password.length < 8 || !/[A-Za-z]/.test(formData.password) || !/[0-9]/.test(formData.password)) {
+      setError('Password must be at least 8 characters and include a letter and a number.');
       return;
     }
 
@@ -72,18 +72,18 @@ function ResetPasswordForm() {
   };
 
   return (
-    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-[#E2E8E0] shadow-xs">
+    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-portal-border shadow-xs">
       <div>
         <Link
           href="/login"
-          className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#2F7C7A] hover:underline mb-6 cursor-pointer"
+          className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-portal-secondary hover:underline mb-6 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 mr-1" /> Back to Sign In
         </Link>
-        <h2 className="font-serif text-3xl font-bold text-[#132238] tracking-tight">
+        <h2 className="font-serif text-3xl font-bold text-portal-foreground tracking-tight">
           Set New Password
         </h2>
-        <p className="text-sm text-[#475569] mt-2">
+        <p className="text-sm text-portal-muted mt-2">
           Please enter your reset token and your new password below.
         </p>
       </div>
@@ -98,7 +98,7 @@ function ResetPasswordForm() {
           <button
             type="button"
             onClick={() => router.push('/login')}
-            className="w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] transition-all text-xs tracking-wider uppercase cursor-pointer"
+            className="w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary transition-all text-xs tracking-wider uppercase cursor-pointer"
           >
             PROCEED TO LOGIN
           </button>
@@ -117,7 +117,7 @@ function ResetPasswordForm() {
               <div>
                 <label
                   htmlFor="token"
-                  className="block text-xs font-bold uppercase tracking-wider text-[#132238] mb-2"
+                  className="block text-xs font-bold uppercase tracking-wider text-portal-foreground mb-2"
                 >
                   Reset Token
                 </label>
@@ -129,7 +129,7 @@ function ResetPasswordForm() {
                   value={formData.token}
                   onChange={handleChange}
                   placeholder="Enter reset token from email"
-                  className="w-full px-4 py-3 rounded-xl border border-[#E2E8E0] bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-portal-border bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all"
                 />
               </div>
             )}
@@ -137,12 +137,12 @@ function ResetPasswordForm() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-xs font-bold uppercase tracking-wider text-[#132238] mb-2"
+                className="block text-xs font-bold uppercase tracking-wider text-portal-foreground mb-2"
               >
                 New Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-portal-muted">
                   <Lock className="w-5 h-5" />
                 </div>
                 <input
@@ -154,12 +154,12 @@ function ResetPasswordForm() {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-12 py-3 rounded-xl border border-[#E2E8E0] bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all"
+                  className="w-full pl-10 pr-12 py-3 rounded-xl border border-portal-border bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#64748B] hover:text-[#132238] cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-portal-muted hover:text-portal-foreground cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -169,12 +169,12 @@ function ResetPasswordForm() {
             <div>
               <label
                 htmlFor="confirmPassword"
-                className="block text-xs font-bold uppercase tracking-wider text-[#132238] mb-2"
+                className="block text-xs font-bold uppercase tracking-wider text-portal-foreground mb-2"
               >
                 Confirm New Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-portal-muted">
                   <Lock className="w-5 h-5" />
                 </div>
                 <input
@@ -186,12 +186,12 @@ function ResetPasswordForm() {
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-12 py-3 rounded-xl border border-[#E2E8E0] bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all"
+                  className="w-full pl-10 pr-12 py-3 rounded-xl border border-portal-border bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#64748B] hover:text-[#132238] cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-portal-muted hover:text-portal-foreground cursor-pointer"
                 >
                   {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -202,7 +202,7 @@ function ResetPasswordForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] focus:outline-none transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer"
+            className="w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary focus:outline-none transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer"
           >
             {loading ? 'RESETTING PASSWORD...' : 'RESET PASSWORD'}
           </button>
@@ -216,8 +216,8 @@ export default function ResetPasswordPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-md w-full bg-white p-12 rounded-2xl border border-[#E2E8E0] text-center space-y-3">
-          <div className="w-8 h-8 border-4 border-[#2F7C7A] border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="max-w-md w-full bg-white p-12 rounded-2xl border border-portal-border text-center space-y-3">
+          <div className="w-8 h-8 border-4 border-portal-secondary border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-xs font-semibold text-slate-600">Loading password reset portal...</p>
         </div>
       }

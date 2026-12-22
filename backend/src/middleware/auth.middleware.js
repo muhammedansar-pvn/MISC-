@@ -21,7 +21,12 @@ const requireAuth = async (req, res, next) => {
     }
 
     const token = authHeader.split(" ")[1];
-    const decoded = verifyToken(token);
+    let decoded;
+    try {
+      decoded = verifyToken(token);
+    } catch (jwtError) {
+      return res.status(401).json({ success: false, message: "Invalid or expired token" });
+    }
 
     if (decoded && decoded.purpose === "FILE_ACCESS") {
       return res.status(401).json({
@@ -35,9 +40,10 @@ const requireAuth = async (req, res, next) => {
     req.user.userId = decoded.userId;
 
     // Database-backed verification: Enforce that user exists, is not deleted, and is active for ALL roles
-    const user = await User.findById(decoded.userId).select("role status isDeleted name email username");
+    const user = await User.findById(decoded.userId).select("role status isDeleted name email username tokenVersion");
     const isActive = user && (user.status === "ACTIVE" || user.status === "EMAIL_VERIFIED");
-    if (!user || user.isDeleted === true || !isActive || user.role !== decoded.role) {
+    const isRevoked = user && (decoded.tv || 0) !== (user.tokenVersion || 0);
+    if (!user || user.isDeleted === true || !isActive || user.role !== decoded.role || isRevoked) {
       return res.status(401).json({
         success: false,
         message: "Account is not active or has been deactivated",
@@ -117,10 +123,8 @@ const requireAuth = async (req, res, next) => {
 
     next();
   } catch (error) {
-    return res.status(401).json({
-      success: false,
-      message: "Invalid or expired token",
-    });
+    // Database or other server errors are not the client's fault: do not sign the user out.
+    return next(error);
   }
 };
 

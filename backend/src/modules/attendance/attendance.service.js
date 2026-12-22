@@ -657,7 +657,7 @@ const processAttendanceEvent = async ({
         remarks: remarks || `Auto-processed event (${source})`,
       },
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   return record;
@@ -757,7 +757,7 @@ const reviewCorrectionRequest = async (requestId, status, reviewedByUserId, admi
     attendanceRecord = await AttendanceRecord.findOneAndUpdate(
       updateFilter,
       { $set: updateSet },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     );
   }
 

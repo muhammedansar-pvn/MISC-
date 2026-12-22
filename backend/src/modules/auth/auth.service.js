@@ -2,7 +2,6 @@ const crypto = require("crypto");
 const OtpVerification = require("./otp-verification.model");
 const AccountSetupToken = require("./account-setup-token.model");
 const { sendOtpEmail } = require("../../shared/services/email.service");
-const env = require("../../config/env");
 
 const generate6DigitOtp = () => {
   return crypto.randomInt(100000, 1000000).toString();
@@ -218,7 +217,7 @@ const generateAccountSetupToken = async (userId, purpose = "ACCOUNT_SETUP") => {
     expiresAt,
   });
 
-  const setupBaseUrl = env.SETUP_BASE_URL;
+  const setupBaseUrl = process.env.SETUP_BASE_URL || `${process.env.APP_URL || "http://localhost:3000"}/account-setup`;
   const setupLink = `${setupBaseUrl}/${rawToken}`;
 
   return {

@@ -116,7 +116,7 @@ const recordAchievement = async (achievementData, reqUser) => {
       academicYearId: achievementData.academicYearId,
     },
     payload,
-    { upsert: true, new: true, runValidators: true }
+    { upsert: true, returnDocument: "after", runValidators: true }
   ).populate("activityId", "name category")
    .populate("studentId", "nameEnglish registrationNumber classId house");
 

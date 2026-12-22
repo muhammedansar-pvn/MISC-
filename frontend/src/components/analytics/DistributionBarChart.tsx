@@ -36,7 +36,7 @@ export const DistributionBarChart: React.FC<DistributionBarChartProps> = ({
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
       <div className="mb-4">
-        <h3 className="text-sm font-bold text-[#132238]">{title}</h3>
+        <h3 className="text-sm font-bold text-portal-foreground">{title}</h3>
         {subtitle && <p className="text-xs text-slate-400">{subtitle}</p>}
       </div>
 
@@ -62,7 +62,7 @@ export const DistributionBarChart: React.FC<DistributionBarChartProps> = ({
                         ? item.color
                         : isAtRisk
                         ? 'bg-rose-50 text-rose-600'
-                        : 'bg-teal-50 text-[#2F7C7A]'
+                        : 'bg-teal-50 text-portal-secondary'
                     }`}
                   >
                     {item.percentage !== undefined ? `${pct}%` : item.value}
@@ -72,7 +72,7 @@ export const DistributionBarChart: React.FC<DistributionBarChartProps> = ({
               <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
-                    isAtRisk ? 'bg-rose-400' : 'bg-[#2F7C7A]'
+                    isAtRisk ? 'bg-rose-400' : 'bg-portal-secondary'
                   }`}
                   style={{ width: `${barWidth}%` }}
                 />

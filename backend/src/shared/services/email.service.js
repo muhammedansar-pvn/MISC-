@@ -5,7 +5,6 @@ const {
   verifySmtpConnection,
   validateEmailConfig,
 } = require("../../config/mail");
-const env = require("../../config/env");
 const EmailEvent = require("../../modules/notifications/email-event.model");
 const User = require("../../modules/users/user.model");
 
@@ -59,7 +58,7 @@ const classifySmtpError = (err) => {
 };
 
 const getSenderAddress = () => {
-  return `${env.SMTP_FROM_NAME} <${env.SMTP_FROM_EMAIL}>`;
+  return `${(process.env.SMTP_FROM_NAME || "MISC")} <${(process.env.SMTP_FROM_EMAIL || process.process.env.SMTP_USER || "no-reply@misc.edu")}>`;
 };
 
 const maskEmailAddress = (email) => {
@@ -74,7 +73,7 @@ const maskEmailAddress = (email) => {
 const sendEmail = async ({ to, subject, html, emailType = "GENERIC" }) => {
   const maskedTo = maskEmailAddress(to);
   const from = getSenderAddress();
-  const maskedFrom = maskEmailAddress(env.SMTP_FROM_EMAIL);
+  const maskedFrom = maskEmailAddress((process.env.SMTP_FROM_EMAIL || process.process.env.SMTP_USER || "no-reply@misc.edu"));
 
   try {
     const transporter = await getSmtpTransporter();
@@ -86,7 +85,7 @@ const sendEmail = async ({ to, subject, html, emailType = "GENERIC" }) => {
     });
 
     console.log(
-      `[EMAIL] SMTP email sent host=${env.SMTP_HOST} port=${env.SMTP_PORT} from=${maskedFrom} to=${maskedTo} type=${emailType} accepted=${JSON.stringify(info.accepted)} rejected=${JSON.stringify(info.rejected)} messageId="${info.messageId}"`
+      `[EMAIL] SMTP email sent host=${(process.env.SMTP_HOST || "smtp.gmail.com")} port=${parseInt(process.env.SMTP_PORT || "587", 10)} from=${maskedFrom} to=${maskedTo} type=${emailType} accepted=${JSON.stringify(info.accepted)} rejected=${JSON.stringify(info.rejected)} messageId="${info.messageId}"`
     );
 
     return {
@@ -99,7 +98,7 @@ const sendEmail = async ({ to, subject, html, emailType = "GENERIC" }) => {
   } catch (err) {
     const classified = classifySmtpError(err);
     console.error(
-      `[EMAIL] ${classified.code} host=${env.SMTP_HOST} port=${env.SMTP_PORT} from=${maskedFrom} to=${maskedTo} code=${classified.code} response=${err.response || err.message}`
+      `[EMAIL] ${classified.code} host=${(process.env.SMTP_HOST || "smtp.gmail.com")} port=${parseInt(process.env.SMTP_PORT || "587", 10)} from=${maskedFrom} to=${maskedTo} code=${classified.code} response=${err.response || err.message}`
     );
 
     return {
@@ -123,17 +122,17 @@ const sendOtpEmail = async (to, otp, purpose = "EMAIL_VERIFICATION", options = {
 
   if (isParentLogin) {
     subject = `Markaz Sanaviyya - Parent Portal Login OTP: ${otp}`;
-    verifyLink = `${env.APP_URL}/login/parent`;
+    verifyLink = `${(process.env.APP_URL || "http://localhost:3000")}/login/parent`;
     purposeText = "Parent Portal Login";
     ctaText = "Go to Parent Login";
   } else if (isParentVerification) {
     subject = `Markaz Sanaviyya - Parent Email Verification Code: ${otp}`;
-    verifyLink = `${env.APP_URL}/auth/parent/verify-email?email=${encodeURIComponent(to)}`;
+    verifyLink = `${(process.env.APP_URL || "http://localhost:3000")}/auth/parent/verify-email?email=${encodeURIComponent(to)}`;
     purposeText = "Parent Email Verification";
     ctaText = "Verify Parent Email";
   } else {
     subject = `Markaz Sanaviyya Verification Code - ${otp}`;
-    verifyLink = `${env.APP_URL}/verify-email?email=${encodeURIComponent(to)}`;
+    verifyLink = `${(process.env.APP_URL || "http://localhost:3000")}/verify-email?email=${encodeURIComponent(to)}`;
     purposeText = purpose;
     ctaText = "Go to Verification Page";
   }
@@ -183,7 +182,7 @@ const sendOtpEmail = async (to, otp, purpose = "EMAIL_VERIFICATION", options = {
 };
 
 const sendPasswordResetEmail = async (to, rawToken) => {
-  const resetLink = `${env.APP_URL}/reset-password?token=${rawToken}`;
+  const resetLink = `${(process.env.APP_URL || "http://localhost:3000")}/reset-password?token=${rawToken}`;
   const subject = "MISC Portal - Password Reset Request";
   const html = `
     <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 32px; background-color: #F7F8F5; color: #132238;">
@@ -222,7 +221,7 @@ const sendPasswordResetEmail = async (to, rawToken) => {
 };
 
 const sendUserInvitationEmail = async (to, name, rawToken) => {
-  const setPasswordLink = `${env.APP_URL}/account-setup/${rawToken}`;
+  const setPasswordLink = `${(process.env.APP_URL || "http://localhost:3000")}/account-setup/${rawToken}`;
   const displayName = name || "User";
   const subject = "Welcome to MISC - Account Setup";
   const html = `
@@ -258,7 +257,7 @@ const sendUserInvitationEmail = async (to, name, rawToken) => {
 };
 
 const sendPasswordSetupEmail = async (to, name, rawToken) => {
-  const setupLink = `${env.APP_URL}/account-setup/${rawToken}`;
+  const setupLink = `${(process.env.APP_URL || "http://localhost:3000")}/account-setup/${rawToken}`;
   const displayName = name || "Student";
   const subject = "Markaz Sanaviyya - Set Your Account Password";
   const html = `
@@ -301,7 +300,7 @@ const sendPasswordSetupEmail = async (to, name, rawToken) => {
 };
 
 const sendTestEmail = async (to) => {
-  const recipient = to || env.SMTP_USER || env.SMTP_FROM_EMAIL;
+  const recipient = to || process.env.SMTP_USER || (process.env.SMTP_FROM_EMAIL || process.process.env.SMTP_USER || "no-reply@misc.edu");
   const subject = "MISC Portal - SMTP Email Integration Test";
   const html = `
     <div style="font-family: sans-serif; padding: 20px; color: #132238;">
@@ -336,7 +335,7 @@ const sendEventEmail = async ({
   const normalizedEmail = to.trim().toLowerCase();
   const maskedTo = maskEmailAddress(normalizedEmail);
   const from = getSenderAddress();
-  const maskedFrom = maskEmailAddress(env.SMTP_FROM_EMAIL);
+  const maskedFrom = maskEmailAddress((process.env.SMTP_FROM_EMAIL || process.process.env.SMTP_USER || "no-reply@misc.edu"));
 
   // 1. Recipient Validation: If userId is provided, ensure user exists, is ACTIVE, and is not soft-deleted
   if (userId) {

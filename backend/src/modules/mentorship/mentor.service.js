@@ -33,7 +33,7 @@ const assignMentor = async ({
       notes,
       assignedBy,
     },
-    { upsert: true, new: true, runValidators: true }
+    { upsert: true, returnDocument: "after", runValidators: true }
   ).populate("mentorId", "facultyId department userId")
    .populate("studentId", "nameEnglish registrationNumber classId house disciplineScore");
 

@@ -62,7 +62,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-[#E2E8E0] shadow-xs">
+    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-portal-border shadow-xs">
       {step2FA ? (
         <OtpVerificationModalClient
           verificationId={verificationId}
@@ -76,13 +76,13 @@ function LoginForm() {
       ) : (
         <>
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#2F7C7A]/10 text-[#2F7C7A] mb-2">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-portal-secondary/10 text-portal-secondary mb-2">
               <Lock className="w-8 h-8" />
             </div>
-            <h2 className="font-serif text-3xl font-bold text-[#132238] tracking-tight">
+            <h2 className="font-serif text-3xl font-bold text-portal-foreground tracking-tight">
               MISC Portal Sign In
             </h2>
-            <p className="text-sm text-[#475569]">
+            <p className="text-sm text-portal-muted">
               Markaz Integrated Studies Council Authentication Portal
             </p>
           </div>
@@ -99,12 +99,12 @@ function LoginForm() {
               <div>
                 <label
                   htmlFor="username"
-                  className="block text-xs font-bold uppercase tracking-wider text-[#132238] mb-2"
+                  className="block text-xs font-bold uppercase tracking-wider text-portal-foreground mb-2"
                 >
                   Username / Email Address
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-portal-muted">
                     <User className="w-4 h-4" />
                   </div>
                   <input
@@ -116,7 +116,7 @@ function LoginForm() {
                     value={formData.username}
                     onChange={handleChange}
                     placeholder="Enter your username or email"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#E2E8E0] bg-white text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-portal-border bg-white text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all"
                   />
                 </div>
               </div>
@@ -125,19 +125,19 @@ function LoginForm() {
                 <div className="flex items-center justify-between mb-2">
                   <label
                     htmlFor="password"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#132238]"
+                    className="block text-xs font-bold uppercase tracking-wider text-portal-foreground"
                   >
                     Password
                   </label>
                   <Link
                     href="/forgot-password"
-                    className="text-xs font-semibold text-[#2F7C7A] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-portal-secondary hover:underline cursor-pointer"
                   >
                     Forgot Password?
                   </Link>
                 </div>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-portal-muted">
                     <Lock className="w-4 h-4" />
                   </div>
                   <input
@@ -149,12 +149,12 @@ function LoginForm() {
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-12 py-3 rounded-xl border border-[#E2E8E0] bg-white text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all"
+                    className="w-full pl-10 pr-12 py-3 rounded-xl border border-portal-border bg-white text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#64748B] hover:text-[#132238] cursor-pointer"
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-portal-muted hover:text-portal-foreground cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -166,17 +166,17 @@ function LoginForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:ring-offset-2 transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer"
+                className="w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:ring-offset-2 transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer"
               >
                 {loading ? 'VERIFYING CREDENTIALS...' : 'SIGN IN TO PORTAL'}
               </button>
             </div>
           </form>
 
-          <div className="text-center pt-4 border-t border-[#E2E8E0]">
+          <div className="text-center pt-4 border-t border-portal-border">
             <Link
               href="/login/parent"
-              className="text-xs font-semibold text-[#2F7C7A] hover:underline transition-colors cursor-pointer"
+              className="text-xs font-semibold text-portal-secondary hover:underline transition-colors cursor-pointer"
             >
               Are you a Parent? Sign in with OTP &rarr;
             </Link>
@@ -191,8 +191,8 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-md w-full bg-white p-12 rounded-2xl border border-[#E2E8E0] text-center space-y-3">
-          <div className="w-8 h-8 border-4 border-[#2F7C7A] border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="max-w-md w-full bg-white p-12 rounded-2xl border border-portal-border text-center space-y-3">
+          <div className="w-8 h-8 border-4 border-portal-secondary border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-xs font-semibold text-slate-600">Loading sign-in portal...</p>
         </div>
       }

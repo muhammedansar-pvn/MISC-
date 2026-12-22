@@ -93,11 +93,23 @@ export interface ExamRegistration {
   rollNumber?: string;
   registrationNumber?: string;
   registrationStatus?: string;
-  paymentId?: any;
+  feePayment?: ExamFeePayment | null;
   status?: string;
   createdAt?: string;
   updatedAt?: string;
 }
+
+/** Exam fee is paid in person at the office and confirmed by an administrator. */
+export interface ExamFeePayment {
+  isPaid: boolean;
+  amount?: number;
+  receiptNumber?: string;
+  remarks?: string;
+  confirmedAt?: string;
+  confirmedBy?: string;
+}
+
+export type ExamFeeStatus = 'PAID' | 'PAY_AT_OFFICE' | 'UNPAID';
 
 
 export interface ExamRegistrationPayload {
@@ -126,12 +138,15 @@ export interface AvailableExamForRegistration {
   schedulesCount: number;
   schedules?: ExamSchedule[];
   isRegistered: boolean;
+  isPaid?: boolean;
+  feeStatus?: ExamFeeStatus;
   registration?: {
     _id: string;
     rollNumber: string;
     registrationStatus: string;
-    paymentStatus: string;
+    feeStatus: ExamFeeStatus;
     isPaid: boolean;
+    feePayment?: ExamFeePayment | null;
     createdAt?: string;
   } | null;
   isRegistrationOpen: boolean;

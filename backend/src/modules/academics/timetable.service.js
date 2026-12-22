@@ -250,7 +250,7 @@ const updateTimetableEntry = async (id, data) => {
   const payload = { ...data };
   if (data.dayOfWeek) payload.dayOfWeek = data.dayOfWeek.toUpperCase();
 
-  const updated = await Timetable.findByIdAndUpdate(id, payload, { new: true })
+  const updated = await Timetable.findByIdAndUpdate(id, payload, { returnDocument: "after" })
     .populate("subjectId", "subjectName subjectCode category")
     .populate("facultyId", "nameEnglish nameArabic designation")
     .populate("classId", "name code")
@@ -284,7 +284,7 @@ const deleteTimetableEntry = async (id, hardDelete = false) => {
   return Timetable.findByIdAndUpdate(
     id,
     { status: "INACTIVE", isDeleted: true },
-    { new: true }
+    { returnDocument: "after" }
   );
 };
 

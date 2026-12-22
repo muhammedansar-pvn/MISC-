@@ -19,9 +19,8 @@
  * 6. Auth email regression (OTP, reset, invite, setup).
  */
 
-require("dotenv").config({ path: "./backend/.env" });
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 const mongoose = require("mongoose");
-const env = require("../src/config/env");
 
 const User = require("../src/modules/users/user.model");
 const StudentProfile = require("../src/modules/students/student.model");
@@ -58,7 +57,7 @@ async function run() {
   console.log(`Run ID: ${TEST_RUN_ID}`);
   console.log("=======================================================\n");
 
-  await mongoose.connect(env.MONGODB_URI);
+  await mongoose.connect((process.env.MONGODB_URI || "mongodb://localhost:27017/misc"));
   console.log("Connected to MongoDB.");
 
   // Intercept transporter with mock transporter that records sent emails
@@ -310,34 +309,6 @@ async function run() {
     assert(regSmtp && regSmtp.html.includes(testReg.rollNumber), `Email body contains allocated roll number`);
 
     // =============================================================
-    // TEST 3: PAYMENT_SUCCESS Event
-    // =============================================================
-    console.log("\n--- TEST 3: PAYMENT_SUCCESS Event ---");
-    sentMailLog.length = 0;
-    const paymentDoc = {
-      _id: new mongoose.Types.ObjectId(),
-      studentId: studentProfile._id,
-      amount: 1200,
-      transactionId: `TXN_TEST_${Date.now()}`,
-      paymentType: "EXAM_FEE",
-      status: "SUCCESS",
-    };
-
-    await notificationService.notifyPaymentSuccess(paymentDoc);
-    await new Promise((r) => setTimeout(r, 200));
-
-    const paymentEvents = await EmailEvent.find({
-      eventType: "PAYMENT_SUCCESS",
-      "metadata.paymentId": paymentDoc._id,
-    });
-
-    assert(paymentEvents.length === 2, `Recorded 2 EmailEvents for PAYMENT_SUCCESS, got ${paymentEvents.length}`);
-    const payStudentSmtp = sentMailLog.find((m) => m.to.includes(studentUser.email));
-    assert(payStudentSmtp && payStudentSmtp.html.includes("₹1200"), `Payment email contains amount ₹1200`);
-    assert(payStudentSmtp && payStudentSmtp.html.includes(paymentDoc.transactionId), `Payment email contains transaction reference`);
-    assert(payStudentSmtp && !payStudentSmtp.html.includes("password") && !payStudentSmtp.html.includes("secret"), `Payment receipt leaks no secret credentials`);
-
-    // =============================================================
     // TEST 4: HALL_TICKET Event
     // =============================================================
     console.log("\n--- TEST 4: HALL_TICKET Event ---");
@@ -498,8 +469,8 @@ async function run() {
     // =============================================================
     console.log("\n--- TEST 10: Deduplication & Idempotency ---");
     const countBeforeDedup = sentMailLog.length;
-    // Attempt re-sending the same payment notification
-    await notificationService.notifyPaymentSuccess(paymentDoc);
+    // Attempt re-sending the same hall ticket notification
+    await notificationService.notifyHallTicketIssued(testReg, exam);
     await new Promise((r) => setTimeout(r, 200));
 
     const countAfterDedup = sentMailLog.length;

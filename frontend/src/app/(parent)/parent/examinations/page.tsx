@@ -4,13 +4,12 @@ import React, { useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { getParentStudents, ParentStudent } from '@/services/parent.service';
-import { getExamRegistrations, checkExamFeePayment } from '@/services/exam.service';
-import { createPaymentOrder, verifyPayment } from '@/services/payment.service';
+import { getExamRegistrations, getExamFeeStatus } from '@/services/exam.service';
 import { ExamRegistration } from '@/types';
 import {
   FileCheck,
   Printer,
-  CreditCard,
+  Building2,
   RefreshCw,
   CheckCircle2,
   Clock,
@@ -32,9 +31,8 @@ function ParentExaminationsContent() {
   const [loadingRegistrations, setLoadingRegistrations] = useState(false);
   const [selectedHallTicket, setSelectedHallTicket] = useState<ExamRegistration | null>(null);
 
-  const [checkingPaymentId, setCheckingPaymentId] = useState<string | null>(null);
-  const [payingRegistrationId, setPayingRegistrationId] = useState<string | null>(null);
-  const [paymentFeedback, setPaymentFeedback] = useState<{ id: string; message: string; type: 'success' | 'info' | 'error' } | null>(null);
+  const [checkingFeeId, setCheckingFeeId] = useState<string | null>(null);
+  const [feeFeedback, setFeeFeedback] = useState<{ id: string; message: string; type: 'success' | 'info' | 'error' } | null>(null);
 
   // Load parent's linked students
   useEffect(() => {
@@ -68,7 +66,7 @@ function ParentExaminationsContent() {
     async function loadStudentRegistrations() {
       try {
         setLoadingRegistrations(true);
-        setPaymentFeedback(null);
+        setFeeFeedback(null);
         const res = await getExamRegistrations({ studentId: selectedStudentId } as any);
         if (res.success && Array.isArray(res.data)) {
           setRegistrations(res.data);
@@ -86,183 +84,32 @@ function ParentExaminationsContent() {
     loadStudentRegistrations();
   }, [selectedStudentId]);
 
-  const loadRazorpayScript = (): Promise<boolean> => {
-    return new Promise((resolve) => {
-      if (typeof window === 'undefined') return resolve(false);
-      if ((window as any).Razorpay) return resolve(true);
-      const script = document.createElement('script');
-      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-      script.async = true;
-      script.onload = () => resolve(true);
-      script.onerror = () => resolve(false);
-      document.body.appendChild(script);
-    });
-  };
-
-  const handleCheckPayment = async (regId: string) => {
+  const handleCheckFeeStatus = async (regId: string) => {
     try {
-      setCheckingPaymentId(regId);
-      setPaymentFeedback(null);
-      const res = await checkExamFeePayment(regId);
+      setCheckingFeeId(regId);
+      setFeeFeedback(null);
+      const res = await getExamFeeStatus(regId);
       if (res.success && res.data) {
-        const { isPaid, status, registration, message } = res.data;
-        const paymentData = res.data?.payment;
-
-        setRegistrations((prev) =>
-          prev.map((r) =>
-            r._id === regId
-              ? {
-                  ...r,
-                  registrationStatus: registration?.registrationStatus || r.registrationStatus,
-                  paymentId: registration?.paymentId || paymentData || r.paymentId,
-                }
-              : r
-          )
-        );
-
-        if (selectedHallTicket && selectedHallTicket._id === regId) {
-          setSelectedHallTicket((prev) =>
-            prev
-              ? {
-                  ...prev,
-                  registrationStatus: registration?.registrationStatus || prev.registrationStatus,
-                  paymentId: registration?.paymentId || paymentData || prev.paymentId,
-                }
-              : null
-          );
-        }
-
-        setPaymentFeedback({
-          id: regId,
-          message: message || (isPaid ? 'Fee verified! Hall ticket has been issued.' : `Fee Status: ${status}`),
-          type: isPaid ? 'success' : 'info',
+        const { isPaid, registration, feePayment, message } = res.data;
+        const applyUpdate = (r: ExamRegistration): ExamRegistration => ({
+          ...r,
+          registrationStatus: registration?.registrationStatus || r.registrationStatus,
+          feePayment: feePayment ?? r.feePayment,
         });
+        setRegistrations((prev) => prev.map((r) => (r._id === regId ? applyUpdate(r) : r)));
+        if (selectedHallTicket && selectedHallTicket._id === regId) {
+          setSelectedHallTicket((prev) => (prev ? applyUpdate(prev) : null));
+        }
+        setFeeFeedback({ id: regId, message, type: isPaid ? 'success' : 'info' });
       }
     } catch (err: any) {
-      setPaymentFeedback({
+      setFeeFeedback({
         id: regId,
-        message: err.response?.data?.message || err.message || 'Payment status check failed.',
+        message: err.response?.data?.message || err.message || 'Fee status check failed.',
         type: 'error',
       });
     } finally {
-      setCheckingPaymentId(null);
-    }
-  };
-
-  const handleInitiatePayment = async (reg: ExamRegistration) => {
-    try {
-      setPayingRegistrationId(reg._id);
-      setPaymentFeedback(null);
-
-      // 1. Create order on server
-      const res = await createPaymentOrder(reg._id);
-      if (!res.success || !res.data) {
-        throw new Error(res.message || 'Failed to create payment order');
-      }
-
-      const order = res.data;
-
-      if (order.freeExam) {
-        setPaymentFeedback({
-          id: reg._id,
-          message: 'Exam fee is ₹0. Hall ticket issued successfully!',
-          type: 'success',
-        });
-        await handleCheckPayment(reg._id);
-        return;
-      }
-
-      // 2. Load SDK
-      const isLoaded = await loadRazorpayScript();
-      if (!isLoaded) {
-        throw new Error('Payment gateway SDK could not be loaded. Please check your internet connection.');
-      }
-
-      const currentStudent = students.find((s) => s._id === selectedStudentId);
-
-      // 3. Launch Checkout
-      const options = {
-        key: order.keyId,
-        amount: order.amountInPaise,
-        currency: order.currency || 'INR',
-        name: order.institutionName || 'Markaz Sanaviyya',
-        description: `${order.examTitle} Fee Payment - ${order.studentName}`,
-        order_id: order.orderId,
-        prefill: {
-          name: order.studentName || currentStudent?.nameEnglish || '',
-        },
-        notes: {
-          examRegistrationId: reg._id,
-          rollNumber: order.rollNumber,
-        },
-        theme: {
-          color: '#23804A',
-        },
-        handler: async function (response: any) {
-          try {
-            setPayingRegistrationId(reg._id);
-            // 4. Verify payment
-            const verifyRes = await verifyPayment({
-              transactionId: order.transactionId,
-              razorpayOrderId: response.razorpay_order_id || order.orderId,
-              razorpayPaymentId: response.razorpay_payment_id,
-              razorpaySignature: response.razorpay_signature,
-              gateway: 'RAZORPAY',
-            });
-
-            if (verifyRes.success) {
-              setPaymentFeedback({
-                id: reg._id,
-                message: 'Payment verified successfully! Hall Ticket has been issued.',
-                type: 'success',
-              });
-              await handleCheckPayment(reg._id);
-            } else {
-              setPaymentFeedback({
-                id: reg._id,
-                message: verifyRes.message || 'Payment verification failed.',
-                type: 'error',
-              });
-            }
-          } catch (vErr: any) {
-            setPaymentFeedback({
-              id: reg._id,
-              message: vErr.response?.data?.message || vErr.message || 'Payment verification failed.',
-              type: 'error',
-            });
-          } finally {
-            setPayingRegistrationId(null);
-          }
-        },
-        modal: {
-          ondismiss: function () {
-            setPayingRegistrationId(null);
-            setPaymentFeedback({
-              id: reg._id,
-              message: 'Checkout window closed. You can retry payment at any time.',
-              type: 'info',
-            });
-          },
-        },
-      };
-
-      const rzp = new (window as any).Razorpay(options);
-      rzp.on('payment.failed', function (resp: any) {
-        setPaymentFeedback({
-          id: reg._id,
-          message: resp.error?.description || 'Payment was declined.',
-          type: 'error',
-        });
-        setPayingRegistrationId(null);
-      });
-      rzp.open();
-    } catch (err: any) {
-      setPaymentFeedback({
-        id: reg._id,
-        message: err.response?.data?.message || err.message || 'Failed to initiate payment.',
-        type: 'error',
-      });
-      setPayingRegistrationId(null);
+      setCheckingFeeId(null);
     }
   };
 
@@ -287,29 +134,29 @@ function ParentExaminationsContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/parent" className="hover:text-[#23804A] transition-colors">
+            <Link href="/parent" className="hover:text-portal-primary transition-colors">
               Parent Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Examinations & Fees</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
-            Examinations & Fee Payments
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
+            Examinations & Fees
           </h1>
         </div>
 
         <Link
           href="/parent"
-          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-[#23804A] px-3.5 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
+          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-portal-primary px-3.5 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
         >
           <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Dashboard
         </Link>
       </div>
 
       {/* Child Selector Tabs */}
-      <div className="bg-white p-4 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-3">
+      <div className="bg-white p-4 rounded-xl border border-portal-border shadow-2xs space-y-3">
         <div className="flex items-center space-x-2 text-xs font-semibold text-slate-500">
-          <Users className="w-4 h-4 text-[#23804A]" />
+          <Users className="w-4 h-4 text-portal-primary" />
           <span>Select Linked Ward:</span>
         </div>
 
@@ -322,7 +169,7 @@ function ParentExaminationsContent() {
                 onClick={() => setSelectedStudentId(student._id)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#23804A] text-white shadow-xs'
+                    ? 'bg-portal-primary text-white shadow-xs'
                     : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
                 }`}
               >
@@ -343,7 +190,7 @@ function ParentExaminationsContent() {
       {/* Registrations List */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold font-serif text-[#171D19]">
+          <h2 className="text-base font-bold font-serif text-portal-foreground">
             Registered Examinations for {currentStudent?.nameEnglish || 'Selected Ward'}
           </h2>
           <span className="text-xs font-semibold text-slate-500">
@@ -358,7 +205,7 @@ function ParentExaminationsContent() {
             ))}
           </div>
         ) : registrations.length === 0 ? (
-          <div className="p-12 text-center bg-white rounded-xl border border-[#E3EAE5] space-y-3">
+          <div className="p-12 text-center bg-white rounded-xl border border-portal-border space-y-3">
             <FileCheck className="w-10 h-10 text-slate-300 mx-auto" />
             <p className="text-sm font-bold text-slate-700">No active exam registrations</p>
             <p className="text-xs text-slate-400 max-w-sm mx-auto">
@@ -369,18 +216,17 @@ function ParentExaminationsContent() {
           <div className="space-y-4">
             {registrations.map((reg) => {
               const exam = reg.examId as any;
-              const payment = reg.paymentId as any;
+              const feePayment = reg.feePayment;
+              const fee = Number(exam?.fee ?? exam?.examFee ?? 0) || 0;
               const isIssued = reg.registrationStatus === 'HALL_TICKET_ISSUED';
               const isCancelled = reg.registrationStatus === 'CANCELLED';
-              const isPaid = payment?.status === 'SUCCESS' || (isIssued && payment);
-              const isPendingPayment = payment?.status === 'PENDING';
-              const isChecking = checkingPaymentId === reg._id;
-              const isPaying = payingRegistrationId === reg._id;
+              const isPaid = fee === 0 || feePayment?.isPaid === true;
+              const isChecking = checkingFeeId === reg._id;
 
               return (
                 <div
                   key={reg._id}
-                  className="bg-white rounded-xl border border-[#E3EAE5] p-6 shadow-2xs hover:border-[#23804A] transition-all space-y-4"
+                  className="bg-white rounded-xl border border-portal-border p-6 shadow-2xs hover:border-portal-primary transition-all space-y-4"
                 >
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div className="space-y-2">
@@ -388,7 +234,7 @@ function ParentExaminationsContent() {
                         <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
                           {exam?.code || exam?.examCode || 'EXAM'}
                         </span>
-                        <h3 className="text-base font-bold text-[#171D19]">{exam?.title || 'Examination'}</h3>
+                        <h3 className="text-base font-bold text-portal-foreground">{exam?.title || 'Examination'}</h3>
                         <span
                           className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
                             isIssued
@@ -405,17 +251,12 @@ function ParentExaminationsContent() {
                         {isPaid ? (
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                            Fee Paid {payment?.amount ? `(₹${payment.amount})` : ''}
-                          </span>
-                        ) : isPendingPayment ? (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 inline-flex items-center gap-1">
-                            <Clock className="w-3 h-3 text-amber-600" />
-                            Payment Pending
+                            {fee === 0 ? 'No Fee' : `Fee Paid at Office${feePayment?.amount ? ` (₹${feePayment.amount})` : ''}`}
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 inline-flex items-center gap-1">
-                            <CreditCard className="w-3 h-3 text-slate-500" />
-                            Fee Unpaid
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 inline-flex items-center gap-1">
+                            <Clock className="w-3 h-3 text-amber-600" />
+                            Pay ₹{fee} at Office
                           </span>
                         )}
                       </div>
@@ -431,10 +272,10 @@ function ParentExaminationsContent() {
                             {currentStudent?.nameEnglish}
                           </span>
                         </div>
-                        {payment?.transactionId && (
+                        {feePayment?.receiptNumber && (
                           <div className="flex items-center space-x-1 font-mono">
-                            <span className="text-slate-400">Txn ID:</span>
-                            <span className="text-slate-700 font-medium">{payment.transactionId}</span>
+                            <span className="text-slate-400">Receipt No:</span>
+                            <span className="text-slate-700 font-medium">{feePayment.receiptNumber}</span>
                           </div>
                         )}
                       </div>
@@ -442,26 +283,21 @@ function ParentExaminationsContent() {
 
                     <div className="flex items-center space-x-3 self-start md:self-auto shrink-0 flex-wrap gap-y-2">
                       {!isPaid && !isCancelled && (
-                        <button
-                          onClick={() => handleInitiatePayment(reg)}
-                          disabled={isPaying || isChecking}
-                          className="inline-flex items-center px-4 py-2.5 rounded-lg bg-[#23804A] hover:bg-[#1B6F41] text-white text-xs font-semibold shadow-2xs transition-all disabled:opacity-60 cursor-pointer"
-                          title="Proceed to secure Razorpay checkout"
-                        >
-                          <CreditCard className={`w-3.5 h-3.5 mr-1.5 ${isPaying ? 'animate-pulse' : ''}`} />
-                          {isPaying ? 'Connecting Gateway...' : `Pay Exam Fee ₹${exam?.fee ?? 500}`}
-                        </button>
+                        <span className="inline-flex items-center px-4 py-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
+                          <Building2 className="w-3.5 h-3.5 mr-1.5" />
+                          Pay ₹{fee} at the office to unlock the Admit Card
+                        </span>
                       )}
 
                       <button
-                        onClick={() => handleCheckPayment(reg._id)}
-                        disabled={isChecking || isPaying}
+                        onClick={() => handleCheckFeeStatus(reg._id)}
+                        disabled={isChecking}
                         className="inline-flex items-center px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-all disabled:opacity-60"
-                        title="Verify payment status"
+                        title="Check whether the office has confirmed the fee"
                       >
                         <RefreshCw
                           className={`w-3.5 h-3.5 mr-1.5 ${
-                            isChecking ? 'animate-spin text-[#23804A]' : 'text-slate-400'
+                            isChecking ? 'animate-spin text-portal-primary' : 'text-slate-400'
                           }`}
                         />
                         {isChecking ? 'Checking...' : 'Check Status'}
@@ -470,7 +306,7 @@ function ParentExaminationsContent() {
                       {isIssued ? (
                         <button
                           onClick={() => setSelectedHallTicket(reg)}
-                          className="inline-flex items-center px-4 py-2.5 rounded-lg bg-[#23804A] hover:bg-[#1B6F41] text-white text-xs font-semibold shadow-2xs transition-all"
+                          className="inline-flex items-center px-4 py-2.5 rounded-lg bg-portal-primary hover:bg-portal-secondary text-white text-xs font-semibold shadow-2xs transition-all"
                         >
                           <Printer className="w-3.5 h-3.5 mr-1.5" /> View / Print Admit Card
                         </button>
@@ -479,22 +315,22 @@ function ParentExaminationsContent() {
                   </div>
 
                   {/* Feedback Notification */}
-                  {paymentFeedback?.id === reg._id && (
+                  {feeFeedback?.id === reg._id && (
                     <div
                       className={`p-3 rounded-lg text-xs flex items-center space-x-2 animate-in fade-in duration-150 ${
-                        paymentFeedback.type === 'success'
+                        feeFeedback.type === 'success'
                           ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                          : paymentFeedback.type === 'error'
+                          : feeFeedback.type === 'error'
                           ? 'bg-rose-50 text-rose-800 border border-rose-200'
                           : 'bg-sky-50 text-sky-800 border border-sky-200'
                       }`}
                     >
-                      {paymentFeedback.type === 'success' ? (
+                      {feeFeedback.type === 'success' ? (
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                       ) : (
                         <AlertCircle className="w-4 h-4 shrink-0" />
                       )}
-                      <span>{paymentFeedback.message}</span>
+                      <span>{feeFeedback.message}</span>
                     </div>
                   )}
                 </div>
@@ -516,7 +352,7 @@ function ParentExaminationsContent() {
               <div className="flex items-center space-x-3">
                 <button
                   onClick={handlePrint}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#23804A] hover:bg-[#1B6F41] text-white text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs"
+                  className="px-3.5 py-1.5 rounded-lg bg-portal-primary hover:bg-portal-secondary text-white text-xs font-bold flex items-center space-x-1.5 transition-all shadow-xs"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print Card</span>
@@ -536,7 +372,7 @@ function ParentExaminationsContent() {
                 <h2 className="text-xl sm:text-2xl font-serif font-black tracking-tight text-slate-950 uppercase">
                   Markaz Sanaviyya
                 </h2>
-                <p className="text-xs font-bold tracking-widest text-[#23804A] uppercase">
+                <p className="text-xs font-bold tracking-widest text-portal-primary uppercase">
                   Markaz Integrated Studies Council (MISC)
                 </p>
                 <p className="text-[11px] text-slate-500 font-medium">

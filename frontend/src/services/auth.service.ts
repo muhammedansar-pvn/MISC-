@@ -7,7 +7,6 @@ import {
   SetPasswordPayload,
   ForgotPasswordPayload,
   ResetPasswordPayload,
-  SendOtpPayload,
   VerifyOtpPayload,
   AccountSetupPayload,
   RegisterPayload,
@@ -43,11 +42,6 @@ export const forgotPassword = async (payload: ForgotPasswordPayload): Promise<Ap
 
 export const resetPassword = async (payload: ResetPasswordPayload): Promise<ApiResponse> => {
   const response = await apiClient.post<ApiResponse>(API_ENDPOINTS.auth.resetPassword, payload);
-  return response.data;
-};
-
-export const sendOtp = async (payload: SendOtpPayload): Promise<ApiResponse> => {
-  const response = await apiClient.post<ApiResponse>(API_ENDPOINTS.auth.sendOtp, payload);
   return response.data;
 };
 
@@ -115,7 +109,6 @@ export default {
   setPassword,
   forgotPassword,
   resetPassword,
-  sendOtp,
   verifyOtp,
   verifyAccountSetupToken,
   accountSetup,

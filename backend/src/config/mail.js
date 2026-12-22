@@ -1,5 +1,4 @@
 const nodemailer = require("nodemailer");
-const env = require("./env");
 
 let smtpTransporter = null;
 
@@ -11,16 +10,27 @@ const resetTransporter = () => {
   smtpTransporter = null;
 };
 
+const getSmtpConfig = () => {
+  const host = process.env.SMTP_HOST || "smtp.gmail.com";
+  const port = parseInt(process.env.SMTP_PORT || "587", 10);
+  const secure = process.env.SMTP_SECURE === "true" || port === 465;
+  const user = process.env.SMTP_USER || "";
+  const pass = process.env.SMTP_PASS || "";
+  return { host, port, secure, user, pass };
+};
+
 const getSmtpTransporter = async () => {
   if (smtpTransporter) {
     return smtpTransporter;
   }
 
+  const { host, port, secure, user, pass } = getSmtpConfig();
+
   smtpTransporter = nodemailer.createTransport({
-    host: env.SMTP_HOST,
-    port: env.SMTP_PORT,
-    secure: env.SMTP_SECURE,
-    auth: env.SMTP_USER && env.SMTP_PASS ? { user: env.SMTP_USER, pass: env.SMTP_PASS } : undefined,
+    host,
+    port,
+    secure,
+    auth: user && pass ? { user, pass } : undefined,
     connectionTimeout: 10000,
     greetingTimeout: 10000,
     socketTimeout: 10000,
@@ -43,12 +53,18 @@ const verifySmtpConnection = async () => {
 
 const validateEmailConfig = () => {
   const missing = [];
-  if (!env.SMTP_HOST) missing.push("SMTP_HOST");
-  if (!env.SMTP_USER) missing.push("SMTP_USER");
-  if (!env.SMTP_PASS) missing.push("SMTP_PASS");
+  if (!process.env.SMTP_HOST) missing.push("SMTP_HOST");
+  if (!process.env.SMTP_USER) missing.push("SMTP_USER");
+  if (!process.env.SMTP_PASS) missing.push("SMTP_PASS");
 
-  const pass = env.SMTP_PASS;
+  const pass = process.env.SMTP_PASS;
   const isPlaceholderPass = !pass || pass === "your-google-app-password" || pass === "YOUR_GOOGLE_APP_PASSWORD";
+
+  const port = parseInt(process.env.SMTP_PORT || "587", 10);
+  if (isNaN(port) || port <= 0 || port > 65535) {
+    console.error(`[EMAIL CONFIG ERROR] Invalid SMTP_PORT: ${process.env.SMTP_PORT}. Must be between 1 and 65535.`);
+    return false;
+  }
 
   if (missing.length > 0 || isPlaceholderPass) {
     console.error(

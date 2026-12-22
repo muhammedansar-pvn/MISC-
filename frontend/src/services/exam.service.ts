@@ -5,6 +5,7 @@ import {
   ExamSchedule,
   ExamSchedulePayload,
   ExamRegistration,
+  ExamFeePayment,
   ExamRegistrationPayload,
   AvailableExamForRegistration,
   MarkEntry,
@@ -88,10 +89,11 @@ export const registerStudentForExam = async (
   return response.data;
 };
 
-export interface ExamFeePaymentCheckResponse {
+export interface ExamFeeStatusResponse {
   isPaid: boolean;
-  status: 'PAID' | 'PENDING' | 'UNPAID';
-  payment: any;
+  status: 'PAID' | 'PAY_AT_OFFICE';
+  fee: number;
+  feePayment: ExamFeePayment | null;
   registration: ExamRegistration;
   message: string;
 }
@@ -105,11 +107,23 @@ export const getExamRegistrationById = async (
   return response.data;
 };
 
-export const checkExamFeePayment = async (
+export const getExamFeeStatus = async (
   id: string
-): Promise<ApiResponse<ExamFeePaymentCheckResponse>> => {
-  const response = await apiClient.get<ApiResponse<ExamFeePaymentCheckResponse>>(
-    API_ENDPOINTS.exams.registrationPayment(id)
+): Promise<ApiResponse<ExamFeeStatusResponse>> => {
+  const response = await apiClient.get<ApiResponse<ExamFeeStatusResponse>>(
+    API_ENDPOINTS.exams.registrationFeeStatus(id)
+  );
+  return response.data;
+};
+
+/** Admin only: confirm the exam fee was paid at the office and issue the hall ticket. */
+export const confirmOfficeFeePayment = async (
+  id: string,
+  data: { receiptNumber?: string; remarks?: string } = {}
+): Promise<ApiResponse<ExamRegistration>> => {
+  const response = await apiClient.post<ApiResponse<ExamRegistration>>(
+    API_ENDPOINTS.exams.confirmOfficeFee(id),
+    data
   );
   return response.data;
 };
@@ -244,7 +258,8 @@ export default {
   updateExamSchedule,
   getExamRegistrations,
   getExamRegistrationById,
-  checkExamFeePayment,
+  getExamFeeStatus,
+  confirmOfficeFeePayment,
   registerStudentForExam,
   updateExamRegistrationStatus,
   getMarkEntries,

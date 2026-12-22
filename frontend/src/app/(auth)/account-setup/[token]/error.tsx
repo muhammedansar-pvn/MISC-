@@ -12,13 +12,13 @@ export default function AccountSetupError({
   reset: () => void;
 }) {
   return (
-    <div className="max-w-md w-full space-y-6 bg-white p-8 sm:p-10 rounded-2xl border border-[#E2E8E0] shadow-xs text-center">
+    <div className="max-w-md w-full space-y-6 bg-white p-8 sm:p-10 rounded-2xl border border-portal-border shadow-xs text-center">
       <div className="w-16 h-16 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto border border-amber-200">
         <AlertTriangle className="w-8 h-8" />
       </div>
 
       <div className="space-y-2">
-        <h2 className="text-xl font-bold font-serif text-[#132238]">
+        <h2 className="text-xl font-bold font-serif text-portal-foreground">
           Invalid or Expired Link
         </h2>
         <p className="text-sm text-slate-600 leading-relaxed">
@@ -29,7 +29,7 @@ export default function AccountSetupError({
       <div className="space-y-3 pt-2">
         <Link
           href="/login"
-          className="block w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] transition-all text-xs tracking-wider uppercase text-center"
+          className="block w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary transition-all text-xs tracking-wider uppercase text-center"
         >
           RETURN TO LOGIN
         </Link>

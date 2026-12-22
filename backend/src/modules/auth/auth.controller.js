@@ -1,10 +1,9 @@
 const crypto = require("crypto");
-const env = require("../../config/env");
 const User = require("../users/user.model");
 const AccountSetupToken = require("./account-setup-token.model");
 const PasswordResetToken = require("./password-reset-token.model");
 const { comparePassword, hashPassword } = require("../../shared/utils/password");
-const { generateToken } = require("../../shared/utils/jwt");
+const { generateSessionToken } = require("../../shared/utils/jwt");
 const { sendPasswordResetEmail, sendPasswordSetupEmail } = require("../../shared/services/email.service");
 const {
   sendAndStoreOtp,
@@ -221,7 +220,32 @@ const resendEmailOtp = async (req, res) => {
 };
 
 // 4. Login
-const login = async (req, res) => {
+const MAX_FAILED_LOGINS = 5;
+const LOCK_DURATION_MS = 15 * 60 * 1000;
+const INVALID_CREDENTIALS = { success: false, message: "Invalid username or password" };
+
+const isAdmin2FAEnabled = () => (process.env.ADMIN_2FA_ENABLED || "true").toLowerCase() !== "false";
+
+const publicUser = (user) => ({
+  id: user._id,
+  name: user.name,
+  email: user.email,
+  username: user.username,
+  role: user.role,
+  status: user.status,
+  mobile: user.mobile,
+});
+
+const recordFailedLogin = async (user) => {
+  const attempts = (user.failedLoginAttempts || 0) + 1;
+  const update =
+    attempts >= MAX_FAILED_LOGINS
+      ? { $set: { failedLoginAttempts: 0, lockUntil: new Date(Date.now() + LOCK_DURATION_MS) } }
+      : { $set: { failedLoginAttempts: attempts } };
+  await User.updateOne({ _id: user._id }, update);
+};
+
+const login = async (req, res, next) => {
   try {
     const { username, email, password, requires2FA } = req.body;
     const identifier = (email || username || "").toLowerCase().trim();
@@ -232,11 +256,17 @@ const login = async (req, res) => {
 
     const user = await User.findOne({
       $or: [{ username: identifier }, { email: identifier }],
-    }).select("+passwordHash");
+    }).select("+passwordHash +failedLoginAttempts +lockUntil");
 
     if (!user || user.isDeleted === true) {
-      console.log(`[AUTH-DIAGNOSTIC] User lookup failed for identifier. Found: ${Boolean(user)}, isDeleted: ${user?.isDeleted}`);
-      return res.status(401).json({ success: false, message: "Invalid username or password" });
+      return res.status(401).json(INVALID_CREDENTIALS);
+    }
+
+    if (user.lockUntil && user.lockUntil > new Date()) {
+      return res.status(423).json({
+        success: false,
+        message: "Too many failed attempts. This account is temporarily locked. Please try again in 15 minutes.",
+      });
     }
 
     if (user.role === "PARENT") {
@@ -247,15 +277,17 @@ const login = async (req, res) => {
     }
 
     if (!user.passwordHash) {
-      console.log(`[AUTH-DIAGNOSTIC] User found (${user.role}), but passwordHash field is missing/empty.`);
-      return res.status(403).json({ success: false, message: "Account setup is not completed" });
+      return res.status(401).json(INVALID_CREDENTIALS);
     }
 
     const isPasswordValid = await comparePassword(password, user.passwordHash);
-    console.log(`[AUTH-DIAGNOSTIC] User found (${user.role}, status: ${user.status}, verified: ${user.emailVerified}). Password match: ${isPasswordValid}`);
-
     if (!isPasswordValid) {
-      return res.status(401).json({ success: false, message: "Invalid username or password" });
+      await recordFailedLogin(user);
+      return res.status(401).json(INVALID_CREDENTIALS);
+    }
+
+    if (user.failedLoginAttempts || user.lockUntil) {
+      await User.updateOne({ _id: user._id }, { $set: { failedLoginAttempts: 0 }, $unset: { lockUntil: 1 } });
     }
 
     if (user.role !== "ADMIN" && user.emailVerified === false) {
@@ -267,33 +299,34 @@ const login = async (req, res) => {
       });
     }
 
-    if (user.status !== "ACTIVE" || user.isDeleted === true) {
+    if (user.status !== "ACTIVE") {
       return res.status(403).json({ success: false, message: "Account is not active" });
     }
 
     if (["FACULTY", "HOD", "PRINCIPAL"].includes(user.role)) {
       const FacultyProfile = require("../faculty/faculty.model");
-      const facultyProfile = await FacultyProfile.findOne({ userId: user._id })
-        .select("status isDeleted")
-        .lean();
+      const facultyProfile = await FacultyProfile.findOne({ userId: user._id }).select("status isDeleted").lean();
       if (facultyProfile && (facultyProfile.isDeleted === true || facultyProfile.status === "INACTIVE")) {
         return res.status(403).json({ success: false, message: "Account is not active" });
       }
     }
 
-    // Server-side authoritative 2FA decision:
-    // ADMIN role logs in directly with username/password without 2FA or email OTP.
-    // Privileged institutional roles (PRINCIPAL, HOD) enforce 2FA unconditionally;
-    // other accounts respect twoFactorEnabled or explicit request.
-    const isPrivileged2FARole = ["PRINCIPAL", "HOD"].includes(user.role);
-    const shouldRequire2FA =
-      user.role !== "ADMIN" &&
-      (isPrivileged2FARole || user.twoFactorEnabled === true || requires2FA === true);
+    // ADMIN accounts without an email fall back to the configured admin email so 2FA codes can be delivered
+    const configuredAdminEmail = process.env.ADMIN_EMAIL ? process.env.ADMIN_EMAIL.toLowerCase().trim() : "";
+    if (user.role === "ADMIN" && !user.email && configuredAdminEmail) {
+      user.email = configuredAdminEmail;
+      user.emailVerified = true;
+      await user.save();
+    }
+
+    // Server-side 2FA decision: ADMIN (unless ADMIN_2FA_ENABLED=false), PRINCIPAL and HOD always;
+    // other accounts when they enabled it or asked for it.
+    const isPrivileged2FARole =
+      ["PRINCIPAL", "HOD"].includes(user.role) || (user.role === "ADMIN" && isAdmin2FAEnabled());
+    const shouldRequire2FA = isPrivileged2FARole || user.twoFactorEnabled === true || requires2FA === true;
 
     if (shouldRequire2FA) {
-      // Determine recipient email: user.email -> pendingEmail
       const recipientEmail = user.email || user.pendingEmail;
-
       if (!recipientEmail) {
         return res.status(403).json({
           success: false,
@@ -302,6 +335,12 @@ const login = async (req, res) => {
       }
 
       const otpResult = await sendAndStoreOtp(recipientEmail, "LOGIN_2FA", { userId: user._id });
+      if (otpResult.success === false) {
+        return res.status(503).json({
+          success: false,
+          message: "Could not send the verification code. Please try again shortly or contact the administrator.",
+        });
+      }
       return res.status(200).json({
         success: true,
         requires2FA: true,
@@ -311,35 +350,10 @@ const login = async (req, res) => {
       });
     }
 
-    // For ADMIN accounts without an explicit email in DB, fallback to environment-configured email if present
-    if (user.role === "ADMIN" && !user.email && (env.ADMIN_EMAIL || env.SMTP_USER)) {
-      user.email = env.ADMIN_EMAIL || env.SMTP_USER;
-      user.emailVerified = true;
-      await user.save().catch((err) => console.error("Non-fatal error updating admin email:", err.message));
-    }
-
-    const token = generateToken({
-      userId: user._id.toString(),
-      role: user.role,
-    });
-
-    return res.status(200).json({
-      success: true,
-      message: "Login successful",
-      token,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        username: user.username,
-        role: user.role,
-        status: user.status,
-        mobile: user.mobile,
-      },
-    });
+    const token = generateSessionToken(user);
+    return res.status(200).json({ success: true, message: "Login successful", token, user: publicUser(user) });
   } catch (error) {
-    console.error("Login error:", error);
-    return res.status(500).json({ success: false, message: error.message || "Login failed" });
+    return next(error);
   }
 };
 
@@ -360,24 +374,13 @@ const verifyOtp = async (req, res) => {
         return res.status(403).json({ success: false, message: "Account is not active" });
       }
 
-      const token = generateToken({
-        userId: user._id.toString(),
-        role: user.role,
-      });
+      const token = generateSessionToken(user);
 
       return res.status(200).json({
         success: true,
         message: "2FA authentication successful",
         token,
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email,
-          username: user.username,
-          role: user.role,
-          status: user.status,
-          mobile: user.mobile,
-        },
+        user: publicUser(user),
       });
     }
 
@@ -619,15 +622,13 @@ const resetPassword = async (req, res) => {
   }
 };
 
-// 11. Send Generic OTP
-const sendOtp = async (req, res) => {
+// 11. Log out of every device (revokes all issued session tokens)
+const logoutAllSessions = async (req, res, next) => {
   try {
-    const { identifier, purpose } = req.body;
-    const result = await sendAndStoreOtp(identifier, purpose);
-    return res.status(200).json({ success: true, message: result.message });
+    await User.updateOne({ _id: req.user.userId }, { $inc: { tokenVersion: 1 } });
+    return res.status(200).json({ success: true, message: "Signed out of all devices." });
   } catch (error) {
-    console.error("Send OTP error:", error);
-    return res.status(400).json({ success: false, message: error.message || "Failed to send OTP" });
+    return next(error);
   }
 };
 
@@ -886,10 +887,7 @@ const parentVerifyLoginOtp = async (req, res) => {
 
     await verifyOtpCode(normalizedEmail, otp, "PARENT_LOGIN");
 
-    const token = generateToken({
-      userId: user._id.toString(),
-      role: user.role,
-    });
+    const token = generateSessionToken(user);
 
     return res.status(200).json({
       success: true,
@@ -933,7 +931,7 @@ module.exports = {
   resendAccountSetupLink,
   forgotPassword,
   resetPassword,
-  sendOtp,
+  logoutAllSessions,
   parentRequestLoginOtp,
   parentVerifyLoginOtp,
 };

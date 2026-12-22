@@ -125,7 +125,7 @@ export const AttentionAlerts: React.FC<AttentionAlertsProps> = ({
                       {s.studentId && (
                         <Link
                           href={`${profileLinkPrefix}/${s.studentId}`}
-                          className="text-slate-400 hover:text-[#2F7C7A] transition-colors p-1"
+                          className="text-slate-400 hover:text-portal-secondary transition-colors p-1"
                           title="View Student Profile"
                         >
                           <ChevronRight className="w-4 h-4" />

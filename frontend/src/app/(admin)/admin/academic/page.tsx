@@ -178,15 +178,15 @@ function AdminAcademicContent() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E3EAE5] shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-portal-border shadow-xs">
         <div>
-          <h1 className="text-2xl font-serif font-bold text-[#171D19]">Academic Curriculum & Setup</h1>
+          <h1 className="text-2xl font-serif font-bold text-portal-foreground">Academic Curriculum & Setup</h1>
           <p className="text-sm text-slate-500 mt-1">Configure Academic Years, Classes, Subjects, and Syllabuses for Markaz Sanaviyya</p>
         </div>
         {activeTab !== 'syllabuses' && activeTab !== 'faculty-assignments' && (
           <button
             onClick={() => handleOpenModal()}
-            className="inline-flex items-center justify-center px-4 py-2.5 bg-[#23804A] text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-[#1B6F41] cursor-pointer transition-all shadow-xs"
+            className="inline-flex items-center justify-center px-4 py-2.5 bg-portal-primary text-white font-bold text-xs rounded-xl uppercase tracking-wider hover:bg-portal-secondary cursor-pointer transition-all shadow-xs"
           >
             <Plus className="w-4 h-4 mr-2" /> Add {activeTab === 'academic-years' ? 'Academic Year' : activeTab === 'classes' ? 'Class' : 'Subject'}
           </button>
@@ -194,7 +194,7 @@ function AdminAcademicContent() {
       </div>
 
       {/* Tabs */}
-      <div className="flex space-x-2 border-b border-[#E3EAE5] pb-1 overflow-x-auto">
+      <div className="flex space-x-2 border-b border-portal-border pb-1 overflow-x-auto">
         {[
           { id: 'academic-years' as AcademicTab, label: 'Academic Years', icon: Calendar, count: academicYears.length },
           { id: 'classes' as AcademicTab, label: 'Classes', icon: Layers, count: classesList.length },
@@ -210,8 +210,8 @@ function AdminAcademicContent() {
               onClick={() => handleTabChange(tab.id)}
               className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
                 isSelected
-                  ? 'bg-[#23804A] text-white shadow-xs'
-                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-[#E3EAE5]'
+                  ? 'bg-portal-primary text-white shadow-xs'
+                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-portal-border'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -226,7 +226,7 @@ function AdminAcademicContent() {
         })}
         <Link
           href="/admin/academic/timetable"
-          className="flex items-center space-x-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all bg-white text-slate-600 hover:bg-slate-100 border border-[#E3EAE5] whitespace-nowrap"
+          className="flex items-center space-x-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all bg-white text-slate-600 hover:bg-slate-100 border border-portal-border whitespace-nowrap"
         >
           <Clock className="w-4 h-4" />
           <span>Class Timetable</span>
@@ -248,24 +248,24 @@ function AdminAcademicContent() {
           preloadedSubjects={subjectsList}
         />
       ) : (
-        <div className="bg-white rounded-2xl border border-[#E3EAE5] shadow-xs overflow-hidden">
+        <div className="bg-white rounded-2xl border border-portal-border shadow-xs overflow-hidden">
           {loading ? (
             <div className="p-12 text-center space-y-3">
-              <div className="w-8 h-8 border-4 border-[#23804A] border-t-transparent rounded-full animate-spin mx-auto" />
+              <div className="w-8 h-8 border-4 border-portal-primary border-t-transparent rounded-full animate-spin mx-auto" />
               <p className="text-sm font-semibold text-slate-600">Loading academic records...</p>
             </div>
           ) : error ? (
             <div className="p-12 text-center space-y-4">
               <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
               <p className="text-sm font-semibold text-rose-700">{error}</p>
-              <button onClick={fetchAllAcademicData} className="px-4 py-2 bg-[#23804A] text-white font-bold text-xs rounded-lg uppercase cursor-pointer">
+              <button onClick={fetchAllAcademicData} className="px-4 py-2 bg-portal-primary text-white font-bold text-xs rounded-lg uppercase cursor-pointer">
                 <RefreshCw className="w-4 h-4 mr-2 inline" /> Retry
               </button>
             </div>
           ) : activeTab === 'academic-years' ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#FBFCFB] text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
+                <thead className="bg-portal-page text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
                   <tr>
                     <th className="px-6 py-4">Year Name</th>
                     <th className="px-6 py-4">Code</th>
@@ -275,7 +275,7 @@ function AdminAcademicContent() {
                     <th className="px-6 py-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E3EAE5]">
+                <tbody className="divide-y divide-portal-border">
                   {academicYears.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="px-6 py-8 text-center text-slate-400">No academic years found.</td>
@@ -283,7 +283,7 @@ function AdminAcademicContent() {
                   ) : (
                     academicYears.map((ay) => (
                       <tr key={ay._id} className="hover:bg-slate-50">
-                        <td className="px-6 py-4 font-bold text-[#171D19]">{ay.yearName}</td>
+                        <td className="px-6 py-4 font-bold text-portal-foreground">{ay.yearName}</td>
                         <td className="px-6 py-4 font-mono text-slate-600">{ay.yearCode}</td>
                         <td className="px-6 py-4 text-xs text-slate-600">
                           {ay.startDate ? new Date(ay.startDate).toLocaleDateString() : 'N/A'} - {ay.endDate ? new Date(ay.endDate).toLocaleDateString() : 'N/A'}
@@ -312,7 +312,7 @@ function AdminAcademicContent() {
           ) : activeTab === 'classes' ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#FBFCFB] text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
+                <thead className="bg-portal-page text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
                   <tr>
                     <th className="px-6 py-4">Class Name</th>
                     <th className="px-6 py-4">Code</th>
@@ -323,7 +323,7 @@ function AdminAcademicContent() {
                     <th className="px-6 py-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E3EAE5]">
+                <tbody className="divide-y divide-portal-border">
                   {classesList.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="px-6 py-8 text-center text-slate-400">No classes registered yet.</td>
@@ -331,7 +331,7 @@ function AdminAcademicContent() {
                   ) : (
                     classesList.map((cls: any) => (
                       <tr key={cls._id} className="hover:bg-slate-50">
-                        <td className="px-6 py-4 font-bold text-[#171D19]">{cls.name}</td>
+                        <td className="px-6 py-4 font-bold text-portal-foreground">{cls.name}</td>
                         <td className="px-6 py-4 font-mono text-slate-600">{cls.code}</td>
                         <td className="px-6 py-4">
                           <span className="text-xs font-semibold px-2 py-0.5 rounded bg-green-50 text-green-800 border border-green-200">
@@ -379,14 +379,14 @@ function AdminAcademicContent() {
           ) : (
             <div>
               {/* Subjects Header / Filter Bar */}
-              <div className="p-4 border-b border-[#E3EAE5] bg-[#FBFCFB] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="p-4 border-b border-portal-border bg-portal-page flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="flex items-center space-x-2">
-                  <BookOpen className="w-4 h-4 text-[#23804A]" />
+                  <BookOpen className="w-4 h-4 text-portal-primary" />
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-700">Filter by Class:</span>
                   <select
                     value={subjectClassFilter}
                     onChange={(e) => setSubjectClassFilter(e.target.value)}
-                    className="text-xs border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#23804A]"
+                    className="text-xs border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-portal-primary"
                   >
                     <option value="ALL">All Classes ({subjectsList.length})</option>
                     {classesList.map((cls) => (
@@ -413,7 +413,7 @@ function AdminAcademicContent() {
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-[#FBFCFB] text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
+                  <thead className="bg-portal-page text-xs font-bold uppercase tracking-wider text-slate-500 border-b">
                     <tr>
                       <th className="px-6 py-4">Subject Name</th>
                       <th className="px-6 py-4">Code</th>
@@ -423,7 +423,7 @@ function AdminAcademicContent() {
                       <th className="px-6 py-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E3EAE5]">
+                  <tbody className="divide-y divide-portal-border">
                     {subjectsList.filter((sbj: any) => {
                       if (subjectClassFilter === 'ALL') return true;
                       const cList = (sbj.classes || []).map((c: any) => c?._id || c);
@@ -445,7 +445,7 @@ function AdminAcademicContent() {
                         })
                         .map((sbj: any) => (
                           <tr key={sbj._id} className="hover:bg-slate-50">
-                            <td className="px-6 py-4 font-bold text-[#171D19]">
+                            <td className="px-6 py-4 font-bold text-portal-foreground">
                               {sbj.subjectName || sbj.name}
                             </td>
                             <td className="px-6 py-4 font-mono text-slate-600">
@@ -501,9 +501,9 @@ function AdminAcademicContent() {
       {/* Form Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-white max-w-lg w-full rounded-2xl shadow-xl border border-[#E3EAE5] p-6 space-y-4 my-8">
+          <div className="bg-white max-w-lg w-full rounded-2xl shadow-xl border border-portal-border p-6 space-y-4 my-8">
             <div className="flex items-center justify-between border-b pb-3">
-              <h3 className="text-lg font-bold text-[#171D19]">
+              <h3 className="text-lg font-bold text-portal-foreground">
                 {editingItem ? 'Edit Record' : 'Create Record'} ({activeTab === 'academic-years' ? 'Academic Year' : activeTab === 'classes' ? 'Class' : 'Subject'})
               </h3>
               <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer"><X className="w-5 h-5" /></button>
@@ -605,7 +605,7 @@ function AdminAcademicContent() {
                                   : currentDays.filter((d) => d !== day);
                                 setFormData({ ...formData, workingDays: updated });
                               }}
-                              className="rounded text-[#23804A] focus:ring-[#23804A]"
+                              className="rounded text-portal-primary focus:ring-portal-primary"
                             />
                             <span>{label}</span>
                           </label>
@@ -653,7 +653,7 @@ function AdminAcademicContent() {
                         <button
                           type="button"
                           onClick={() => setFormData({ ...formData, classes: classesList.map((c) => c._id) })}
-                          className="text-[#23804A] font-semibold hover:underline cursor-pointer"
+                          className="text-portal-primary font-semibold hover:underline cursor-pointer"
                         >
                           Select All
                         </button>
@@ -695,7 +695,7 @@ function AdminAcademicContent() {
                                     : current.filter((id: string) => id !== cls._id);
                                   setFormData({ ...formData, classes: updated });
                                 }}
-                                className="rounded text-[#23804A] focus:ring-[#23804A] h-3.5 w-3.5"
+                                className="rounded text-portal-primary focus:ring-portal-primary h-3.5 w-3.5"
                               />
                               <span className="truncate">{cls.name} ({cls.code})</span>
                             </label>
@@ -724,7 +724,7 @@ function AdminAcademicContent() {
 
               <div className="flex justify-end space-x-3 pt-3 border-t">
                 <button type="button" onClick={() => setIsModalOpen(false)} className="px-4 py-2 border rounded-lg text-xs font-bold cursor-pointer">Cancel</button>
-                <button type="submit" disabled={formLoading} className="px-5 py-2 bg-[#23804A] text-white rounded-lg text-xs font-bold uppercase cursor-pointer">
+                <button type="submit" disabled={formLoading} className="px-5 py-2 bg-portal-primary text-white rounded-lg text-xs font-bold uppercase cursor-pointer">
                   {formLoading ? 'Saving...' : editingItem ? 'Update' : 'Create'}
                 </button>
               </div>
@@ -741,7 +741,7 @@ export default function AdminAcademicPage() {
     <Suspense
       fallback={
         <div className="p-12 text-center space-y-3">
-          <div className="w-8 h-8 border-4 border-[#23804A] border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-8 h-8 border-4 border-portal-primary border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-sm font-semibold text-slate-600">Loading academic portal...</p>
         </div>
       }

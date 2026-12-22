@@ -57,12 +57,12 @@ export default function ParentAnalyticsPage() {
       {/* Header Banner */}
       <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-semibold text-[#2F7C7A] uppercase tracking-wider mb-1">
+          <div className="flex items-center space-x-2 text-xs font-semibold text-portal-secondary uppercase tracking-wider mb-1">
             <span>Parent Portal</span>
             <span>•</span>
             <span>Guardian Intelligence</span>
           </div>
-          <h1 className="text-2xl font-serif font-bold text-[#132238] tracking-tight">
+          <h1 className="text-2xl font-serif font-bold text-portal-foreground tracking-tight">
             Child Academic & Attendance Analytics
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -78,7 +78,7 @@ export default function ParentAnalyticsPage() {
               <select
                 value={selectedStudentId}
                 onChange={(e) => handleSelectChild(e.target.value)}
-                className="bg-transparent font-bold text-[#132238] focus:outline-none cursor-pointer"
+                className="bg-transparent font-bold text-portal-foreground focus:outline-none cursor-pointer"
               >
                 {data.children.map((c) => (
                   <option key={c._id} value={c._id}>
@@ -94,15 +94,15 @@ export default function ParentAnalyticsPage() {
             className="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors cursor-pointer"
             title="Refresh Data"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#2F7C7A]' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-portal-secondary' : ''}`} />
           </button>
         </div>
       </div>
 
       {loading && !data ? (
         <div className="bg-white rounded-2xl border border-slate-200/80 p-16 text-center shadow-xs">
-          <RefreshCw className="w-8 h-8 text-[#2F7C7A] animate-spin mx-auto mb-3" />
-          <p className="text-sm font-semibold text-[#132238]">Loading Ward Progress Telemetry...</p>
+          <RefreshCw className="w-8 h-8 text-portal-secondary animate-spin mx-auto mb-3" />
+          <p className="text-sm font-semibold text-portal-foreground">Loading Ward Progress Telemetry...</p>
           <p className="text-xs text-slate-400 mt-1">Fetching live attendance registers and official marks.</p>
         </div>
       ) : error ? (
@@ -119,7 +119,7 @@ export default function ParentAnalyticsPage() {
       ) : child ? (
         <>
           {/* Child Identity Card */}
-          <div className="bg-[#132238] text-white rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-portal-primary text-white rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center space-x-4">
               <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center font-serif text-lg font-bold">
                 {child.nameEnglish.charAt(0)}
@@ -175,7 +175,7 @@ export default function ParentAnalyticsPage() {
             <KpiCard
               title="Exam Registrations"
               value={child.academics.examRegistrations.length}
-              subtitle={child.alerts.unpaidFees ? 'Action: Fee payment required' : 'All registrations complete'}
+              subtitle={child.alerts.unpaidFees ? 'Action: Pay exam fee at the office' : 'All registrations complete'}
               icon={FileCheck}
               variant={child.alerts.unpaidFees ? 'amber' : 'teal'}
               badge={child.alerts.unpaidFees ? 'Pending Fee' : 'Complete'}
@@ -206,7 +206,7 @@ export default function ParentAnalyticsPage() {
                     Pending Examination Fee
                   </h3>
                   <p className="text-xs text-amber-800 mt-0.5">
-                    An examination registration fee payment is currently pending verification.
+                    An examination fee is still to be paid at the office. The hall ticket unlocks once the office confirms it.
                   </p>
                 </div>
               </div>
@@ -237,12 +237,12 @@ export default function ParentAnalyticsPage() {
             <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-bold text-[#132238]">Examinations & Hall Ticket Status</h3>
+                  <h3 className="text-base font-bold text-portal-foreground">Examinations & Hall Ticket Status</h3>
                   <p className="text-xs text-slate-400">Current registration records</p>
                 </div>
                 <Link
                   href="/parent/examinations"
-                  className="text-xs font-semibold text-[#2F7C7A] hover:underline"
+                  className="text-xs font-semibold text-portal-secondary hover:underline"
                 >
                   Manage Exams →
                 </Link>
@@ -278,12 +278,12 @@ export default function ParentAnalyticsPage() {
                         </span>
                         <span
                           className={`font-bold px-2 py-0.5 rounded text-[11px] ${
-                            reg.paymentStatus === 'SUCCESS'
-                              ? 'bg-teal-50 text-[#2F7C7A] border border-teal-200'
+                            reg.feeStatus === 'PAID'
+                              ? 'bg-teal-50 text-portal-secondary border border-teal-200'
                               : 'bg-amber-50 text-amber-800 border border-amber-200'
                           }`}
                         >
-                          {reg.paymentStatus === 'SUCCESS' ? 'FEE PAID' : 'FEE UNPAID'}
+                          {reg.feeStatus === 'PAID' ? 'FEE PAID' : 'PAY AT OFFICE'}
                         </span>
                       </div>
                     </div>
@@ -296,7 +296,7 @@ export default function ParentAnalyticsPage() {
           {/* Academic Exam Results */}
           <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
             <div>
-              <h3 className="text-base font-bold text-[#132238]">Examination Performance History</h3>
+              <h3 className="text-base font-bold text-portal-foreground">Examination Performance History</h3>
               <p className="text-xs text-slate-400">Official scorecard evaluations</p>
             </div>
 
@@ -317,7 +317,7 @@ export default function ParentAnalyticsPage() {
                         Grade: <strong className="text-slate-800">{r.grade}</strong> · Result: {r.resultStatus}
                       </p>
                     </div>
-                    <span className="text-sm font-bold text-[#132238] bg-white px-3 py-1 rounded-lg border border-slate-200">
+                    <span className="text-sm font-bold text-portal-foreground bg-white px-3 py-1 rounded-lg border border-slate-200">
                       {r.percentage}%
                     </span>
                   </div>

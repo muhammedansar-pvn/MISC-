@@ -14,7 +14,7 @@ const getEvents = async (filter = {}, pagination = null) => {
   return Event.find(filter).sort({ eventDate: 1 }).lean();
 };
 const getEventBySlug = async (slug) => Event.findOne({ slug }).lean();
-const updateEvent = async (id, data) => Event.findByIdAndUpdate(id, data, { new: true });
+const updateEvent = async (id, data) => Event.findByIdAndUpdate(id, data, { returnDocument: "after" });
 
 // Event Registrations
 const registerForEvent = async (data) => {
@@ -25,7 +25,8 @@ const registerForEvent = async (data) => {
     throw new Error("Registration for this event is closed");
   }
 
-  return EventRegistration.create(data);
+  // Public registrations always start as PENDING; only an administrator can confirm them.
+  return EventRegistration.create({ ...data, registrationStatus: "PENDING" });
 };
 
 const getEventRegistrations = async (filter = {}, pagination = null) => {
@@ -34,7 +35,7 @@ const getEventRegistrations = async (filter = {}, pagination = null) => {
       EventRegistration.find(filter)
         .populate("eventId", "title slug eventDate location venue")
         .populate("userId", "name email username role")
-        .populate("paymentId", "transactionId status amount")
+        .sort({ createdAt: -1 })
         .skip(pagination.skip)
         .limit(pagination.limit)
         .lean(),
@@ -45,14 +46,12 @@ const getEventRegistrations = async (filter = {}, pagination = null) => {
   return EventRegistration.find(filter)
     .populate("eventId", "title slug eventDate location venue")
     .populate("userId", "name email username role")
-    .populate("paymentId", "transactionId status amount")
+    .sort({ createdAt: -1 })
     .lean();
 };
 
-const updateEventRegistrationStatus = async (id, registrationStatus, paymentId) => {
-  const update = { registrationStatus };
-  if (paymentId) update.paymentId = paymentId;
-  return EventRegistration.findByIdAndUpdate(id, update, { new: true });
+const updateEventRegistrationStatus = async (id, registrationStatus) => {
+  return EventRegistration.findByIdAndUpdate(id, { registrationStatus }, { returnDocument: "after", runValidators: true });
 };
 
 module.exports = {

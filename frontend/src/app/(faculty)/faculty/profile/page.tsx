@@ -247,20 +247,20 @@ export default function FacultyProfilePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/faculty" className="hover:text-[#23804A] transition-colors">
+            <Link href="/faculty" className="hover:text-portal-primary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Faculty Profile</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#171D19]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-portal-foreground">
             Academic Faculty Profile
           </h1>
         </div>
 
         <Link
           href="/faculty"
-          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-[#23804A] px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
+          className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-portal-primary px-3 py-2 rounded-lg border border-slate-200 bg-white shadow-2xs hover:bg-slate-50 transition-all self-start sm:self-auto"
         >
           <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Dashboard
         </Link>
@@ -294,13 +294,13 @@ export default function FacultyProfilePage() {
       )}
 
       {/* Identity Hero Card */}
-      <div className="bg-white rounded-2xl border border-[#E3EAE5] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-white rounded-2xl border border-portal-border p-6 sm:p-8 shadow-2xs">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 flex-1 min-w-0">
             {/* Avatar & Photo Actions */}
             <div className="flex flex-col items-center gap-2 shrink-0">
               <div className="relative group">
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-tr from-[#171D19] to-[#23804A] text-white flex items-center justify-center font-bold font-serif text-3xl shrink-0 shadow-md overflow-hidden relative">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-tr from-portal-primary to-portal-primary text-white flex items-center justify-center font-bold font-serif text-3xl shrink-0 shadow-md overflow-hidden relative">
                   {profile?.photo ? (
                     <img
                       src={resolvedPhotoUrl || getFileUrl(profile.photo)}
@@ -333,7 +333,7 @@ export default function FacultyProfilePage() {
                   type="button"
                   disabled={photoUploading}
                   onClick={() => photoInputRef.current?.click()}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#23804A] hover:text-[#1B6F41] bg-[#23804A]/5 hover:bg-[#23804A]/10 border border-[#23804A]/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-portal-primary hover:text-portal-primary bg-portal-primary/5 hover:bg-portal-secondary/10 border border-portal-primary/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                   title="Upload or replace photo (Max 5MB: JPG, PNG, WebP)"
                 >
                   <Camera className="w-3 h-3" />
@@ -355,7 +355,7 @@ export default function FacultyProfilePage() {
 
             <div className="space-y-1.5 flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-bold text-[#171D19]">
+                <h2 className="text-xl sm:text-2xl font-bold text-portal-foreground">
                   {profile?.nameEnglish || user?.name || user?.username || 'Faculty Instructor'}
                 </h2>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800 border border-green-200">
@@ -364,20 +364,20 @@ export default function FacultyProfilePage() {
               </div>
 
               {profile?.nameArabic && (
-                <p className="font-arabic text-lg text-[#23804A]" dir="rtl">
+                <p className="font-arabic text-lg text-portal-primary" dir="rtl">
                   {profile.nameArabic}
                 </p>
               )}
 
               <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-slate-500 pt-1">
                 <div className="flex items-center space-x-1.5">
-                  <Briefcase className="w-4 h-4 text-[#23804A]" />
+                  <Briefcase className="w-4 h-4 text-portal-primary" />
                   <span className="font-medium text-slate-700">
                     {profile?.designation || user?.department || 'Academic Faculty'}
                   </span>
                 </div>
                 <div className="flex items-center space-x-1.5">
-                  <Building2 className="w-4 h-4 text-[#23804A]" />
+                  <Building2 className="w-4 h-4 text-portal-primary" />
                   <span className="truncate max-w-xs">{institution?.name || 'Markaz Affiliated Center'}</span>
                 </div>
                 {profile?.facultyId && (
@@ -398,7 +398,7 @@ export default function FacultyProfilePage() {
               <button
                 type="button"
                 onClick={handleOpenEditModal}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#23804A] hover:bg-[#1B6F41] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-portal-primary hover:bg-portal-secondary text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
               >
                 <Edit2 className="w-3.5 h-3.5" />
                 <span>Edit Faculty Profile</span>
@@ -424,17 +424,17 @@ export default function FacultyProfilePage() {
       {/* Information Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Professional & Qualifications */}
-        <div className="bg-white rounded-xl border border-[#E3EAE5] p-6 shadow-2xs space-y-4">
-          <div className="flex items-center justify-between border-b border-[#E3EAE5] pb-3">
+        <div className="bg-white rounded-xl border border-portal-border p-6 shadow-2xs space-y-4">
+          <div className="flex items-center justify-between border-b border-portal-border pb-3">
             <div className="flex items-center space-x-2">
-              <GraduationCap className="w-5 h-5 text-[#23804A]" />
-              <h3 className="font-bold text-sm text-[#171D19]">Professional & Academic Credentials</h3>
+              <GraduationCap className="w-5 h-5 text-portal-primary" />
+              <h3 className="font-bold text-sm text-portal-foreground">Professional & Academic Credentials</h3>
             </div>
             {profile && (
               <button
                 type="button"
                 onClick={handleOpenEditModal}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#23804A] hover:text-[#1B6F41] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-portal-primary hover:text-portal-primary hover:underline cursor-pointer"
               >
                 <Edit2 className="w-3 h-3" /> Edit
               </button>
@@ -476,10 +476,10 @@ export default function FacultyProfilePage() {
         </div>
 
         {/* Institutional & Contact Information */}
-        <div className="bg-white rounded-xl border border-[#E3EAE5] p-6 shadow-2xs space-y-4">
-          <div className="flex items-center space-x-2 border-b border-[#E3EAE5] pb-3">
-            <Building2 className="w-5 h-5 text-[#23804A]" />
-            <h3 className="font-bold text-sm text-[#171D19]">Institution & Contact Details</h3>
+        <div className="bg-white rounded-xl border border-portal-border p-6 shadow-2xs space-y-4">
+          <div className="flex items-center space-x-2 border-b border-portal-border pb-3">
+            <Building2 className="w-5 h-5 text-portal-primary" />
+            <h3 className="font-bold text-sm text-portal-foreground">Institution & Contact Details</h3>
           </div>
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -580,7 +580,7 @@ export default function FacultyProfilePage() {
                     required
                     value={editForm.nameEnglish}
                     onChange={(e) => setEditForm({ ...editForm, nameEnglish: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="e.g. Dr. Ahmad Hassan"
                   />
                 </div>
@@ -595,7 +595,7 @@ export default function FacultyProfilePage() {
                     dir="rtl"
                     value={editForm.nameArabic}
                     onChange={(e) => setEditForm({ ...editForm, nameArabic: e.target.value })}
-                    className="w-full px-3 py-2 text-xs font-arabic rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs font-arabic rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="د. أحمد حسن"
                   />
                 </div>
@@ -609,7 +609,7 @@ export default function FacultyProfilePage() {
                     type="text"
                     value={editForm.designation}
                     onChange={(e) => setEditForm({ ...editForm, designation: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="e.g. Senior Lecturer / Professor"
                   />
                 </div>
@@ -623,7 +623,7 @@ export default function FacultyProfilePage() {
                     type="text"
                     value={editForm.contactNumber}
                     onChange={(e) => setEditForm({ ...editForm, contactNumber: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="+91 9876543210"
                   />
                 </div>
@@ -637,7 +637,7 @@ export default function FacultyProfilePage() {
                     type="text"
                     value={editForm.academicQualification}
                     onChange={(e) => setEditForm({ ...editForm, academicQualification: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="e.g. M.A. Arabic Literature, B.Ed."
                   />
                 </div>
@@ -651,7 +651,7 @@ export default function FacultyProfilePage() {
                     type="text"
                     value={editForm.islamicQualification}
                     onChange={(e) => setEditForm({ ...editForm, islamicQualification: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="e.g. Sanad in Hadith, Fazil"
                   />
                 </div>
@@ -665,7 +665,7 @@ export default function FacultyProfilePage() {
                     type="text"
                     value={editForm.placeEnglish}
                     onChange={(e) => setEditForm({ ...editForm, placeEnglish: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="e.g. Malappuram"
                   />
                 </div>
@@ -680,7 +680,7 @@ export default function FacultyProfilePage() {
                     dir="rtl"
                     value={editForm.placeArabic}
                     onChange={(e) => setEditForm({ ...editForm, placeArabic: e.target.value })}
-                    className="w-full px-3 py-2 text-xs font-arabic rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all"
+                    className="w-full px-3 py-2 text-xs font-arabic rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all"
                     placeholder="ملابورم"
                   />
                 </div>
@@ -694,7 +694,7 @@ export default function FacultyProfilePage() {
                     rows={3}
                     value={editForm.previousExperience}
                     onChange={(e) => setEditForm({ ...editForm, previousExperience: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#23804A] focus:border-transparent transition-all resize-none"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-portal-primary focus:border-transparent transition-all resize-none"
                     placeholder="Describe relevant prior teaching positions, years of service, and specializations..."
                   />
                 </div>
@@ -711,7 +711,7 @@ export default function FacultyProfilePage() {
                 <button
                   type="submit"
                   disabled={editSubmitting}
-                  className="px-5 py-2 bg-[#23804A] text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#1B6F41] disabled:opacity-50 transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
+                  className="px-5 py-2 bg-portal-primary text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-portal-secondary disabled:opacity-50 transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
                 >
                   {editSubmitting ? (
                     <>

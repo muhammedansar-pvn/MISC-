@@ -32,18 +32,18 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-[#E2E8E0] shadow-xs">
+    <div className="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-2xl border border-portal-border shadow-xs">
       <div>
         <Link
           href="/login"
-          className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#2F7C7A] hover:underline mb-6 cursor-pointer"
+          className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-portal-secondary hover:underline mb-6 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 mr-1" /> Back to Sign In
         </Link>
-        <h2 className="font-serif text-3xl font-bold text-[#132238] tracking-tight">
+        <h2 className="font-serif text-3xl font-bold text-portal-foreground tracking-tight">
           Reset Your Password
         </h2>
-        <p className="text-sm text-[#475569] mt-2">
+        <p className="text-sm text-portal-muted mt-2">
           Enter your registered email address and we'll send you a password reset link.
         </p>
       </div>
@@ -58,7 +58,7 @@ export default function ForgotPasswordPage() {
           <div className="pt-2">
             <Link
               href="/login"
-              className="inline-block w-full bg-[#2F7C7A] text-white py-3 px-4 rounded-xl font-bold hover:bg-[#256361] transition-all text-xs tracking-wider uppercase cursor-pointer text-center"
+              className="inline-block w-full bg-portal-secondary text-white py-3 px-4 rounded-xl font-bold hover:bg-portal-secondary transition-all text-xs tracking-wider uppercase cursor-pointer text-center"
             >
               RETURN TO SIGN IN
             </Link>
@@ -73,11 +73,11 @@ export default function ForgotPasswordPage() {
           )}
 
           <div>
-            <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[#132238] mb-2">
+            <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-portal-foreground mb-2">
               Registered Email Address
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#64748B]">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-portal-muted">
                 <Mail className="w-5 h-5" />
               </div>
               <input
@@ -88,7 +88,7 @@ export default function ForgotPasswordPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your.email@example.com"
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#E2E8E0] bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#2F7C7A] focus:border-transparent transition-all"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-portal-border bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-portal-secondary focus:border-transparent transition-all"
               />
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#2F7C7A] text-white py-3.5 px-4 rounded-xl font-bold hover:bg-[#256361] focus:outline-none transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer"
+            className="w-full bg-portal-secondary text-white py-3.5 px-4 rounded-xl font-bold hover:bg-portal-secondary focus:outline-none transition-all disabled:opacity-50 text-xs tracking-wider uppercase shadow-xs cursor-pointer"
           >
             {loading ? 'SENDING LINK...' : 'SEND RESET LINK'}
           </button>

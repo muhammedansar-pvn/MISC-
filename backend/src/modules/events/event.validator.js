@@ -20,8 +20,6 @@ const eventRegistrationSchema = Joi.object({
   email: Joi.string().email().lowercase().trim().required(),
   mobile: Joi.string().trim().required(),
   institutionName: Joi.string().trim().allow(""),
-  registrationStatus: Joi.string().valid("PENDING", "CONFIRMED", "CANCELLED").default("PENDING"),
-  paymentId: Joi.string().hex().length(24).allow(null, ""),
 });
 
 module.exports = {

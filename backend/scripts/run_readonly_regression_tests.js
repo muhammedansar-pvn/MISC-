@@ -4,7 +4,6 @@ const path = require("path");
 const http = require("http");
 require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 const app = require("../src/app");
-const env = require("../src/config/env");
 
 async function runReadOnlyRegression() {
   await mongoose.connect(process.env.MONGODB_URI);
@@ -40,7 +39,7 @@ async function runReadOnlyRegression() {
   function sign(user) {
     return jwt.sign(
       { id: user._id.toString(), userId: user._id.toString(), role: user.role, email: user.email, username: user.username },
-      env.JWT_SECRET,
+      (process.env.JWT_SECRET || "dev_jwt_secret_insecure_local_only"),
       { expiresIn: "1h" }
     );
   }
@@ -107,10 +106,6 @@ async function runReadOnlyRegression() {
 
   const attendanceRecord = await req("GET", "/api/attendance/student/history", tStudent);
   results.push({ suite: "Attendance Engine", endpoint: "GET /api/attendance/student/history", status: attendanceRecord.status, ok: attendanceRecord.status === 200 });
-
-  // 10. Payments
-  const paymentsGet = await req("GET", "/api/payments", tAdmin);
-  results.push({ suite: "Payment System", endpoint: "GET /api/payments", status: paymentsGet.status, ok: paymentsGet.status === 200 });
 
   console.log("=== REGRESSION AUDIT RESULTS ===");
   console.table(results);

@@ -40,3 +40,4 @@ accountSetupTokenSchema.index({ tokenHash: 1 }, { unique: true });
 accountSetupTokenSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 module.exports = mongoose.model("AccountSetupToken", accountSetupTokenSchema);
+

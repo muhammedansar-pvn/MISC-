@@ -88,8 +88,15 @@ const examRegistrationSchema = Joi.object({
   studentId: Joi.string().hex().length(24).allow(null, "").optional(),
   institutionId: Joi.string().hex().length(24).allow(null, "").optional(),
   rollNumber: Joi.string().trim().allow(null, "").optional(),
-  registrationStatus: Joi.string().valid("REGISTERED", "HALL_TICKET_ISSUED", "CANCELLED").default("REGISTERED"),
-  paymentId: Joi.string().hex().length(24).allow(null, ""),
+});
+
+const confirmOfficeFeeSchema = Joi.object({
+  receiptNumber: Joi.string().trim().max(50).allow("", null).optional(),
+  remarks: Joi.string().trim().max(300).allow("", null).optional(),
+});
+
+const registrationStatusSchema = Joi.object({
+  registrationStatus: Joi.string().valid("REGISTERED", "HALL_TICKET_ISSUED", "CANCELLED").required(),
 });
 
 const markEntrySchema = Joi.object({
@@ -157,5 +164,7 @@ module.exports = {
   validateReviewCorrectionRequest: validateSchema(reviewCorrectionRequestSchema),
   validateExamResult: validateSchema(examResultSchema),
   validatePublishExam: validateSchema(publishExamSchema),
+  validateConfirmOfficeFee: validateSchema(confirmOfficeFeeSchema),
+  validateRegistrationStatus: validateSchema(registrationStatusSchema),
 };
 

@@ -76,13 +76,13 @@ export default function InstitutionAcademicsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/institution/dashboard" className="hover:text-[#2F7C7A] transition-colors">
+            <Link href="/institution/dashboard" className="hover:text-portal-secondary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Academics</span>
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#132238]">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-portal-foreground">
             Curriculum & Academic Framework
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -100,7 +100,7 @@ export default function InstitutionAcademicsPage() {
       </div>
 
       {/* Tabs Navigation */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#E2E8E0] pb-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-portal-border pb-2">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -113,7 +113,7 @@ export default function InstitutionAcademicsPage() {
               }}
               className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 active
-                  ? 'bg-[#132238] text-white shadow-2xs'
+                  ? 'bg-portal-primary text-white shadow-2xs'
                   : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
               }`}
             >
@@ -139,12 +139,12 @@ export default function InstitutionAcademicsPage() {
           placeholder="Filter records in current view..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-[#2F7C7A] bg-white font-medium text-slate-800"
+          className="w-full pl-9 pr-4 py-2 text-xs border border-slate-200 rounded-lg focus:outline-hidden focus:border-portal-secondary bg-white font-medium text-slate-800"
         />
       </div>
 
       {/* Tab Content */}
-      <div className="bg-white rounded-xl border border-[#E2E8E0] shadow-2xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-portal-border shadow-2xs overflow-hidden">
         {loading ? (
           <div className="p-8 space-y-3">
             {[1, 2, 3, 4].map((i) => (
@@ -157,7 +157,7 @@ export default function InstitutionAcademicsPage() {
             {activeTab === 'years' && (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#F7F8F5] border-b border-[#E2E8E0] text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+                  <thead className="bg-portal-page border-b border-portal-border text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
                     <tr>
                       <th className="p-4">Academic Session</th>
                       <th className="p-4">Term Window</th>
@@ -209,7 +209,7 @@ export default function InstitutionAcademicsPage() {
             {activeTab === 'classes' && (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#F7F8F5] border-b border-[#E2E8E0] text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+                  <thead className="bg-portal-page border-b border-portal-border text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
                     <tr>
                       <th className="p-4">Class Title</th>
                       <th className="p-4">Stream Code</th>
@@ -241,7 +241,7 @@ export default function InstitutionAcademicsPage() {
             {activeTab === 'subjects' && (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#F7F8F5] border-b border-[#E2E8E0] text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+                  <thead className="bg-portal-page border-b border-portal-border text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
                     <tr>
                       <th className="p-4">Course Code</th>
                       <th className="p-4">Subject Title</th>
@@ -286,7 +286,7 @@ export default function InstitutionAcademicsPage() {
             {activeTab === 'syllabus' && (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#F7F8F5] border-b border-[#E2E8E0] text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+                  <thead className="bg-portal-page border-b border-portal-border text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
                     <tr>
                       <th className="p-4">Course Subject</th>
                       <th className="p-4">Class Cohort</th>
@@ -321,7 +321,7 @@ export default function InstitutionAcademicsPage() {
                                 <button
                                   type="button"
                                   onClick={() => openSecureFile(syl.fileUrl)}
-                                  className="inline-flex items-center space-x-1 text-[#2F7C7A] hover:underline font-semibold cursor-pointer"
+                                  className="inline-flex items-center space-x-1 text-portal-secondary hover:underline font-semibold cursor-pointer"
                                 >
                                   <span>Download</span>
                                   <ExternalLink className="w-3.5 h-3.5" />

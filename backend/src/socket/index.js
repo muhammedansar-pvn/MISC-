@@ -1,17 +1,8 @@
 const { Server } = require("socket.io");
-const env = require("../config/env");
 const { socketAuthMiddleware } = require("./socket.auth");
+const { isOriginAllowed } = require("../config/cors");
 
 let io = null;
-
-const allowedOrigins = [
-  env.APP_URL,
-  "https://misc-eight-khaki.vercel.app",
-  "http://localhost:3000",
-  "http://127.0.0.1:3000",
-  "http://localhost:3001",
-  "http://127.0.0.1:3001",
-];
 
 /**
  * Initializes Socket.IO attached to the provided HTTP server.
@@ -24,7 +15,7 @@ const initSocketServer = (httpServer) => {
   io = new Server(httpServer, {
     cors: {
       origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin) || env.NODE_ENV !== "production") {
+        if (isOriginAllowed(origin)) {
           return callback(null, true);
         }
         return callback(new Error("CORS policy violation: Socket Origin not allowed"));
@@ -55,12 +46,12 @@ const initSocketServer = (httpServer) => {
     const userRoom = `user:${userId}`;
     socket.join(userRoom);
 
-    if (env.NODE_ENV !== "production") {
+    if (process.env.NODE_ENV !== "production") {
       console.log(`[Socket.IO] Authenticated socket connected: ${socket.id} -> Room: ${userRoom}`);
     }
 
     socket.on("disconnect", (reason) => {
-      if (env.NODE_ENV !== "production") {
+      if (process.env.NODE_ENV !== "production") {
         console.log(`[Socket.IO] Socket disconnected: ${socket.id} (${reason})`);
       }
     });

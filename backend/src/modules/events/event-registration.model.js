@@ -42,11 +42,6 @@ const eventRegistrationSchema = new mongoose.Schema(
       required: true,
       enum: ["PENDING", "CONFIRMED", "CANCELLED"],
     },
-
-    paymentId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Payment",
-    },
   },
   {
     timestamps: true,

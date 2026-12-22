@@ -9,7 +9,6 @@ import { NotificationBell } from '@/components/notifications/NotificationBell';
 import {
   Users,
   GraduationCap,
-  CreditCard,
   LogOut,
   Menu,
   X,
@@ -63,30 +62,24 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
       icon: FileCheck,
       active: pathname.startsWith('/parent/examinations'),
     },
-    {
-      name: 'Payment Ledger',
-      href: '/parent/payments',
-      icon: CreditCard,
-      active: pathname.startsWith('/parent/payments'),
-    },
   ];
 
   return (
     <ProtectedRoute allowedRoles={['PARENT']}>
-      <div className="min-h-screen bg-[#F8FAF9] flex flex-col font-sans text-slate-800">
+      <div className="misc-portal-theme min-h-screen bg-portal-page flex flex-col font-sans text-portal-foreground">
         {/* Top Header */}
-        <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E3EAE5] shadow-2xs">
+        <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-portal-border shadow-2xs">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <Link href="/parent" className="flex items-center space-x-2.5 group">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#23804A] to-[#175C34] flex items-center justify-center text-white font-bold font-serif shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-portal-primary to-portal-secondary flex items-center justify-center text-white font-bold font-serif shadow-xs">
                   S
                 </div>
                 <div>
-                  <span className="text-base font-bold font-serif text-[#171D19] tracking-tight block">
+                  <span className="text-base font-bold font-serif text-portal-foreground tracking-tight block">
                     Markaz Sanaviyya
                   </span>
-                  <span className="text-[10px] font-semibold text-[#23804A] tracking-wider uppercase block">
+                  <span className="text-[10px] font-semibold text-portal-primary tracking-wider uppercase block">
                     Parent Portal
                   </span>
                 </div>
@@ -103,7 +96,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
                     href={item.href}
                     className={`inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
                       item.active
-                        ? 'bg-[#23804A]/10 text-[#23804A]'
+                        ? 'bg-portal-primary text-white'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
                   >
@@ -145,7 +138,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
 
           {/* Mobile Dropdown */}
           {mobileMenuOpen && (
-            <div className="md:hidden border-t border-[#E3EAE5] bg-white px-4 py-3 space-y-2">
+            <div className="md:hidden border-t border-portal-border bg-white px-4 py-3 space-y-2">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -155,7 +148,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center px-3 py-2 rounded-lg text-xs font-semibold ${
                       item.active
-                        ? 'bg-[#23804A]/10 text-[#23804A]'
+                        ? 'bg-portal-primary text-white'
                         : 'text-slate-600 hover:bg-slate-50'
                     }`}
                   >

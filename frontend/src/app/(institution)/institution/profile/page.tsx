@@ -69,13 +69,13 @@ export default function InstitutionProfilePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-            <Link href="/institution/dashboard" className="hover:text-[#2F7C7A] transition-colors">
+            <Link href="/institution/dashboard" className="hover:text-portal-secondary transition-colors">
               Dashboard
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">Institution Profile</span>
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#132238]">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-portal-foreground">
             Campus Profile & Accreditation
           </h1>
         </div>
@@ -90,21 +90,21 @@ export default function InstitutionProfilePage() {
       </div>
 
       {/* Main Identity Banner */}
-      <div className="bg-white rounded-2xl border border-[#E2E8E0] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-white rounded-2xl border border-portal-border p-6 sm:p-8 shadow-2xs">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
           <div className="flex items-center space-x-4 sm:space-x-5">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-[#132238] to-[#2F7C7A] flex items-center justify-center text-white font-bold text-2xl shadow-sm shrink-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-portal-primary to-portal-secondary flex items-center justify-center text-white font-bold text-2xl shadow-sm shrink-0">
               <Building className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1">
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#132238]">
+                <h2 className="font-serif text-xl sm:text-2xl font-bold text-portal-foreground">
                   {instName}
                 </h2>
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
                   {instStatus}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-[#2F7C7A]">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-portal-secondary">
                   {instType}
                 </span>
               </div>
@@ -127,7 +127,7 @@ export default function InstitutionProfilePage() {
               Official Email
             </span>
             <div className="flex items-center space-x-2 text-slate-800 font-medium truncate">
-              <Mail className="w-3.5 h-3.5 text-[#2F7C7A] shrink-0" />
+              <Mail className="w-3.5 h-3.5 text-portal-secondary shrink-0" />
               <span className="truncate">{instEmail}</span>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function InstitutionProfilePage() {
               Contact Telephone
             </span>
             <div className="flex items-center space-x-2 text-slate-800 font-medium">
-              <Phone className="w-3.5 h-3.5 text-[#2F7C7A] shrink-0" />
+              <Phone className="w-3.5 h-3.5 text-portal-secondary shrink-0" />
               <span>{instPhone}</span>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function InstitutionProfilePage() {
               Campus Location
             </span>
             <div className="flex items-center space-x-2 text-slate-800 font-medium truncate">
-              <MapPin className="w-3.5 h-3.5 text-[#2F7C7A] shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-portal-secondary shrink-0" />
               <span className="truncate">{instAddress}</span>
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function InstitutionProfilePage() {
               Affiliation Type
             </span>
             <div className="flex items-center space-x-2 text-slate-800 font-medium">
-              <Building2 className="w-3.5 h-3.5 text-[#2F7C7A] shrink-0" />
+              <Building2 className="w-3.5 h-3.5 text-portal-secondary shrink-0" />
               <span>{instType} Institutional Member</span>
             </div>
           </div>
@@ -167,10 +167,10 @@ export default function InstitutionProfilePage() {
       {/* Two Column Section: Academic Governance & Portal Security */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left: Academic Governance Scope */}
-        <div className="bg-white rounded-xl border border-[#E2E8E0] p-6 shadow-2xs space-y-4">
-          <div className="flex items-center space-x-2 border-b border-[#E2E8E0] pb-3">
-            <FileText className="w-5 h-5 text-[#2F7C7A]" />
-            <h3 className="font-bold text-sm text-[#132238]">Academic Governance Scope</h3>
+        <div className="bg-white rounded-xl border border-portal-border p-6 shadow-2xs space-y-4">
+          <div className="flex items-center space-x-2 border-b border-portal-border pb-3">
+            <FileText className="w-5 h-5 text-portal-secondary" />
+            <h3 className="font-bold text-sm text-portal-foreground">Academic Governance Scope</h3>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
             As an authorized affiliate of the Markaz Integrated Studies Council (MISC), this campus adheres to the central unified curricula, board timetables, standardized evaluations, and continuous moderations.
@@ -192,10 +192,10 @@ export default function InstitutionProfilePage() {
         </div>
 
         {/* Right: Security & Operator Account Details */}
-        <div className="bg-white rounded-xl border border-[#E2E8E0] p-6 shadow-2xs space-y-4">
-          <div className="flex items-center space-x-2 border-b border-[#E2E8E0] pb-3">
-            <User className="w-5 h-5 text-[#2F7C7A]" />
-            <h3 className="font-bold text-sm text-[#132238]">Authorized Operator Account</h3>
+        <div className="bg-white rounded-xl border border-portal-border p-6 shadow-2xs space-y-4">
+          <div className="flex items-center space-x-2 border-b border-portal-border pb-3">
+            <User className="w-5 h-5 text-portal-secondary" />
+            <h3 className="font-bold text-sm text-portal-foreground">Authorized Operator Account</h3>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
             Administrative actions, candidate enrollments, and examination submissions executed through this session are logged under your official operator credentials.
@@ -211,7 +211,7 @@ export default function InstitutionProfilePage() {
             </div>
             <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-100">
               <span className="text-slate-600">Access Role</span>
-              <span className="font-bold text-[#2F7C7A]">{user?.role || 'INSTITUTION'}</span>
+              <span className="font-bold text-portal-secondary">{user?.role || 'INSTITUTION'}</span>
             </div>
           </div>
         </div>

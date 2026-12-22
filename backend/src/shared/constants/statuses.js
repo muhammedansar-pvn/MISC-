@@ -13,15 +13,7 @@ const OTP_PURPOSE = Object.freeze({
   ACCOUNT_SETUP: "ACCOUNT_SETUP",
 });
 
-const PAYMENT_STATUS = Object.freeze({
-  PENDING: "PENDING",
-  SUCCESS: "SUCCESS",
-  FAILED: "FAILED",
-  REFUNDED: "REFUNDED",
-});
-
 module.exports = {
   USER_STATUS,
   OTP_PURPOSE,
-  PAYMENT_STATUS,
 };

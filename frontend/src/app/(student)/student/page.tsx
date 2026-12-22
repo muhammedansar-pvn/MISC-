@@ -5,9 +5,8 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { getStudentProfile } from '@/services/student.service';
 import { getExamRegistrations, getExamResults } from '@/services/exam.service';
-import { getPayments } from '@/services/payment.service';
 import { getMyTimetable } from '@/services/timetable.service';
-import { StudentProfile, ExamRegistration, ExamResult, PaymentRecord, TimetableEntry, DayOfWeek } from '@/types';
+import { StudentProfile, ExamRegistration, ExamResult, TimetableEntry, DayOfWeek } from '@/types';
 import {
   GraduationCap,
   Calendar,
@@ -32,7 +31,6 @@ export default function StudentDashboardPage() {
   const [profile, setProfile] = useState<StudentProfile | null>(null);
   const [registrations, setRegistrations] = useState<ExamRegistration[]>([]);
   const [results, setResults] = useState<ExamResult[]>([]);
-  const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [timetableEntries, setTimetableEntries] = useState<TimetableEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -43,11 +41,10 @@ export default function StudentDashboardPage() {
         setLoading(true);
         setError(null);
 
-        const [profileRes, regRes, resRes, payRes, timetableRes] = await Promise.allSettled([
+        const [profileRes, regRes, resRes, timetableRes] = await Promise.allSettled([
           getStudentProfile(),
           getExamRegistrations(),
           getExamResults(),
-          getPayments(),
           getMyTimetable(),
         ]);
 
@@ -61,10 +58,6 @@ export default function StudentDashboardPage() {
 
         if (resRes.status === 'fulfilled' && resRes.value.success && Array.isArray(resRes.value.data)) {
           setResults(resRes.value.data);
-        }
-
-        if (payRes.status === 'fulfilled' && payRes.value.success && Array.isArray(payRes.value.data)) {
-          setPayments(payRes.value.data);
         }
 
         if (
@@ -174,11 +167,11 @@ export default function StudentDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Student Welcome Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-white border border-[#E3EAE5] text-[#171D19] p-6 sm:p-8 shadow-2xs">
+      <div className="relative overflow-hidden rounded-2xl bg-white border border-portal-border text-portal-foreground p-6 sm:p-8 shadow-2xs">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#EAF2EC] text-xs font-semibold text-[#23804A] border border-[#D8E5DA]">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-portal-page text-xs font-semibold text-portal-primary border border-portal-border">
+
               <span>Markaz Sanaviyya</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold font-serif tracking-tight">
@@ -193,13 +186,13 @@ export default function StudentDashboardPage() {
               {profile?.registrationNumber && (
                 <span className="flex items-center space-x-1 font-mono">
                   <span className="text-slate-400">Reg No:</span>
-                  <span className="text-[#171D19] font-bold">{profile.registrationNumber}</span>
+                  <span className="text-portal-foreground font-bold">{profile.registrationNumber}</span>
                 </span>
               )}
               {(enrolledClass?.name || enrolledClass?.code || enrolledClass?.className) && (
                 <span className="flex items-center space-x-1">
                   <span className="text-slate-400">Class:</span>
-                  <span className="text-[#171D19] font-medium">
+                  <span className="text-portal-foreground font-medium">
                     {enrolledClass.name || enrolledClass.className} {enrolledClass.code ? `(${enrolledClass.code})` : ''}
                   </span>
                 </span>
@@ -214,13 +207,13 @@ export default function StudentDashboardPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/student/profile"
-              className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-[#F4F6F4] hover:bg-[#F0EDE4] text-[#171D19] text-xs font-semibold border border-[#E3EAE5] transition-all"
+              className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-portal-page hover:bg-portal-page text-portal-foreground text-xs font-semibold border border-portal-border transition-all"
             >
               <User className="w-4 h-4 mr-2" /> View Profile
             </Link>
             <Link
               href="/student/results"
-              className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-[#23804A] hover:bg-[#1B6F41] text-white text-xs font-semibold shadow-sm transition-all"
+              className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-portal-primary hover:bg-portal-secondary text-white text-xs font-semibold shadow-sm transition-all"
             >
               <Award className="w-4 h-4 mr-2" /> View Results
             </Link>
@@ -246,26 +239,26 @@ export default function StudentDashboardPage() {
 
       {/* Hall Ticket Announcement Banner (if available) */}
       {activeRegWithHallTicket && (
-        <div className="p-4 sm:p-5 rounded-xl bg-[#EAF2EC] text-[#171D19] border border-[#E3EAE5] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 rounded-xl bg-portal-page text-portal-foreground border border-portal-border shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 border border-[#D8E5DA]">
-              <FileCheck className="w-5 h-5 text-[#23804A]" />
+            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 border border-portal-border">
+              <FileCheck className="w-5 h-5 text-portal-primary" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
                 <span className="font-bold text-sm sm:text-base">Hall Ticket Available</span>
-                <span className="px-2 py-0.5 rounded-full bg-white text-[10px] uppercase tracking-wider font-bold text-[#23804A]">
+                <span className="px-2 py-0.5 rounded-full bg-white text-[10px] uppercase tracking-wider font-bold text-portal-primary">
                   Ready
                 </span>
               </div>
               <p className="text-xs text-slate-600 mt-0.5">
-                Roll Number: <span className="font-mono font-bold text-[#171D19]">{activeRegWithHallTicket.rollNumber}</span> • Exam: {(activeRegWithHallTicket.examId as any)?.title || 'Scheduled Exam'}
+                Roll Number: <span className="font-mono font-bold text-portal-foreground">{activeRegWithHallTicket.rollNumber}</span> • Exam: {(activeRegWithHallTicket.examId as any)?.title || 'Scheduled Exam'}
               </p>
             </div>
           </div>
           <Link
             href="/student/examinations/registrations"
-            className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#23804A] hover:bg-[#1B6F41] text-white font-bold text-xs transition-colors shrink-0"
+            className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-portal-primary hover:bg-portal-secondary text-white font-bold text-xs transition-colors shrink-0"
           >
             View Hall Ticket <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
           </Link>
@@ -274,14 +267,14 @@ export default function StudentDashboardPage() {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
-        <div className="bg-white p-5 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-2">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Class</span>
-            <div className="w-8 h-8 rounded-lg bg-[#EAF2EC] text-[#23804A] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-portal-page text-portal-primary flex items-center justify-center">
               <GraduationCap className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-lg font-bold text-[#171D19] truncate">
+          <div className="text-lg font-bold text-portal-foreground truncate">
             {enrolledClass?.name || enrolledClass?.code || enrolledClass?.className || 'Sanaviyya'}
           </div>
           <p className="text-xs text-slate-400">
@@ -292,7 +285,7 @@ export default function StudentDashboardPage() {
         {/* Today's Attendance Card Widget */}
         <Link
           href="/student/attendance"
-          className="bg-white p-5 rounded-xl border border-[#E3EAE5] hover:border-[#23804A] shadow-2xs space-y-2 transition-all group block"
+          className="bg-white p-5 rounded-xl border border-portal-border hover:border-portal-primary shadow-2xs space-y-2 transition-all group block"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Today&apos;s Attendance</span>
@@ -305,63 +298,63 @@ export default function StudentDashboardPage() {
               {currentAttStyle.label}
             </span>
           </div>
-          <p className="text-xs text-slate-400 group-hover:text-[#23804A] transition-colors flex items-center justify-between">
+          <p className="text-xs text-slate-400 group-hover:text-portal-primary transition-colors flex items-center justify-between">
             <span className="truncate">{currentAttSubtitle}</span>
             <ArrowRight className="w-3.5 h-3.5 ml-1 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
           </p>
         </Link>
 
-        <div className="bg-white p-5 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-2">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Exam Registrations</span>
             <div className="w-8 h-8 rounded-lg bg-green-50 text-green-700 flex items-center justify-center">
               <Calendar className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#171D19]">{registrations.length}</div>
+          <div className="text-2xl font-bold text-portal-foreground">{registrations.length}</div>
           <p className="text-xs text-slate-400">
             {activeRegWithHallTicket ? 'Hall ticket generated' : 'Registered for upcoming terms'}
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-2">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Published Results</span>
             <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
               <Award className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#171D19]">{results.length}</div>
+          <div className="text-2xl font-bold text-portal-foreground">{results.length}</div>
           <p className="text-xs text-slate-400">
             {latestResult ? `Latest Grade: ${latestResult.grade}` : 'No published exams yet'}
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-[#E3EAE5] shadow-2xs space-y-2">
+        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Fee Transactions</span>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Exam Fees</span>
             <div className="w-8 h-8 rounded-lg bg-green-50 text-green-700 flex items-center justify-center">
               <CreditCard className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#171D19]">{payments.length}</div>
-          <p className="text-xs text-slate-400">
-            {payments.filter((p) => p.status === 'SUCCESS').length} verified transactions
-          </p>
+          <div className="text-2xl font-bold text-portal-foreground">
+            {registrations.filter((r) => r.registrationStatus !== 'CANCELLED' && r.registrationStatus !== 'HALL_TICKET_ISSUED').length}
+          </div>
+          <p className="text-xs text-slate-400">pending — pay at the office</p>
         </div>
       </div>
 
       {/* Today's Timetable Widget */}
-      <div className="bg-white rounded-xl border border-[#E3EAE5] shadow-2xs overflow-hidden">
-        <div className="px-6 py-4.5 border-b border-[#E3EAE5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
+      <div className="bg-white rounded-xl border border-portal-border shadow-2xs overflow-hidden">
+        <div className="px-6 py-4.5 border-b border-portal-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-lg bg-green-50 border border-green-100 flex items-center justify-center text-[#23804A] shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-green-50 border border-green-100 flex items-center justify-center text-portal-primary shrink-0">
               <Clock className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h2 className="font-bold text-[#171D19] font-serif text-base">Today&apos;s Timetable</h2>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-100 text-[#23804A]">
+                <h2 className="font-bold text-portal-foreground font-serif text-base">Today&apos;s Timetable</h2>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-100 text-portal-primary">
                   {todayDayOfWeek}
                 </span>
               </div>
@@ -374,7 +367,7 @@ export default function StudentDashboardPage() {
           </div>
           <Link
             href="/student/timetable"
-            className="inline-flex items-center text-xs font-semibold text-[#23804A] hover:text-[#1B6F41] transition-colors"
+            className="inline-flex items-center text-xs font-semibold text-portal-primary hover:text-portal-primary transition-colors"
           >
             <span>View Full Timetable</span>
             <ArrowRight className="w-3.5 h-3.5 ml-1" />
@@ -407,8 +400,8 @@ export default function StudentDashboardPage() {
                     key={session._id}
                     className={`relative p-4 rounded-xl border transition-all ${
                       activeNow
-                        ? 'border-[#23804A] bg-green-50/40 ring-1 ring-[#23804A]/30 shadow-xs'
-                        : 'border-[#E3EAE5] bg-white hover:border-slate-300'
+                        ? 'border-portal-primary bg-green-50/40 ring-1 ring-portal-primary/30 shadow-xs'
+                        : 'border-portal-border bg-white hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
@@ -433,7 +426,7 @@ export default function StudentDashboardPage() {
                       const faculty = session.facultyId as any;
                       return (
                         <>
-                          <h4 className="font-bold text-sm text-[#171D19] line-clamp-1">
+                          <h4 className="font-bold text-sm text-portal-foreground line-clamp-1">
                             {subject?.name || 'Subject'}
                           </h4>
 
@@ -467,17 +460,17 @@ export default function StudentDashboardPage() {
 
       {/* Quick Navigation Cards */}
       <div className="space-y-4">
-        <h2 className="text-lg font-bold font-serif text-[#171D19]">Academic & Examination Services</h2>
+        <h2 className="text-lg font-bold font-serif text-portal-foreground">Academic & Examination Services</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Link
             href="/student/timetable"
-            className="group p-5 bg-white rounded-xl border border-[#E3EAE5] hover:border-[#23804A] hover:shadow-sm transition-all flex items-start space-x-4"
+            className="group p-5 bg-white rounded-xl border border-portal-border hover:border-portal-primary hover:shadow-sm transition-all flex items-start space-x-4"
           >
-            <div className="w-10 h-10 rounded-lg bg-green-50 text-[#23804A] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-lg bg-green-50 text-portal-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <Clock className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-bold text-sm text-[#171D19] group-hover:text-[#23804A] transition-colors">
+              <h3 className="font-bold text-sm text-portal-foreground group-hover:text-portal-primary transition-colors">
                 Class Timetable
               </h3>
               <p className="text-xs text-slate-500 mt-1">
@@ -488,13 +481,13 @@ export default function StudentDashboardPage() {
 
           <Link
             href="/student/academics"
-            className="group p-5 bg-white rounded-xl border border-[#E3EAE5] hover:border-[#23804A] hover:shadow-sm transition-all flex items-start space-x-4"
+            className="group p-5 bg-white rounded-xl border border-portal-border hover:border-portal-primary hover:shadow-sm transition-all flex items-start space-x-4"
           >
-            <div className="w-10 h-10 rounded-lg bg-[#EAF2EC] text-[#23804A] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-lg bg-portal-page text-portal-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <GraduationCap className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-bold text-sm text-[#171D19] group-hover:text-[#23804A] transition-colors">
+              <h3 className="font-bold text-sm text-portal-foreground group-hover:text-portal-primary transition-colors">
                 Academic Overview
               </h3>
               <p className="text-xs text-slate-500 mt-1">
@@ -505,13 +498,13 @@ export default function StudentDashboardPage() {
 
           <Link
             href="/student/syllabus"
-            className="group p-5 bg-white rounded-xl border border-[#E3EAE5] hover:border-[#23804A] hover:shadow-sm transition-all flex items-start space-x-4"
+            className="group p-5 bg-white rounded-xl border border-portal-border hover:border-portal-primary hover:shadow-sm transition-all flex items-start space-x-4"
           >
             <div className="w-10 h-10 rounded-lg bg-green-50 text-green-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <BookOpen className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-bold text-sm text-[#171D19] group-hover:text-green-700 transition-colors">
+              <h3 className="font-bold text-sm text-portal-foreground group-hover:text-green-700 transition-colors">
                 Syllabus Explorer
               </h3>
               <p className="text-xs text-slate-500 mt-1">
@@ -522,13 +515,13 @@ export default function StudentDashboardPage() {
 
           <Link
             href="/student/resources"
-            className="group p-5 bg-white rounded-xl border border-[#E3EAE5] hover:border-[#23804A] hover:shadow-sm transition-all flex items-start space-x-4"
+            className="group p-5 bg-white rounded-xl border border-portal-border hover:border-portal-primary hover:shadow-sm transition-all flex items-start space-x-4"
           >
             <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <FileCheck className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-bold text-sm text-[#171D19] group-hover:text-amber-700 transition-colors">
+              <h3 className="font-bold text-sm text-portal-foreground group-hover:text-amber-700 transition-colors">
                 Academic Resources
               </h3>
               <p className="text-xs text-slate-500 mt-1">
@@ -539,13 +532,13 @@ export default function StudentDashboardPage() {
 
           <Link
             href="/student/examinations"
-            className="group p-5 bg-white rounded-xl border border-[#E3EAE5] hover:border-[#23804A] hover:shadow-sm transition-all flex items-start space-x-4"
+            className="group p-5 bg-white rounded-xl border border-portal-border hover:border-portal-primary hover:shadow-sm transition-all flex items-start space-x-4"
           >
             <div className="w-10 h-10 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <Calendar className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-bold text-sm text-[#171D19] group-hover:text-rose-700 transition-colors">
+              <h3 className="font-bold text-sm text-portal-foreground group-hover:text-rose-700 transition-colors">
                 Exam Schedules
               </h3>
               <p className="text-xs text-slate-500 mt-1">
@@ -556,13 +549,13 @@ export default function StudentDashboardPage() {
 
           <Link
             href="/student/results"
-            className="group p-5 bg-white rounded-xl border border-[#E3EAE5] hover:border-[#23804A] hover:shadow-sm transition-all flex items-start space-x-4"
+            className="group p-5 bg-white rounded-xl border border-portal-border hover:border-portal-primary hover:shadow-sm transition-all flex items-start space-x-4"
           >
             <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <Award className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-bold text-sm text-[#171D19] group-hover:text-emerald-700 transition-colors">
+              <h3 className="font-bold text-sm text-portal-foreground group-hover:text-emerald-700 transition-colors">
                 Results & Marks
               </h3>
               <p className="text-xs text-slate-500 mt-1">
@@ -572,18 +565,18 @@ export default function StudentDashboardPage() {
           </Link>
 
           <Link
-            href="/student/payments"
-            className="group p-5 bg-white rounded-xl border border-[#E3EAE5] hover:border-[#23804A] hover:shadow-sm transition-all flex items-start space-x-4"
+            href="/student/examinations/registrations"
+            className="group p-5 bg-white rounded-xl border border-portal-border hover:border-portal-primary hover:shadow-sm transition-all flex items-start space-x-4"
           >
             <div className="w-10 h-10 rounded-lg bg-green-50 text-green-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <CreditCard className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-bold text-sm text-[#171D19] group-hover:text-green-700 transition-colors">
-                Payments & Receipts
+              <h3 className="font-bold text-sm text-portal-foreground group-hover:text-green-700 transition-colors">
+                Exam Fees & Hall Tickets
               </h3>
               <p className="text-xs text-slate-500 mt-1">
-                Review fee payment transactions, status, and verification receipts.
+                Check whether the office has confirmed your exam fee and download hall tickets.
               </p>
             </div>
           </Link>
@@ -593,15 +586,15 @@ export default function StudentDashboardPage() {
       {/* Two Column Section: Recent Results & Registrations */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Results */}
-        <div className="bg-white rounded-xl border border-[#E3EAE5] shadow-2xs overflow-hidden">
-          <div className="p-5 border-b border-[#E3EAE5] flex items-center justify-between">
+        <div className="bg-white rounded-xl border border-portal-border shadow-2xs overflow-hidden">
+          <div className="p-5 border-b border-portal-border flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <Award className="w-4 h-4 text-[#23804A]" />
-              <h3 className="font-bold text-sm text-[#171D19]">Recent Examination Results</h3>
+              <Award className="w-4 h-4 text-portal-primary" />
+              <h3 className="font-bold text-sm text-portal-foreground">Recent Examination Results</h3>
             </div>
             <Link
               href="/student/results"
-              className="text-xs font-semibold text-[#23804A] hover:underline"
+              className="text-xs font-semibold text-portal-primary hover:underline"
             >
               View All
             </Link>
@@ -650,15 +643,15 @@ export default function StudentDashboardPage() {
         </div>
 
         {/* Examination Registrations */}
-        <div className="bg-white rounded-xl border border-[#E3EAE5] shadow-2xs overflow-hidden">
-          <div className="p-5 border-b border-[#E3EAE5] flex items-center justify-between">
+        <div className="bg-white rounded-xl border border-portal-border shadow-2xs overflow-hidden">
+          <div className="p-5 border-b border-portal-border flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <FileCheck className="w-4 h-4 text-[#23804A]" />
-              <h3 className="font-bold text-sm text-[#171D19]">Active Exam Registrations</h3>
+              <FileCheck className="w-4 h-4 text-portal-primary" />
+              <h3 className="font-bold text-sm text-portal-foreground">Active Exam Registrations</h3>
             </div>
             <Link
               href="/student/examinations/registrations"
-              className="text-xs font-semibold text-[#23804A] hover:underline"
+              className="text-xs font-semibold text-portal-primary hover:underline"
             >
               View All
             </Link>

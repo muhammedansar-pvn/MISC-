@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const http = require("http");
-const env = require("../src/config/env");
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 const app = require("../src/app");
 const User = require("../src/modules/users/user.model");
 const FacultyProfile = require("../src/modules/faculty/faculty.model");
@@ -23,7 +24,7 @@ async function run() {
   console.log("SANAVIYYA SINGLE-INSTITUTION SECURITY & ARCHITECTURE TEST SUITE");
   console.log("==================================================================");
 
-  await mongoose.connect(env.MONGODB_URI);
+  await mongoose.connect((process.env.MONGODB_URI || "mongodb://localhost:27017/misc"));
   console.log("[1/4] Connected to MongoDB Atlas.");
 
   const server = http.createServer(app);

@@ -15,7 +15,8 @@ const {
   handleRegisterStudentForExam,
   handleGetExamRegistrations,
   handleGetExamRegistrationById,
-  handleCheckExamFeePayment,
+  handleGetExamFeeStatus,
+  handleConfirmOfficeFeePayment,
   handleUpdateExamRegistrationStatus,
   handleSubmitMarkEntry,
   handleSubmitRosterMarks,
@@ -31,6 +32,8 @@ const {
 const {
   validateExam,
   validatePublishExam,
+  validateConfirmOfficeFee,
+  validateRegistrationStatus,
   validateExamSchedule,
   validateExamRegistration,
   validateMarkEntry,
@@ -64,9 +67,9 @@ router.get("/available-for-registration", requireAuth, requireRole("ADMIN", "INS
 router.post("/exam-registrations", requireAuth, requireRole("ADMIN", "STUDENT"), validateExamRegistration, handleRegisterStudentForExam);
 router.get("/exam-registrations", requireAuth, requireRole("ADMIN", "INSTITUTION", "STUDENT", "PARENT"), handleGetExamRegistrations);
 router.get("/exam-registrations/:id", requireAuth, requireRole("ADMIN", "INSTITUTION", "STUDENT", "PARENT"), handleGetExamRegistrationById);
-router.get("/exam-registrations/:id/payment", requireAuth, requireRole("ADMIN", "INSTITUTION", "STUDENT", "PARENT"), handleCheckExamFeePayment);
-router.get("/exam-registrations/:id/payment-check", requireAuth, requireRole("ADMIN", "INSTITUTION", "STUDENT", "PARENT"), handleCheckExamFeePayment);
-router.put("/exam-registrations/:id/status", requireAuth, requireRole("ADMIN"), handleUpdateExamRegistrationStatus);
+router.get("/exam-registrations/:id/fee-status", requireAuth, requireRole("ADMIN", "INSTITUTION", "STUDENT", "PARENT"), handleGetExamFeeStatus);
+router.post("/exam-registrations/:id/confirm-office-fee", requireAuth, requireRole("ADMIN"), validateConfirmOfficeFee, handleConfirmOfficeFeePayment);
+router.put("/exam-registrations/:id/status", requireAuth, requireRole("ADMIN"), validateRegistrationStatus, handleUpdateExamRegistrationStatus);
 
 // --- MARK ENTRIES ---
 router.post("/mark-entries", requireAuth, requireRole("ADMIN", "FACULTY", "INSTITUTION"), validateMarkEntry, handleSubmitMarkEntry);

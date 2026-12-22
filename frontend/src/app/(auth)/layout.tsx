@@ -14,15 +14,15 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#F7F8F5] flex flex-col justify-between antialiased font-sans text-slate-800">
+    <div className="misc-portal-theme min-h-screen bg-portal-page flex flex-col justify-between antialiased font-sans text-portal-foreground">
       {/* Top Header Branding Bar */}
-      <header className="w-full py-4 px-6 sm:px-10 border-b border-[#E2E8E0] bg-white/80 backdrop-blur-xs flex items-center justify-between">
+      <header className="w-full py-4 px-6 sm:px-10 border-b border-portal-border bg-white/80 backdrop-blur-xs flex items-center justify-between">
         <Link href="/" className="flex items-center space-x-3 group">
-          <div className="w-9 h-9 rounded-xl bg-[#2F7C7A] text-white flex items-center justify-center font-bold text-lg shadow-xs group-hover:bg-[#256361] transition-colors">
+          <div className="w-9 h-9 rounded-xl bg-portal-secondary text-white flex items-center justify-center font-bold text-lg shadow-xs group-hover:bg-portal-secondary transition-colors">
             M
           </div>
           <div>
-            <span className="font-serif font-bold text-base sm:text-lg text-[#132238] tracking-tight block leading-none">
+            <span className="font-serif font-bold text-base sm:text-lg text-portal-foreground tracking-tight block leading-none">
               MISC
             </span>
             <span className="text-[10px] text-slate-500 uppercase tracking-widest font-semibold block mt-0.5">
@@ -33,7 +33,7 @@ export default function AuthLayout({
 
         <Link
           href="/"
-          className="text-xs font-semibold text-slate-600 hover:text-[#2F7C7A] transition-colors"
+          className="text-xs font-semibold text-slate-600 hover:text-portal-secondary transition-colors"
         >
           &larr; Back to Website
         </Link>
@@ -45,7 +45,7 @@ export default function AuthLayout({
       </main>
 
       {/* Bottom Footer */}
-      <footer className="w-full py-4 px-6 border-t border-[#E2E8E0] bg-white text-center text-xs text-slate-500">
+      <footer className="w-full py-4 px-6 border-t border-portal-border bg-white text-center text-xs text-slate-500">
         <p>
           &copy; {new Date().getFullYear()} Markaz Integrated Studies Council (MISC). All rights reserved.
         </p>

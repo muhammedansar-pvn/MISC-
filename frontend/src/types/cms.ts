@@ -3,12 +3,14 @@ export interface Article {
   title: string;
   slug: string;
   excerpt?: string;
+  summary?: string;
   content?: string;
   author?: string;
   publishedAt?: string;
   status: string;
   category?: string;
   coverImage?: string;
+  featuredImage?: string;
   isPublished?: boolean;
   createdAt?: string;
   updatedAt?: string;
