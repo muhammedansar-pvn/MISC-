@@ -12,7 +12,7 @@ const getEnquiries = async (filter = {}, pagination = null) => {
   return Enquiry.find(filter).sort({ createdAt: -1 }).lean();
 };
 const updateEnquiryStatus = async (id, status) =>
-  Enquiry.findByIdAndUpdate(id, { status }, { new: true });
+  Enquiry.findByIdAndUpdate(id, { status }, { returnDocument: "after" });
 
 module.exports = {
   createEnquiry,

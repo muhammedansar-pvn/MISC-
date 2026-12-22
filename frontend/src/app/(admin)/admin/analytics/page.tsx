@@ -268,7 +268,7 @@ export default function AdminAnalyticsDashboardPage() {
                     ₹{data.academics.feeCollection.collectedAmount.toLocaleString()}
                   </p>
                   <p className="text-xs text-emerald-600 font-medium">
-                    ✓ {data.academics.feeCollection.collectedCount} successful payments verified
+                    ✓ {data.academics.feeCollection.collectedCount} fees confirmed at the office
                   </p>
                 </div>
 

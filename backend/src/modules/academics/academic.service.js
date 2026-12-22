@@ -29,7 +29,7 @@ const updateAcademicYear = async (id, data) => {
   if (data.isCurrent) {
     await AcademicYear.updateMany({ _id: { $ne: id } }, { isCurrent: false });
   }
-  return AcademicYear.findByIdAndUpdate(id, data, { new: true });
+  return AcademicYear.findByIdAndUpdate(id, data, { returnDocument: "after" });
 };
 
 // Class
@@ -60,7 +60,7 @@ const getClassById = async (id) =>
     .populate("academicYearId", "yearCode title")
     .lean();
 
-const updateClass = async (id, data) => Class.findByIdAndUpdate(id, data, { new: true });
+const updateClass = async (id, data) => Class.findByIdAndUpdate(id, data, { returnDocument: "after" });
 
 // Subject
 const createSubject = async (data) => {
@@ -166,7 +166,7 @@ const updateSubject = async (id, data) => {
     }
   }
 
-  return Subject.findByIdAndUpdate(id, payload, { new: true })
+  return Subject.findByIdAndUpdate(id, payload, { returnDocument: "after" })
     .populate("classes", "name code department academicYearId")
     .populate("academicYearId", "yearName yearCode")
     .lean();
@@ -306,7 +306,7 @@ const updateSyllabus = async (id, data) => {
     }
   }
 
-  return Syllabus.findByIdAndUpdate(id, payload, { new: true })
+  return Syllabus.findByIdAndUpdate(id, payload, { returnDocument: "after" })
     .populate("subjectId", "subjectName subjectCode category")
     .populate("classId", "name code")
     .populate("academicYearId", "yearName yearCode")
@@ -321,7 +321,7 @@ const deleteSyllabus = async (id, hardDelete = false) => {
   return Syllabus.findByIdAndUpdate(
     id,
     { status: "INACTIVE", isDeleted: true },
-    { new: true }
+    { returnDocument: "after" }
   );
 };
 

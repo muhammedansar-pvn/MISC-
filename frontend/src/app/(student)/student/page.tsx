@@ -5,9 +5,8 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { getStudentProfile } from '@/services/student.service';
 import { getExamRegistrations, getExamResults } from '@/services/exam.service';
-import { getPayments } from '@/services/payment.service';
 import { getMyTimetable } from '@/services/timetable.service';
-import { StudentProfile, ExamRegistration, ExamResult, PaymentRecord, TimetableEntry, DayOfWeek } from '@/types';
+import { StudentProfile, ExamRegistration, ExamResult, TimetableEntry, DayOfWeek } from '@/types';
 import {
   GraduationCap,
   Calendar,
@@ -32,7 +31,6 @@ export default function StudentDashboardPage() {
   const [profile, setProfile] = useState<StudentProfile | null>(null);
   const [registrations, setRegistrations] = useState<ExamRegistration[]>([]);
   const [results, setResults] = useState<ExamResult[]>([]);
-  const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [timetableEntries, setTimetableEntries] = useState<TimetableEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -43,11 +41,10 @@ export default function StudentDashboardPage() {
         setLoading(true);
         setError(null);
 
-        const [profileRes, regRes, resRes, payRes, timetableRes] = await Promise.allSettled([
+        const [profileRes, regRes, resRes, timetableRes] = await Promise.allSettled([
           getStudentProfile(),
           getExamRegistrations(),
           getExamResults(),
-          getPayments(),
           getMyTimetable(),
         ]);
 
@@ -61,10 +58,6 @@ export default function StudentDashboardPage() {
 
         if (resRes.status === 'fulfilled' && resRes.value.success && Array.isArray(resRes.value.data)) {
           setResults(resRes.value.data);
-        }
-
-        if (payRes.status === 'fulfilled' && payRes.value.success && Array.isArray(payRes.value.data)) {
-          setPayments(payRes.value.data);
         }
 
         if (
@@ -339,15 +332,15 @@ export default function StudentDashboardPage() {
 
         <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Fee Transactions</span>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Exam Fees</span>
             <div className="w-8 h-8 rounded-lg bg-green-50 text-green-700 flex items-center justify-center">
               <CreditCard className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-portal-foreground">{payments.length}</div>
-          <p className="text-xs text-slate-400">
-            {payments.filter((p) => p.status === 'SUCCESS').length} verified transactions
-          </p>
+          <div className="text-2xl font-bold text-portal-foreground">
+            {registrations.filter((r) => r.registrationStatus !== 'CANCELLED' && r.registrationStatus !== 'HALL_TICKET_ISSUED').length}
+          </div>
+          <p className="text-xs text-slate-400">pending — pay at the office</p>
         </div>
       </div>
 
@@ -572,7 +565,7 @@ export default function StudentDashboardPage() {
           </Link>
 
           <Link
-            href="/student/payments"
+            href="/student/examinations/registrations"
             className="group p-5 bg-white rounded-xl border border-portal-border hover:border-portal-primary hover:shadow-sm transition-all flex items-start space-x-4"
           >
             <div className="w-10 h-10 rounded-lg bg-green-50 text-green-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -580,10 +573,10 @@ export default function StudentDashboardPage() {
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="font-bold text-sm text-portal-foreground group-hover:text-green-700 transition-colors">
-                Payments & Receipts
+                Exam Fees & Hall Tickets
               </h3>
               <p className="text-xs text-slate-500 mt-1">
-                Review fee payment transactions, status, and verification receipts.
+                Check whether the office has confirmed your exam fee and download hall tickets.
               </p>
             </div>
           </Link>

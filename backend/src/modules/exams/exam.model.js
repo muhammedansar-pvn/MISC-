@@ -108,7 +108,7 @@ const examSchema = new mongoose.Schema(
   }
 );
 
-examSchema.pre("validate", function (next) {
+examSchema.pre("validate", function () {
   if (!this.title && this.name) {
     this.title = this.name;
   }
@@ -124,7 +124,6 @@ examSchema.pre("validate", function (next) {
   if (this.status === "PUBLISHED" && !this.publishedAt) {
     this.publishedAt = new Date();
   }
-  next();
 });
 
 // Indexes

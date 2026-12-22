@@ -277,20 +277,25 @@ const handleGetExamRegistrationById = async (req, res) => {
   }
 };
 
-const handleCheckExamFeePayment = async (req, res) => {
+const handleGetExamFeeStatus = async (req, res, next) => {
   try {
-    const result = await examService.checkExamFeePaymentStatus(req.params.id, req.user);
+    const result = await examService.getExamFeeStatus(req.params.id, req.user);
+    return res.status(200).json({ success: true, message: result.message, data: result });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+const handleConfirmOfficeFeePayment = async (req, res, next) => {
+  try {
+    const registration = await examService.confirmOfficeFeePayment(req.params.id, req.user, req.body);
     return res.status(200).json({
       success: true,
-      message: result.message,
-      data: result,
+      message: "Office fee payment confirmed. Hall ticket issued.",
+      data: registration,
     });
   } catch (error) {
-    const statusCode = error.statusCode || 500;
-    return res.status(statusCode).json({
-      success: false,
-      message: error.message || "Failed to check exam fee payment status",
-    });
+    return next(error);
   }
 };
 
@@ -486,7 +491,8 @@ module.exports = {
   handleRegisterStudentForExam,
   handleGetExamRegistrations,
   handleGetExamRegistrationById,
-  handleCheckExamFeePayment,
+  handleGetExamFeeStatus,
+  handleConfirmOfficeFeePayment,
   handleUpdateExamRegistrationStatus,
   handleSubmitMarkEntry,
   handleSubmitRosterMarks,

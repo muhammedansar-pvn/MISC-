@@ -9,7 +9,6 @@ import { NotificationBell } from '@/components/notifications/NotificationBell';
 import {
   Users,
   GraduationCap,
-  CreditCard,
   LogOut,
   Menu,
   X,
@@ -62,12 +61,6 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
       href: '/parent/examinations',
       icon: FileCheck,
       active: pathname.startsWith('/parent/examinations'),
-    },
-    {
-      name: 'Payment Ledger',
-      href: '/parent/payments',
-      icon: CreditCard,
-      active: pathname.startsWith('/parent/payments'),
     },
   ];
 

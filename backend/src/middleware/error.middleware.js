@@ -30,8 +30,12 @@ const globalErrorHandler = (err, req, res, next) => {
     errors = undefined;
   }
 
-  // Safe logging without leaking sensitive payload data
-  console.error(`[${new Date().toISOString()}] Server Error (${statusCode}):`, isProduction ? (err.message || err) : (err.stack || err));
+  // Full details only for real server errors; client errors get a one-line log
+  if (statusCode >= 500) {
+    console.error(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl} -> ${statusCode}:`, isProduction ? (err.message || err) : (err.stack || err));
+  } else if (process.env.NODE_ENV !== "test") {
+    console.warn(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl} -> ${statusCode}: ${message}`);
+  }
 
   if (statusCode >= 500 && isProduction) {
     message = "Internal Server Error";

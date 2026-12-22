@@ -25,8 +25,6 @@ export { default as eventService } from './event.service';
 export * from './exam.service';
 export { default as examService } from './exam.service';
 
-export * from './payment.service';
-export { default as paymentService } from './payment.service';
 
 export * from './attendance.service';
 export { default as attendanceService } from './attendance.service';

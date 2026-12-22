@@ -322,7 +322,7 @@ exports.submitAssignment = async (assignmentId, studentUser, body = {}, file = n
   const submission = await AssignmentSubmission.findOneAndUpdate(
     { assignmentId, studentId: studentProfile._id },
     { $set: updateDoc },
-    { new: true, upsert: true, runValidators: true }
+    { returnDocument: "after", upsert: true, runValidators: true }
   )
     .populate("studentId", "nameEnglish registrationNumber photo")
     .populate("assignmentId", "title dueDate maxMarks");

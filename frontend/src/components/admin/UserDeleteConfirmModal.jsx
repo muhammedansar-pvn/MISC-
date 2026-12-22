@@ -115,7 +115,7 @@ export const UserDeleteConfirmModal = ({ isOpen, onClose, onSuccess, user }) => 
                     Student Lifecycle Notice:
                   </p>
                   <p className="text-[11px] leading-relaxed">
-                    This account is linked to a StudentProfile. Deactivating or deleting this user will synchronize their academic profile status while safely preserving historical exam results and payment records.
+                    This account is linked to a StudentProfile. Deactivating or deleting this user will synchronize their academic profile status while safely preserving historical exam results.
                   </p>
                 </div>
               )}

@@ -3,13 +3,13 @@
 import React, { useState, useEffect } from 'react';
 import {
   FileCheck, Calendar, Users, Award, Plus, RefreshCw, AlertCircle,
-  Edit3, CheckCircle, X, Globe, EyeOff, Clock, Layers, BookOpen
+  Edit3, CheckCircle, X, Globe, EyeOff, Clock, Layers, BookOpen, Building2
 } from 'lucide-react';
 import StatusBadge from '@/components/admin/StatusBadge';
 import {
   getExams, createExam, updateExam, publishExam,
   getExamSchedules, createExamSchedule, updateExamSchedule,
-  getExamRegistrations, updateExamRegistrationStatus, checkExamFeePayment,
+  getExamRegistrations, updateExamRegistrationStatus, confirmOfficeFeePayment,
   getMarkEntries, verifyMarkEntries
 } from '@/services/exam.service';
 import { getAcademicYears, getClasses, getSubjects } from '@/services/academic.service';
@@ -64,7 +64,12 @@ export default function AdminExamsPage() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [reconcilingId, setReconcilingId] = useState<string | null>(null);
+  // Office fee confirmation dialog
+  const [feeConfirmReg, setFeeConfirmReg] = useState<ExamRegistration | null>(null);
+  const [feeReceiptNumber, setFeeReceiptNumber] = useState('');
+  const [feeRemarks, setFeeRemarks] = useState('');
+  const [feeConfirming, setFeeConfirming] = useState(false);
+  const [feeConfirmError, setFeeConfirmError] = useState<string | null>(null);
 
   // Modals & Mark Verification
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -305,20 +310,33 @@ export default function AdminExamsPage() {
     }
   };
 
-  const handleReconcilePayment = async (regId: string) => {
+  const openFeeConfirm = (reg: ExamRegistration) => {
+    setFeeConfirmReg(reg);
+    setFeeReceiptNumber('');
+    setFeeRemarks('');
+    setFeeConfirmError(null);
+  };
+
+  const closeFeeConfirm = () => {
+    if (feeConfirming) return;
+    setFeeConfirmReg(null);
+  };
+
+  const handleConfirmOfficeFee = async () => {
+    if (!feeConfirmReg) return;
     try {
-      setReconcilingId(regId);
-      const res = await checkExamFeePayment(regId);
-      if (res.success && res.data) {
-        alert(res.data.message || 'Fee status verified and reconciled.');
-        fetchExamData();
-      } else {
-        alert(res.message || 'Payment check completed.');
-      }
+      setFeeConfirming(true);
+      setFeeConfirmError(null);
+      await confirmOfficeFeePayment(feeConfirmReg._id, {
+        receiptNumber: feeReceiptNumber.trim() || undefined,
+        remarks: feeRemarks.trim() || undefined,
+      });
+      setFeeConfirmReg(null);
+      fetchExamData();
     } catch (err: any) {
-      alert(err.response?.data?.message || err.message || 'Failed to check payment status.');
+      setFeeConfirmError(err.response?.data?.message || err.message || 'Failed to confirm the fee payment.');
     } finally {
-      setReconcilingId(null);
+      setFeeConfirming(false);
     }
   };
 
@@ -600,7 +618,7 @@ export default function AdminExamsPage() {
                   <th className="px-6 py-4">Candidate / Roll Number</th>
                   <th className="px-6 py-4">Examination</th>
                   <th className="px-6 py-4">Registration Date</th>
-                  <th className="px-6 py-4">Fee Payment Status</th>
+                  <th className="px-6 py-4">Exam Fee (Office)</th>
                   <th className="px-6 py-4">Hall Ticket / Status</th>
                   <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
@@ -609,10 +627,10 @@ export default function AdminExamsPage() {
                 {registrations.map((reg) => {
                   const stu = (reg.studentId as any);
                   const ex = (reg.examId as any);
-                  const payment = (reg.paymentId as any);
-                  const isPaid = payment?.status === 'SUCCESS' || reg.registrationStatus === 'HALL_TICKET_ISSUED';
-                  const isPending = payment?.status === 'PENDING';
-                  const isReconciling = reconcilingId === reg._id;
+                  const fee = Number(ex?.fee ?? ex?.examFee ?? 0) || 0;
+                  const feePayment = reg.feePayment;
+                  const isPaid = fee === 0 || feePayment?.isPaid === true;
+                  const isCancelled = reg.registrationStatus === 'CANCELLED';
 
                   return (
                     <tr key={reg._id} className="hover:bg-slate-50">
@@ -631,32 +649,43 @@ export default function AdminExamsPage() {
                         {reg.createdAt ? new Date(reg.createdAt).toLocaleDateString('en-GB') : '—'}
                       </td>
                       <td className="px-6 py-4">
-                        {isPaid ? (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                            Fee Paid {payment?.amount ? `(₹${payment.amount})` : ''}
-                          </span>
-                        ) : isPending ? (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                            Payment Pending
-                          </span>
-                        ) : (
+                        {fee === 0 ? (
                           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
-                            Fee Unpaid
+                            No Fee
+                          </span>
+                        ) : isPaid ? (
+                          <div className="space-y-0.5">
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                              Paid at Office (₹{feePayment?.amount ?? fee})
+                            </span>
+                            {feePayment?.receiptNumber && (
+                              <div className="text-[11px] font-mono text-slate-500">Receipt: {feePayment.receiptNumber}</div>
+                            )}
+                            {feePayment?.confirmedAt && (
+                              <div className="text-[11px] text-slate-400">
+                                {new Date(feePayment.confirmedAt).toLocaleDateString('en-GB')}
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                            Pending — ₹{fee}
                           </span>
                         )}
                       </td>
                       <td className="px-6 py-4"><StatusBadge status={reg.registrationStatus} /></td>
                       <td className="px-6 py-4 text-right space-x-2">
-                        <button
-                          onClick={() => handleReconcilePayment(reg._id)}
-                          disabled={isReconciling}
-                          className="px-3 py-1.5 border rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer disabled:opacity-50"
-                          title="Verify and reconcile fee payment"
-                        >
-                          <RefreshCw className={`w-3.5 h-3.5 inline mr-1 ${isReconciling ? 'animate-spin text-emerald-600' : ''}`} />
-                          Reconcile Fee
-                        </button>
-                        {reg.registrationStatus !== 'HALL_TICKET_ISSUED' && (
+                        {!isPaid && !isCancelled && (
+                          <button
+                            onClick={() => openFeeConfirm(reg)}
+                            className="px-3 py-1.5 bg-emerald-700 text-white rounded-lg text-xs font-bold hover:bg-emerald-800 cursor-pointer"
+                            title="Record that the exam fee was paid at the office"
+                          >
+                            <Building2 className="w-3.5 h-3.5 inline mr-1" />
+                            Paid at Office
+                          </button>
+                        )}
+                        {isPaid && !isCancelled && reg.registrationStatus !== 'HALL_TICKET_ISSUED' && (
                           <button
                             onClick={() => handleIssueHallTicket(reg._id)}
                             className="px-3 py-1.5 bg-emerald-700 text-white rounded-lg text-xs font-bold hover:bg-emerald-800 cursor-pointer"
@@ -1196,8 +1225,95 @@ export default function AdminExamsPage() {
           </div>
         </div>
       )}
+
+      {/* Office fee confirmation dialog */}
+      {feeConfirmReg && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="fee-confirm-title"
+          onClick={closeFeeConfirm}
+        >
+          <div className="w-full max-w-md rounded-2xl bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between border-b px-6 py-4">
+              <h3 id="fee-confirm-title" className="text-base font-bold text-portal-foreground">
+                Confirm fee paid at office
+              </h3>
+              <button onClick={closeFeeConfirm} className="text-slate-400 hover:text-slate-700" aria-label="Close">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="space-y-4 px-6 py-5 text-sm">
+              <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-700 space-y-1">
+                <div>
+                  <span className="text-slate-400">Student:</span>{' '}
+                  <strong>{(feeConfirmReg.studentId as any)?.nameEnglish || (feeConfirmReg.studentId as any)?.name || 'Student'}</strong>
+                </div>
+                <div>
+                  <span className="text-slate-400">Exam:</span>{' '}
+                  <strong>{(feeConfirmReg.examId as any)?.title || 'Examination'}</strong>
+                </div>
+                <div>
+                  <span className="text-slate-400">Roll No:</span> <strong className="font-mono">{feeConfirmReg.rollNumber}</strong>
+                </div>
+                <div>
+                  <span className="text-slate-400">Fee:</span>{' '}
+                  <strong>₹{Number((feeConfirmReg.examId as any)?.fee ?? (feeConfirmReg.examId as any)?.examFee ?? 0)}</strong>
+                </div>
+              </div>
+              <div>
+                <label htmlFor="fee-receipt" className="block text-xs font-bold uppercase mb-1 text-slate-700">
+                  Office receipt number (optional)
+                </label>
+                <input
+                  id="fee-receipt"
+                  type="text"
+                  maxLength={50}
+                  value={feeReceiptNumber}
+                  onChange={(e) => setFeeReceiptNumber(e.target.value)}
+                  className="w-full rounded-lg border px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label htmlFor="fee-remarks" className="block text-xs font-bold uppercase mb-1 text-slate-700">
+                  Remarks (optional)
+                </label>
+                <textarea
+                  id="fee-remarks"
+                  rows={2}
+                  maxLength={300}
+                  value={feeRemarks}
+                  onChange={(e) => setFeeRemarks(e.target.value)}
+                  className="w-full rounded-lg border px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                />
+              </div>
+              <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+                After you confirm, the fee is marked as paid and the student can download the hall ticket. This cannot be undone from here.
+              </p>
+              {feeConfirmError && (
+                <p className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5">{feeConfirmError}</p>
+              )}
+            </div>
+            <div className="flex justify-end gap-2 border-t px-6 py-4">
+              <button
+                onClick={closeFeeConfirm}
+                disabled={feeConfirming}
+                className="px-4 py-2 border rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleConfirmOfficeFee}
+                disabled={feeConfirming}
+                className="px-4 py-2 bg-emerald-700 text-white rounded-lg text-xs font-bold hover:bg-emerald-800 disabled:opacity-60"
+              >
+                {feeConfirming ? 'Confirming...' : 'Confirm & Issue Hall Ticket'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
-
-

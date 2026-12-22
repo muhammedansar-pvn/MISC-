@@ -111,7 +111,7 @@ const recordDevelopmentScore = async (scoreData, reqUser) => {
   const scoreDoc = await StudentDevelopmentScore.findOneAndUpdate(
     { studentId, academicYearId, term },
     updatePayload,
-    { upsert: true, new: true, runValidators: true }
+    { upsert: true, returnDocument: "after", runValidators: true }
   ).populate("studentId", "nameEnglish registrationNumber classId house disciplineScore")
    .populate("academicYearId", "yearName yearCode");
 

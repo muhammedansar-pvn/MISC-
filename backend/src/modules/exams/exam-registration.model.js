@@ -33,9 +33,14 @@ const examRegistrationSchema = new mongoose.Schema(
       default: "REGISTERED",
     },
 
-    paymentId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Payment",
+    // Exam fee is collected in person at the office; an administrator confirms it here.
+    feePayment: {
+      isPaid: { type: Boolean, default: false },
+      amount: { type: Number, min: 0 },
+      receiptNumber: { type: String, trim: true, maxlength: 50 },
+      remarks: { type: String, trim: true, maxlength: 300 },
+      confirmedAt: { type: Date },
+      confirmedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
     },
   },
   {

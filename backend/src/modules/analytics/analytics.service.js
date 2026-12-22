@@ -12,7 +12,12 @@ const ExamRegistration = require("../exams/exam-registration.model");
 const ExamResult = require("../exams/exam-result.model");
 const MarkEntry = require("../exams/mark-entry.model");
 const ParentProfile = require("../parents/parent.model");
-const Payment = require("../payments/payment.model");
+
+// Exam fees are collected at the office and confirmed by an administrator.
+const regFeeStatus = (reg) => {
+  const fee = Number(reg?.examId?.fee ?? reg?.examId?.examFee ?? 0) || 0;
+  return fee === 0 || reg?.feePayment?.isPaid === true ? "PAID" : "PAY_AT_OFFICE";
+};
 const User = require("../users/user.model");
 const academicAuthService = require("../academics/academic-auth.service");
 
@@ -69,7 +74,7 @@ const getAdminAnalytics = async (filters = {}) => {
     classAttendanceAgg,
     examsList,
     examRegistrationsAgg,
-    examPaymentsAgg,
+    examFeeAgg,
     examResultsAgg,
     recentMarkEntriesAgg,
     lowAttendanceStudentsAgg,
@@ -268,13 +273,13 @@ const getAdminAnalytics = async (filters = {}) => {
       },
     ]),
 
-    // Exam Fee Payments
-    Payment.aggregate([
-      { $match: { paymentType: "EXAM_FEE" } },
+    // Exam fees confirmed at the office
+    ExamRegistration.aggregate([
+      { $match: { registrationStatus: { $ne: "CANCELLED" } } },
       {
         $group: {
-          _id: "$status",
-          totalAmount: { $sum: "$amount" },
+          _id: { $cond: [{ $eq: ["$feePayment.isPaid", true] }, "PAID", "PENDING"] },
+          totalAmount: { $sum: { $ifNull: ["$feePayment.amount", 0] } },
           count: { $sum: 1 },
         },
       },
@@ -469,14 +474,14 @@ const getAdminAnalytics = async (filters = {}) => {
   // Faculty to student ratio
   const facultyStudentRatio = totalFaculty > 0 ? (totalStudents / totalFaculty).toFixed(1) : "0";
 
-  // Payments breakdown
-  const successfulFeePayments = examPaymentsAgg.find((p) => p._id === "SUCCESS");
-  const pendingFeePayments = examPaymentsAgg.find((p) => p._id === "PENDING" || p._id === "CREATED");
+  // Office fee collection breakdown
+  const paidFees = examFeeAgg.find((p) => p._id === "PAID");
+  const pendingFees = examFeeAgg.find((p) => p._id === "PENDING");
   const feeStats = {
-    collectedAmount: successfulFeePayments ? successfulFeePayments.totalAmount : 0,
-    collectedCount: successfulFeePayments ? successfulFeePayments.count : 0,
-    pendingAmount: pendingFeePayments ? pendingFeePayments.totalAmount : 0,
-    pendingCount: pendingFeePayments ? pendingFeePayments.count : 0,
+    collectedAmount: paidFees ? paidFees.totalAmount : 0,
+    collectedCount: paidFees ? paidFees.count : 0,
+    pendingAmount: 0,
+    pendingCount: pendingFees ? pendingFees.count : 0,
   };
 
   // Exam Results block
@@ -968,7 +973,6 @@ const getStudentAnalytics = async (studentUserId) => {
     // Registrations
     ExamRegistration.find({ studentId })
       .populate("examId", "title code fee examFee startDate endDate")
-      .populate("paymentId", "amount status transactionId")
       .lean(),
 
     // Upcoming exams where student's class is eligible
@@ -1087,11 +1091,11 @@ const getStudentAnalytics = async (studentUserId) => {
           isRegistered: Boolean(reg),
           rollNumber: reg?.rollNumber || null,
           hallTicketStatus: reg?.registrationStatus || "NOT_REGISTERED",
-          paymentStatus: reg?.paymentId?.status || "UNPAID",
+          feeStatus: reg ? regFeeStatus(reg) : "NOT_REGISTERED",
         };
       }),
-      pendingPayments: examRegistrations
-        .filter((r) => !r.paymentId || r.paymentId.status !== "SUCCESS")
+      pendingFees: examRegistrations
+        .filter((r) => r.registrationStatus !== "CANCELLED" && regFeeStatus(r) !== "PAID")
         .map((r) => ({
           registrationId: r._id,
           examTitle: r.examId?.title || "Examination",
@@ -1196,7 +1200,6 @@ const getParentAnalytics = async (parentUserId, requestedStudentId = null) => {
 
       ExamRegistration.find({ studentId: childStudentId })
         .populate("examId", "title code fee examFee startDate")
-        .populate("paymentId", "amount status")
         .lean(),
     ]);
 
@@ -1256,14 +1259,14 @@ const getParentAnalytics = async (parentUserId, requestedStudentId = null) => {
           examTitle: reg.examId?.title || "Examination",
           rollNumber: reg.rollNumber,
           hallTicketStatus: reg.registrationStatus,
-          paymentStatus: reg.paymentId?.status || "UNPAID",
+          feeStatus: regFeeStatus(reg),
           fee: reg.examId?.fee || reg.examId?.examFee || 0,
         })),
       },
       alerts: {
         lowAttendance: overallAttendancePct < 75,
         unpaidFees: examRegistrations.some(
-          (reg) => !reg.paymentId || reg.paymentId.status !== "SUCCESS"
+          (reg) => reg.registrationStatus !== "CANCELLED" && regFeeStatus(reg) !== "PAID"
         ),
       },
     },
@@ -1343,7 +1346,6 @@ const getExportReport = async (reportType, filters = {}, requestingUser) => {
     const regs = await ExamRegistration.find()
       .populate("examId", "title code fee examFee")
       .populate("studentId", "nameEnglish registrationNumber classId")
-      .populate("paymentId", "status amount")
       .sort({ createdAt: -1 })
       .lean();
 
@@ -1353,7 +1355,8 @@ const getExportReport = async (reportType, filters = {}, requestingUser) => {
       { key: "regNo", label: "Reg Number" },
       { key: "examTitle", label: "Examination" },
       { key: "registrationStatus", label: "Status" },
-      { key: "paymentStatus", label: "Fee Status" },
+      { key: "feeStatus", label: "Fee Status" },
+      { key: "receiptNumber", label: "Office Receipt No." },
       { key: "amount", label: "Fee (INR)" },
     ];
 
@@ -1363,7 +1366,8 @@ const getExportReport = async (reportType, filters = {}, requestingUser) => {
       regNo: r.studentId?.registrationNumber || "N/A",
       examTitle: r.examId?.title || "Exam",
       registrationStatus: r.registrationStatus,
-      paymentStatus: r.paymentId?.status || "UNPAID",
+      feeStatus: regFeeStatus(r),
+      receiptNumber: r.feePayment?.receiptNumber || "",
       amount: r.examId?.fee || r.examId?.examFee || 0,
     }));
 

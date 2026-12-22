@@ -41,8 +41,8 @@ function ResetPasswordForm() {
       return;
     }
 
-    if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters long.');
+    if (formData.password.length < 8 || !/[A-Za-z]/.test(formData.password) || !/[0-9]/.test(formData.password)) {
+      setError('Password must be at least 8 characters and include a letter and a number.');
       return;
     }
 

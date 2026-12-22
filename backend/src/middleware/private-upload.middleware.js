@@ -52,7 +52,8 @@ const servePrivateUploads = (req, res) => {
       });
     }
 
-    if (decodedFile.file !== requestedFilename && decodedFile.file !== normalizedPath) {
+    // Private uploads are stored flat; the token must name exactly the requested file.
+    if (normalizedPath !== requestedFilename || decodedFile.file !== requestedFilename) {
       return res.status(403).json({
         success: false,
         message: "Forbidden: Token is not valid for the requested file",

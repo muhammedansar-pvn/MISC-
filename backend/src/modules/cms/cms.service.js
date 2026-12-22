@@ -12,7 +12,7 @@ const getArticles = async (filter = {}, pagination = null) => {
   return Article.find(filter).sort({ createdAt: -1 }).lean();
 };
 const getArticleBySlug = async (slug) => Article.findOne({ slug }).lean();
-const updateArticle = async (id, data) => Article.findByIdAndUpdate(id, data, { new: true });
+const updateArticle = async (id, data) => Article.findByIdAndUpdate(id, data, { returnDocument: "after" });
 const deleteArticle = async (id) => Article.findByIdAndDelete(id);
 
 module.exports = {

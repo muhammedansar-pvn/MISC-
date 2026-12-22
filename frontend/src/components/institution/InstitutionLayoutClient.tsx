@@ -14,7 +14,6 @@ import {
   Layers,
   Calendar,
   Award,
-  CreditCard,
   LogOut,
   Menu,
   X,
@@ -79,7 +78,6 @@ export const InstitutionLayoutClient: React.FC<InstitutionLayoutClientProps> = (
     {
       title: 'FINANCE & ACCOUNTS',
       items: [
-        { label: 'Payments & Ledger', path: '/institution/payments', icon: CreditCard, exact: true },
       ],
     },
   ];

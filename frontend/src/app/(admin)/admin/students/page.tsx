@@ -1795,8 +1795,8 @@ export default function AdminStudentsPage() {
                 </p>
                 <p className="text-[11px] leading-relaxed">
                   Deactivating this student account will disable login access
-                  and archive the profile. All historical exam marks, results,
-                  and payment records remain preserved and will not be
+                  and archive the profile. All historical exam marks and results
+                  remain preserved and will not be
                   destroyed.
                 </p>
               </div>

@@ -3,6 +3,7 @@ const StudyMaterial = require("./study-material.model");
 const FacultyProfile = require("../faculty/faculty.model");
 const { assertFacultyAvailableForAssignment } = require("../faculty/faculty.service");
 const { parsePagination, formatPaginatedResponse } = require("../../shared/utils/pagination");
+const { escapeRegex } = require("../../shared/utils/regex");
 
 exports.createStudyMaterial = async (data, file = null) => {
   await assertFacultyAvailableForAssignment(data.facultyId);
@@ -48,7 +49,9 @@ exports.getStudyMaterials = async (filter = {}, query = {}) => {
   if (filter.classId) mongoFilter.classId = filter.classId;
   if (filter.subjectId) mongoFilter.subjectId = filter.subjectId;
   if (filter.facultyId) mongoFilter.facultyId = filter.facultyId;
-  if (filter.chapter) mongoFilter.chapter = new RegExp(filter.chapter, "i");
+  if (filter.chapter && typeof filter.chapter === "string") {
+    mongoFilter.chapter = new RegExp(escapeRegex(filter.chapter.trim().slice(0, 100)), "i");
+  }
 
   const [materials, total] = await Promise.all([
     StudyMaterial.find(mongoFilter)

@@ -185,14 +185,13 @@ syllabusSchema.index(
 );
 
 // Fallback title to kitabName if not provided
-syllabusSchema.pre("save", function (next) {
+syllabusSchema.pre("save", function () {
   if (!this.title && this.kitabName) {
     this.title = this.kitabName;
   }
   if (this.lastUpdatedBy && !this.updatedBy) {
     this.updatedBy = this.lastUpdatedBy;
   }
-  next();
 });
 
 module.exports = mongoose.model("Syllabus", syllabusSchema);

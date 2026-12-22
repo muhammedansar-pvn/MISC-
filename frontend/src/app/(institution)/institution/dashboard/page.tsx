@@ -8,7 +8,6 @@ import { getStudents } from '@/services/student.service';
 import { getFacultyMembers } from '@/services/faculty.service';
 import { getClasses } from '@/services/academic.service';
 import { getExamSchedules, getExamRegistrations } from '@/services/exam.service';
-import { getPayments } from '@/services/payment.service';
 import {
   Institution,
   StudentProfile,
@@ -16,7 +15,6 @@ import {
   ClassModel,
   ExamSchedule,
   ExamRegistration,
-  PaymentRecord,
 } from '@/types';
 import {
   Building2,
@@ -44,21 +42,19 @@ export default function InstitutionDashboardPage() {
   const [classes, setClasses] = useState<ClassModel[]>([]);
   const [schedules, setSchedules] = useState<ExamSchedule[]>([]);
   const [registrations, setRegistrations] = useState<ExamRegistration[]>([]);
-  const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadDashboardData() {
       try {
         setLoading(true);
-        const [instRes, stuRes, facRes, clsRes, schRes, regRes, payRes] = await Promise.allSettled([
+        const [instRes, stuRes, facRes, clsRes, schRes, regRes] = await Promise.allSettled([
           getInstitutions(),
           getStudents(),
           getFacultyMembers(),
           getClasses(),
           getExamSchedules(),
           getExamRegistrations(),
-          getPayments(),
         ]);
 
         if (instRes.status === 'fulfilled' && instRes.value.success && Array.isArray(instRes.value.data) && instRes.value.data.length > 0) {
@@ -85,9 +81,6 @@ export default function InstitutionDashboardPage() {
           setRegistrations(regRes.value.data);
         }
 
-        if (payRes.status === 'fulfilled' && payRes.value.success && Array.isArray(payRes.value.data)) {
-          setPayments(payRes.value.data);
-        }
       } catch (err) {
         console.error('Failed to load institution dashboard data:', err);
       } finally {

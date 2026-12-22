@@ -16,7 +16,6 @@ import {
   FileText,
   Calendar,
   Layers,
-  CreditCard,
   FileCheck,
   Award,
   LogOut,
@@ -201,10 +200,9 @@ export const AdminLayoutClient: React.FC<AdminLayoutClientProps> = ({ children }
       ],
     },
     {
-      title: 'EVENTS & PAYMENTS',
+      title: 'EVENTS',
       items: [
         { label: 'Events', path: '/admin/events', icon: Calendar },
-        { label: 'Payments', path: '/admin/payments', icon: CreditCard },
       ],
     },
     {

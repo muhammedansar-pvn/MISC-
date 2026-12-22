@@ -154,52 +154,6 @@ MISC Administration`;
   return { subject, html, text };
 };
 
-// 3. PAYMENT SUCCESS
-const getPaymentSuccessEmail = ({
-  recipientName = "Student / Parent",
-  amount,
-  transactionId,
-  paymentType = "EXAM_FEE",
-  date = new Date(),
-  portalUrl = "/student/examinations/registrations",
-}) => {
-  const purpose = paymentType === "EXAM_FEE" ? "Examination Registration Fee" : "Institutional Fee";
-  const subject = `MISC Fee Payment Receipt: ₹${amount} Received`;
-  const html = renderEmailLayout({
-    title: subject,
-    bodyHtml: `
-      <p>Assalamu Alaikum <strong>${recipientName}</strong>,</p>
-      <p>We have successfully received your payment of <strong>₹${amount}</strong> for <strong>${purpose}</strong>.</p>
-      <div class="info-card">
-        <p style="margin: 4px 0;"><strong>Payment Purpose:</strong> ${purpose}</p>
-        <p style="margin: 4px 0;"><strong>Amount Paid:</strong> ₹${amount}</p>
-        <p style="margin: 4px 0;"><strong>Transaction Reference:</strong> ${transactionId || "N/A"}</p>
-        <p style="margin: 4px 0;"><strong>Date & Time:</strong> ${new Date(date).toLocaleString("en-IN")}</p>
-        <p style="margin: 4px 0; color: #16A34A;"><strong>Status:</strong> Successful</p>
-      </div>
-      <p>Please retain this receipt for your records.</p>
-    `,
-    ctaText: "View Payment History",
-    ctaUrl: portalUrl,
-  });
-
-  const text = `Assalamu Alaikum ${recipientName},
-
-Payment Confirmation:
-Purpose: ${purpose}
-Amount: ₹${amount}
-Reference: ${transactionId || "N/A"}
-Date: ${new Date(date).toLocaleString("en-IN")}
-Status: Successful
-
-Access your receipt on the portal: ${process.env.APP_URL || ""}${portalUrl}
-
-Regards,
-MISC Accounts`;
-
-  return { subject, html, text };
-};
-
 // 4. HALL TICKET
 const getHallTicketEmail = ({
   recipientName = "Student / Parent",
@@ -533,7 +487,6 @@ module.exports = {
   renderEmailLayout,
   getExamPublishedEmail,
   getExamRegistrationEmail,
-  getPaymentSuccessEmail,
   getHallTicketEmail,
   getLeaveSubmittedEmail,
   getLeaveApprovedEmail,

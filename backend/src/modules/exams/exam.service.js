@@ -7,9 +7,34 @@ const ExamResult = require("./exam-result.model");
 const MarkCorrectionRequest = require("./mark-correction-request.model");
 const StudentProfile = require("../students/student.model");
 const academicAuthService = require("../academics/academic-auth.service");
-const Payment = require("../payments/payment.model");
 const notificationService = require("../notifications/notification.service");
 require("../academics/subject.model");
+
+// ==========================================
+// Exam fee helpers (fee is paid in person at the office)
+// ==========================================
+const getEffectiveFee = (exam) => {
+  const raw = exam && exam.fee !== undefined && exam.fee !== null ? exam.fee : exam?.examFee;
+  const fee = Number(raw || 0);
+  return Number.isFinite(fee) && fee > 0 ? fee : 0;
+};
+
+const isRegistrationFeeSettled = (registration, fee) =>
+  fee === 0 || registration?.feePayment?.isPaid === true;
+
+const assertCanAccessRegistration = (registration, requestingUser) => {
+  if (!requestingUser || ["ADMIN", "INSTITUTION"].includes(requestingUser.role)) return;
+  const studentIdStr = (registration.studentId?._id || registration.studentId)?.toString();
+  const allowed =
+    (requestingUser.role === "STUDENT" && studentIdStr === requestingUser.studentId?.toString()) ||
+    (requestingUser.role === "PARENT" &&
+      (requestingUser.parentStudentIds || []).map((s) => s.toString()).includes(studentIdStr));
+  if (!allowed) {
+    const error = new Error("Access denied: You are not authorized to view this registration");
+    error.statusCode = 403;
+    throw error;
+  }
+};
 
 // Grading scale helper preserving existing project rules
 const calculateGrade = (percentage, hasFailed = false) => {
@@ -144,23 +169,13 @@ const updateExam = async (id, data) => {
   if (payload.examStartDate && !payload.startDate) payload.startDate = payload.examStartDate;
   if (payload.examEndDate && !payload.endDate) payload.endDate = payload.examEndDate;
 
-  // Safeguard 1: Fee alteration check if payments exist
+  // Safeguard 1: Fee cannot change once any office fee payment has been confirmed
   if (payload.fee !== undefined && payload.fee !== existingExam.fee) {
-    const registrations = await ExamRegistration.find({ examId: id }).select("_id paymentId").lean();
-    if (registrations.length > 0) {
-      const regIds = registrations.map((r) => r._id);
-      const paymentIds = registrations.map((r) => r.paymentId).filter(Boolean);
-      const hasSuccessfulPayment = await Payment.exists({
-        $or: [
-          { examRegistrationId: { $in: regIds }, status: "SUCCESS" },
-          { _id: { $in: paymentIds }, status: "SUCCESS" },
-        ],
-      });
-      if (hasSuccessfulPayment) {
-        const error = new Error("Cannot modify examination fee after student fee payments have been processed");
-        error.statusCode = 400;
-        throw error;
-      }
+    const hasConfirmedFee = await ExamRegistration.exists({ examId: id, "feePayment.isPaid": true });
+    if (hasConfirmedFee) {
+      const error = new Error("Cannot modify examination fee after fee payments have been confirmed");
+      error.statusCode = 400;
+      throw error;
     }
   }
 
@@ -212,7 +227,7 @@ const updateExam = async (id, data) => {
     }
   }
 
-  const updated = await Exam.findByIdAndUpdate(id, payload, { new: true })
+  const updated = await Exam.findByIdAndUpdate(id, payload, { returnDocument: "after" })
     .populate("academicYearId", "yearCode title yearName status")
     .populate("eligibleClassIds", "name className code section")
     .populate("subjectIds", "subjectName subjectCode name code category");
@@ -311,7 +326,6 @@ const getAvailableExamsForStudent = async (studentProfileId) => {
     studentId: student._id,
     examId: { $in: examIds },
   })
-    .populate("paymentId", "transactionId status amount currency gateway receiptUrl paidAt")
     .lean();
 
   const regMap = new Map();
@@ -391,23 +405,13 @@ const getAvailableExamsForStudent = async (studentProfileId) => {
       ? schedules.filter((s) => s.classId?.toString() === studentClassIdStr)
       : schedules;
 
-    // Check payment status on registration
-    const effectiveFee = Number(exam.fee !== undefined && exam.fee !== null ? exam.fee : (exam.examFee || 0));
+    // Fee status: paid in person at the office and confirmed by an administrator
+    const effectiveFee = getEffectiveFee(exam);
     let isPaid = false;
-    let paymentStatus = "UNPAID";
+    let feeStatus = "UNPAID";
     if (existingReg) {
-      if (existingReg.registrationStatus === "HALL_TICKET_ISSUED") {
-        isPaid = true;
-        paymentStatus = "PAID";
-      } else if (existingReg.paymentId && existingReg.paymentId.status === "SUCCESS") {
-        isPaid = true;
-        paymentStatus = "PAID";
-      } else if (existingReg.paymentId && existingReg.paymentId.status === "PENDING") {
-        paymentStatus = "PENDING";
-      } else if (effectiveFee === 0) {
-        isPaid = true;
-        paymentStatus = "PAID";
-      }
+      isPaid = isRegistrationFeeSettled(existingReg, effectiveFee);
+      feeStatus = isPaid ? "PAID" : "PAY_AT_OFFICE";
     }
 
     availableExams.push({
@@ -430,15 +434,16 @@ const getAvailableExamsForStudent = async (studentProfileId) => {
       schedules: studentSchedules,
       isRegistered: Boolean(existingReg),
       isPaid: Boolean(isPaid),
-      paymentStatus,
+      feeStatus,
       registrationStatus: existingReg?.registrationStatus || null,
       registration: existingReg
         ? {
             _id: existingReg._id,
             rollNumber: existingReg.rollNumber,
             registrationStatus: existingReg.registrationStatus,
-            paymentStatus,
+            feeStatus,
             isPaid,
+            feePayment: existingReg.feePayment || null,
             createdAt: existingReg.createdAt,
           }
         : null,
@@ -550,7 +555,7 @@ const updateExamSchedule = async (id, data) => {
       }
     }
   }
-  return ExamSchedule.findByIdAndUpdate(id, data, { new: true });
+  return ExamSchedule.findByIdAndUpdate(id, data, { returnDocument: "after" });
 };
 
 // Scoped schedules for faculty assignments
@@ -579,7 +584,7 @@ const getFacultyExamSchedules = async (facultyUserId, filter = {}) => {
   if (filter.academicYearId) query.academicYearId = filter.academicYearId;
 
   return ExamSchedule.find(query)
-    .populate("examId", "title code examCode startDate endDate status")
+    .populate("examId", "title code examCode startDate endDate status fee examFee")
     .populate("classId", "name className code section")
     .populate("subjectId", "subjectName subjectCode name code category")
     .populate("academicYearId", "yearName yearCode")
@@ -592,7 +597,7 @@ const getFacultyExamSchedules = async (facultyUserId, filter = {}) => {
 // ==========================================
 const getExamScheduleRoster = async (examScheduleId, requestingUser = null) => {
   const schedule = await ExamSchedule.findById(examScheduleId)
-    .populate("examId", "title code examCode startDate endDate status")
+    .populate("examId", "title code examCode startDate endDate status fee examFee")
     .populate("classId", "name className code")
     .populate("subjectId", "subjectName subjectCode name code category")
     .populate("academicYearId", "yearName yearCode isCurrent")
@@ -783,36 +788,12 @@ const registerStudentForExam = async (data) => {
     data.rollNumber = candidateRoll;
   }
 
-  // 5. Check and reconcile fee payment upon registration
-  let isPaid = false;
-  let linkedPaymentId = data.paymentId || null;
-
-  if (linkedPaymentId) {
-    const payment = await Payment.findById(linkedPaymentId).lean();
-    if (payment && payment.status === "SUCCESS") {
-      isPaid = true;
-    }
-  } else {
-    // Only link if there's an unlinked successful payment explicitly designated for this exam
-    const existingPayment = await Payment.findOne({
-      userId: student.userId,
-      paymentType: "EXAM_FEE",
-      status: "SUCCESS",
-      examRegistrationId: null,
-      $or: [
-        { "metadata.examId": exam._id },
-        { "metadata.notes.examId": exam._id.toString() },
-      ],
-    }).sort({ createdAt: -1 }).lean();
-
-    if (existingPayment) {
-      linkedPaymentId = existingPayment._id;
-      isPaid = true;
-    }
-  }
-
-  data.paymentId = linkedPaymentId;
-  data.registrationStatus = isPaid ? "HALL_TICKET_ISSUED" : (data.registrationStatus || "REGISTERED");
+  // 5. Status is decided by the server only. Free exams get a hall ticket at once;
+  //    paid exams wait until an administrator confirms the fee was paid at the office.
+  const effectiveFee = getEffectiveFee(exam);
+  delete data.registrationStatus;
+  delete data.feePayment;
+  data.registrationStatus = effectiveFee === 0 ? "HALL_TICKET_ISSUED" : "REGISTERED";
 
   const createdReg = await ExamRegistration.create(data);
   notificationService.notifyExamRegistration(createdReg, exam).catch((e) => console.error("Non-fatal notifyExamRegistration error:", e.message));
@@ -826,10 +807,10 @@ const getExamRegistrations = async (filter = {}, pagination = null) => {
   if (pagination) {
     const [data, total] = await Promise.all([
       ExamRegistration.find(filter)
-        .populate("examId", "title code examCode startDate endDate status")
+        .populate("examId", "title code examCode startDate endDate status fee examFee")
         .populate("studentId", "nameEnglish name registrationNumber admissionNumber classId")
         .populate("institutionId", "name code")
-        .populate("paymentId", "transactionId status amount currency gateway receiptUrl paidAt createdAt")
+        .sort({ createdAt: -1 })
         .skip(pagination.skip)
         .limit(pagination.limit)
         .lean(),
@@ -838,19 +819,18 @@ const getExamRegistrations = async (filter = {}, pagination = null) => {
     return { data, total };
   }
   return ExamRegistration.find(filter)
-    .populate("examId", "title code examCode startDate endDate status")
+    .populate("examId", "title code examCode startDate endDate status fee examFee")
     .populate("studentId", "nameEnglish name registrationNumber admissionNumber classId")
     .populate("institutionId", "name code")
-    .populate("paymentId", "transactionId status amount currency gateway receiptUrl paidAt createdAt")
+    .sort({ createdAt: -1 })
     .lean();
 };
 
 const getExamRegistrationById = async (id, requestingUser = null) => {
   const registration = await ExamRegistration.findById(id)
-    .populate("examId", "title code examCode startDate endDate status")
+    .populate("examId", "title code examCode startDate endDate status fee examFee")
     .populate("studentId", "nameEnglish name registrationNumber admissionNumber classId photo contactNumber")
     .populate("institutionId", "name code")
-    .populate("paymentId", "transactionId status amount currency gateway receiptUrl paidAt createdAt")
     .lean();
 
   if (!registration) {
@@ -886,11 +866,12 @@ const getExamRegistrationById = async (id, requestingUser = null) => {
   return registration;
 };
 
-const checkExamFeePaymentStatus = async (registrationId, requestingUser = null) => {
+const getExamFeeStatus = async (registrationId, requestingUser = null) => {
   const registration = await ExamRegistration.findById(registrationId)
-    .populate("examId", "title code examCode startDate endDate status")
+    .populate("examId", "title code examCode startDate endDate status fee examFee")
     .populate("studentId", "nameEnglish name registrationNumber admissionNumber classId")
-    .populate("institutionId", "name code");
+    .populate("institutionId", "name code")
+    .lean();
 
   if (!registration) {
     const error = new Error("Exam registration record not found");
@@ -898,122 +879,87 @@ const checkExamFeePaymentStatus = async (registrationId, requestingUser = null) 
     throw error;
   }
 
-  // IDOR & Authorization check
-  if (requestingUser) {
-    if (requestingUser.role === "STUDENT") {
-      const studentProfileId = registration.studentId?._id
-        ? registration.studentId._id.toString()
-        : registration.studentId.toString();
-      if (studentProfileId !== requestingUser.studentId?.toString()) {
-        const error = new Error("Access denied: You are not authorized to check exam fee for this registration");
-        error.statusCode = 403;
-        throw error;
-      }
-    } else if (requestingUser.role === "PARENT") {
-      const studentProfileId = registration.studentId?._id
-        ? registration.studentId._id.toString()
-        : registration.studentId.toString();
-      const parentStudents = (requestingUser.parentStudentIds || []).map((s) => s.toString());
-      if (!parentStudents.includes(studentProfileId)) {
-        const error = new Error("Access denied: You are not authorized to check exam fee for this registration");
-        error.statusCode = 403;
-        throw error;
-      }
-    }
-  }
+  assertCanAccessRegistration(registration, requestingUser);
 
-  let payment = null;
+  const fee = getEffectiveFee(registration.examId || {});
+  const isPaid = isRegistrationFeeSettled(registration, fee);
 
-  // 1. If registration already has paymentId linked, inspect it
-  if (registration.paymentId) {
-    payment = await Payment.findById(registration.paymentId).lean();
-    if (payment && payment.status === "SUCCESS") {
-      if (registration.registrationStatus !== "HALL_TICKET_ISSUED") {
-        registration.registrationStatus = "HALL_TICKET_ISSUED";
-        await registration.save();
-      }
-      return {
-        isPaid: true,
-        status: "PAID",
-        payment,
-        registration,
-        message: "Exam fee payment confirmed and Hall Ticket is available.",
-      };
-    }
-  }
-
-  // 2. Auto-reconcile: Check if a successful payment exists for this exam registration
-  const successfulPayment = await Payment.findOne({
-    examRegistrationId: registration._id,
-    paymentType: "EXAM_FEE",
-    status: "SUCCESS",
-  })
-    .sort({ createdAt: -1 })
-    .lean();
-
-  if (successfulPayment) {
-    registration.paymentId = successfulPayment._id;
-    registration.registrationStatus = "HALL_TICKET_ISSUED";
-    await registration.save();
-    return {
-      isPaid: true,
-      status: "PAID",
-      payment: successfulPayment,
-      registration,
-      message: "Exam fee payment reconciled successfully. Hall Ticket issued.",
-    };
-  }
-
-  // 3. Check for any pending or initiated payment
-  const pendingPayment = await Payment.findOne({
-    examRegistrationId: registration._id,
-    paymentType: "EXAM_FEE",
-    status: { $in: ["PENDING", "INITIATED"] },
-  })
-    .sort({ createdAt: -1 })
-    .lean();
-
-  if (pendingPayment) {
-    return {
-      isPaid: false,
-      status: "PENDING",
-      payment: pendingPayment,
-      registration,
-      message: "Exam fee payment transaction is pending confirmation.",
-    };
-  }
-
-  // 4. Check for any failed payment
-  const failedPayment = await Payment.findOne({
-    examRegistrationId: registration._id,
-    paymentType: "EXAM_FEE",
-    status: "FAILED",
-  })
-    .sort({ createdAt: -1 })
-    .lean();
-
-  if (failedPayment) {
-    return {
-      isPaid: false,
-      status: "FAILED",
-      payment: failedPayment,
-      registration,
-      message: failedPayment.failureReason || "Last payment attempt failed. You may retry.",
-    };
-  }
-
-  // 5. Default: No payment record found
   return {
-    isPaid: false,
-    status: "UNPAID",
-    payment: null,
+    isPaid,
+    status: isPaid ? "PAID" : "PAY_AT_OFFICE",
+    fee,
+    feePayment: registration.feePayment || null,
     registration,
-    message: "Exam fee has not been paid.",
+    message: isPaid
+      ? "Exam fee confirmed. Hall ticket is available."
+      : `Please pay the exam fee${fee ? ` of ₹${fee}` : ""} at the office. Your hall ticket will be available once the office confirms the payment.`,
   };
 };
 
+/**
+ * Administrator confirms that the exam fee was paid in person at the office.
+ * Marks the fee as paid and issues the hall ticket in one atomic update.
+ */
+const confirmOfficeFeePayment = async (registrationId, adminUser, { receiptNumber, remarks } = {}) => {
+  const registration = await ExamRegistration.findById(registrationId).populate("examId", "title name code fee examFee");
+  if (!registration) {
+    const error = new Error("Exam registration record not found");
+    error.statusCode = 404;
+    throw error;
+  }
+  if (registration.registrationStatus === "CANCELLED") {
+    const error = new Error("Cannot confirm fee for a cancelled registration");
+    error.statusCode = 400;
+    throw error;
+  }
+  if (registration.feePayment?.isPaid) {
+    const error = new Error("Exam fee has already been confirmed for this registration");
+    error.statusCode = 409;
+    throw error;
+  }
+
+  const updated = await ExamRegistration.findOneAndUpdate(
+    { _id: registration._id, "feePayment.isPaid": { $ne: true }, registrationStatus: { $ne: "CANCELLED" } },
+    {
+      $set: {
+        registrationStatus: "HALL_TICKET_ISSUED",
+        feePayment: {
+          isPaid: true,
+          amount: getEffectiveFee(registration.examId || {}),
+          receiptNumber: receiptNumber || undefined,
+          remarks: remarks || undefined,
+          confirmedAt: new Date(),
+          confirmedBy: adminUser?.userId || adminUser?.id,
+        },
+      },
+    },
+    { returnDocument: "after" }
+  );
+
+  if (!updated) {
+    const error = new Error("Exam fee has already been confirmed for this registration");
+    error.statusCode = 409;
+    throw error;
+  }
+
+  notificationService
+    .notifyHallTicketIssued(updated, registration.examId)
+    .catch((e) => console.error("Non-fatal notifyHallTicketIssued error:", e.message));
+
+  return updated;
+};
+
 const updateExamRegistrationStatus = async (id, registrationStatus) => {
-  const updatedReg = await ExamRegistration.findByIdAndUpdate(id, { registrationStatus }, { new: true });
+  if (registrationStatus === "HALL_TICKET_ISSUED") {
+    const existing = await ExamRegistration.findById(id).populate("examId", "fee examFee").lean();
+    if (!existing) return null;
+    if (!isRegistrationFeeSettled(existing, getEffectiveFee(existing.examId || {}))) {
+      const error = new Error("Confirm the office fee payment before issuing the hall ticket");
+      error.statusCode = 400;
+      throw error;
+    }
+  }
+  const updatedReg = await ExamRegistration.findByIdAndUpdate(id, { registrationStatus }, { returnDocument: "after", runValidators: true });
   if (updatedReg && updatedReg.registrationStatus === "HALL_TICKET_ISSUED") {
     const exam = await Exam.findById(updatedReg.examId).select("title name code").lean();
     notificationService.notifyHallTicketIssued(updatedReg, exam).catch((e) => console.error("Non-fatal notifyHallTicketIssued error:", e.message));
@@ -1179,7 +1125,7 @@ const submitOrUpdateMarkEntry = async (data, requestingUser = null) => {
         submittedAt: new Date(),
       },
     },
-    { upsert: true, new: true, runValidators: true }
+    { upsert: true, returnDocument: "after", runValidators: true }
   );
 
   return updated;
@@ -1912,7 +1858,8 @@ module.exports = {
   registerStudentForExam,
   getExamRegistrations,
   getExamRegistrationById,
-  checkExamFeePaymentStatus,
+  getExamFeeStatus,
+  confirmOfficeFeePayment,
   updateExamRegistrationStatus,
   submitOrUpdateMarkEntry,
   submitRosterMarks,

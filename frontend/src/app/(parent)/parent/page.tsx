@@ -6,7 +6,6 @@ import { getParentProfile, ParentProfileData, ParentStudent } from '@/services/p
 import {
   Users,
   GraduationCap,
-  CreditCard,
   FileCheck,
   ArrowRight,
   ShieldCheck,
@@ -107,7 +106,7 @@ export default function ParentDashboardPage() {
       </div>
 
       {/* Overview Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-2">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-xs font-semibold uppercase tracking-wider">Linked Children</span>
@@ -143,20 +142,6 @@ export default function ParentDashboardPage() {
             Review Registered Exams <ArrowRight className="w-3.5 h-3.5 ml-1" />
           </Link>
           <p className="text-[11px] text-slate-400">Verify fees & download official hall tickets</p>
-        </div>
-
-        <div className="bg-white p-5 rounded-xl border border-portal-border shadow-2xs space-y-2">
-          <div className="flex items-center justify-between text-slate-500">
-            <span className="text-xs font-semibold uppercase tracking-wider">Payment Records</span>
-            <CreditCard className="w-4 h-4 text-portal-primary" />
-          </div>
-          <Link
-            href="/parent/payments"
-            className="inline-flex items-center text-xs font-bold text-portal-primary hover:underline"
-          >
-            Open Payment Ledger <ArrowRight className="w-3.5 h-3.5 ml-1" />
-          </Link>
-          <p className="text-[11px] text-slate-400">View transaction receipts and history</p>
         </div>
       </div>
 

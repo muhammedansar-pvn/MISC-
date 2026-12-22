@@ -233,7 +233,7 @@ const handleUpdateMyProfile = async (req, res) => {
     const updated = await FacultyProfile.findByIdAndUpdate(
       faculty._id,
       { $set: updates },
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     )
       .populate("userId", "name email pendingEmail username role status mobile")
       .populate("institutionId", "name code")

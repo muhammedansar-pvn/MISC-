@@ -6,9 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   getAvailableExamsForRegistration,
   registerStudentForExam,
-  checkExamFeePayment,
 } from '@/services/exam.service';
-import { createPaymentOrder, verifyPayment } from '@/services/payment.service';
 import { getStudentProfile } from '@/services/student.service';
 import { AvailableExamForRegistration, StudentProfile } from '@/types';
 import {
@@ -49,8 +47,6 @@ export default function StudentExamRegistrationPage() {
     isPaid: boolean;
   } | null>(null);
 
-  // Payment states
-  const [payingExamId, setPayingExamId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{
     id: string;
     message: string;
@@ -88,20 +84,6 @@ export default function StudentExamRegistrationPage() {
       ...prev,
       [examId]: !prev[examId],
     }));
-  };
-
-  // Helper to load Razorpay script
-  const loadRazorpayScript = (): Promise<boolean> => {
-    return new Promise((resolve) => {
-      if (typeof window === 'undefined') return resolve(false);
-      if ((window as any).Razorpay) return resolve(true);
-      const script = document.createElement('script');
-      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-      script.async = true;
-      script.onload = () => resolve(true);
-      script.onerror = () => resolve(false);
-      document.body.appendChild(script);
-    });
   };
 
   // Handle student registration submission
@@ -142,7 +124,7 @@ export default function StudentExamRegistrationPage() {
                   _id: reg._id,
                   rollNumber: reg.rollNumber || '',
                   registrationStatus: reg.registrationStatus || 'REGISTERED',
-                  paymentStatus: isPaid ? 'PAID' : 'UNPAID',
+                  feeStatus: isPaid ? 'PAID' : 'PAY_AT_OFFICE',
                   isPaid,
                   createdAt: reg.createdAt,
                 },
@@ -163,124 +145,6 @@ export default function StudentExamRegistrationPage() {
       setConfirmModalExam(null);
     } finally {
       setRegistering(false);
-    }
-  };
-
-  // Handle immediate payment for an exam registration
-  const handleInitiatePayment = async (exam: AvailableExamForRegistration) => {
-    const registrationId = exam.registration?._id;
-    if (!registrationId) {
-      setFeedback({
-        id: exam._id,
-        message: 'Registration record not found. Please register first.',
-        type: 'error',
-      });
-      return;
-    }
-
-    try {
-      setPayingExamId(exam._id);
-      setFeedback(null);
-
-      const orderRes = await createPaymentOrder(registrationId);
-      if (!orderRes.success || !orderRes.data) {
-        throw new Error(orderRes.message || 'Failed to create payment order');
-      }
-
-      const order = orderRes.data;
-
-      // Auto-cleared zero fee exam
-      if (order.freeExam) {
-        setFeedback({
-          id: exam._id,
-          message: 'Exam fee is ₹0. Registration confirmed and Admit Card issued!',
-          type: 'success',
-        });
-        await checkExamFeePayment(registrationId);
-        await loadData();
-        return;
-      }
-
-      const isLoaded = await loadRazorpayScript();
-      if (!isLoaded) {
-        throw new Error('Razorpay SDK failed to load. Please check your network connection.');
-      }
-
-      const options = {
-        key: order.keyId,
-        amount: order.amount,
-        currency: order.currency || 'INR',
-        name: 'Markaz Sanaviyya',
-        description: `Examination Fee - ${exam.title || exam.code}`,
-        order_id: order.orderId,
-        prefill: {
-          name: profile?.nameEnglish || '',
-          email: (profile?.userId as any)?.email || '',
-          contact: profile?.emergencyContactNumber || (profile?.userId as any)?.mobile || '',
-        },
-        theme: {
-          color: 'var(--portal-primary)',
-        },
-        handler: async (response: any) => {
-          try {
-            setFeedback({
-              id: exam._id,
-              message: 'Verifying payment cryptographic signature with Sanaviyya server...',
-              type: 'info',
-            });
-
-            const verifyRes = await verifyPayment({
-              transactionId: order.transactionId,
-              paymentId: order.paymentId,
-              examRegistrationId: registrationId,
-              razorpayOrderId: response.razorpay_order_id || order.orderId,
-              razorpayPaymentId: response.razorpay_payment_id,
-              razorpaySignature: response.razorpay_signature,
-              razorpay_order_id: response.razorpay_order_id || order.orderId,
-              razorpay_payment_id: response.razorpay_payment_id,
-              razorpay_signature: response.razorpay_signature,
-              gateway: 'RAZORPAY',
-            });
-
-            if (verifyRes.success) {
-              setFeedback({
-                id: exam._id,
-                message: 'Payment verified successfully! Hall Ticket has been issued.',
-                type: 'success',
-              });
-              await loadData();
-            } else {
-              setFeedback({
-                id: exam._id,
-                message: verifyRes.message || 'Payment verification failed.',
-                type: 'error',
-              });
-            }
-          } catch (verErr: any) {
-            setFeedback({
-              id: exam._id,
-              message: verErr.response?.data?.message || verErr.message || 'Payment verification failed.',
-              type: 'error',
-            });
-          }
-        },
-        modal: {
-          ondismiss: () => {
-            setPayingExamId(null);
-          },
-        },
-      };
-
-      const razorpayInstance = new (window as any).Razorpay(options);
-      razorpayInstance.open();
-    } catch (err: any) {
-      setFeedback({
-        id: exam._id,
-        message: err.response?.data?.message || err.message || 'Payment initialization failed.',
-        type: 'error',
-      });
-    } finally {
-      setPayingExamId(null);
     }
   };
 
@@ -410,7 +274,7 @@ export default function StudentExamRegistrationPage() {
                 <strong className="font-mono font-bold text-emerald-900">{registrationSuccess.rollNumber}</strong>.
                 {registrationSuccess.isPaid
                   ? ' Your examination fee is satisfied and your official Hall Ticket (Admit Card) is ready for download!'
-                  : ` Please complete the examination fee of ₹${registrationSuccess.fee} to activate your Hall Ticket.`}
+                  : ` Please pay the examination fee of ₹${registrationSuccess.fee} at the office. Your Hall Ticket will be available here once the office confirms the payment.`}
               </p>
               <div className="flex flex-wrap items-center gap-3 mt-3">
                 {registrationSuccess.isPaid ? (
@@ -421,15 +285,9 @@ export default function StudentExamRegistrationPage() {
                     <FileCheck className="w-3.5 h-3.5 mr-1.5" /> View & Print Hall Ticket
                   </Link>
                 ) : (
-                  <button
-                    onClick={() => {
-                      const ex = exams.find((e) => e.registration?._id === registrationSuccess.registrationId);
-                      if (ex) handleInitiatePayment(ex);
-                    }}
-                    className="inline-flex items-center text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-portal-primary text-white hover:bg-portal-secondary transition-all"
-                  >
-                    <CreditCard className="w-3.5 h-3.5 mr-1.5" /> Pay Exam Fee ₹{registrationSuccess.fee} Now
-                  </button>
+                  <span className="inline-flex items-center text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-amber-100 text-amber-900">
+                    <Building2 className="w-3.5 h-3.5 mr-1.5" /> Pay ₹{registrationSuccess.fee} at the office
+                  </span>
                 )}
                 <button
                   onClick={() => setRegistrationSuccess(null)}
@@ -492,7 +350,6 @@ export default function StudentExamRegistrationPage() {
               const registration = exam.registration;
               const isPaid = registration?.isPaid || false;
               const hasFee = (exam.fee || 0) > 0;
-              const isPaying = payingExamId === exam._id;
               const examFeedback = feedback && feedback.id === exam._id ? feedback : null;
 
               return (
@@ -640,14 +497,12 @@ export default function StudentExamRegistrationPage() {
                         {/* Action State 2: Registered, Fee Pending */}
                         {isRegistered && !isPaid && hasFee && (
                           <div className="flex flex-col sm:flex-row lg:flex-col gap-2">
-                            <button
-                              onClick={() => handleInitiatePayment(exam)}
-                              disabled={isPaying}
-                              className="inline-flex items-center justify-center text-xs font-semibold text-white px-5 py-2.5 rounded-xl bg-portal-primary hover:bg-portal-secondary transition-all shadow-2xs hover:shadow-sm disabled:opacity-60"
-                            >
-                              <CreditCard className="w-4 h-4 mr-1.5" />
-                              {isPaying ? 'Processing...' : `Pay Exam Fee ₹${exam.fee}`}
-                            </button>
+                            <div className="inline-flex items-start text-xs font-semibold text-amber-900 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 max-w-xs">
+                              <Building2 className="w-4 h-4 mr-1.5 mt-0.5 shrink-0" />
+                              <span>
+                                Pay ₹{exam.fee} at the office. Your Hall Ticket unlocks once the office confirms the payment.
+                              </span>
+                            </div>
                             <Link
                               href="/student/examinations/registrations"
                               className="inline-flex items-center justify-center text-xs font-semibold text-slate-700 hover:text-slate-900 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 transition-all text-center"
@@ -852,7 +707,7 @@ export default function StudentExamRegistrationPage() {
             <p className="text-xs text-slate-500 leading-relaxed">
               By confirming, you will be formally registered as an examination candidate with an institutional roll number assigned.
               {(confirmModalExam.fee || 0) > 0
-                ? ' After registering, you will be prompted to complete the examination fee online to receive your official Hall Ticket.'
+                ? ' After registering, pay the examination fee at the office. Your official Hall Ticket can be downloaded once the office confirms the payment.'
                 : ' As this examination has zero fee, your official Hall Ticket will be issued immediately upon confirmation.'}
             </p>
 

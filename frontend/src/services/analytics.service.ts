@@ -258,9 +258,9 @@ export interface StudentAnalyticsData {
       isRegistered: boolean;
       rollNumber: string | null;
       hallTicketStatus: string;
-      paymentStatus: string;
+      feeStatus: string;
     }>;
-    pendingPayments: Array<{
+    pendingFees: Array<{
       registrationId: string;
       examTitle: string;
       rollNumber: string;
@@ -313,7 +313,7 @@ export interface ParentAnalyticsData {
         examTitle: string;
         rollNumber: string;
         hallTicketStatus: string;
-        paymentStatus: string;
+        feeStatus: string;
         fee: number;
       }>;
     };

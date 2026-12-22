@@ -107,10 +107,6 @@ async function runReadOnlyRegression() {
   const attendanceRecord = await req("GET", "/api/attendance/student/history", tStudent);
   results.push({ suite: "Attendance Engine", endpoint: "GET /api/attendance/student/history", status: attendanceRecord.status, ok: attendanceRecord.status === 200 });
 
-  // 10. Payments
-  const paymentsGet = await req("GET", "/api/payments", tAdmin);
-  results.push({ suite: "Payment System", endpoint: "GET /api/payments", status: paymentsGet.status, ok: paymentsGet.status === 200 });
-
   console.log("=== REGRESSION AUDIT RESULTS ===");
   console.table(results);
 

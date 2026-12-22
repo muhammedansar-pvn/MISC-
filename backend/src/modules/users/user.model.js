@@ -61,12 +61,36 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+
+    // Incremented to revoke every issued session token (password change, logout-all)
+    tokenVersion: {
+      type: Number,
+      default: 0,
+    },
+
+    // Brute-force protection
+    failedLoginAttempts: {
+      type: Number,
+      default: 0,
+      select: false,
+    },
+    lockUntil: {
+      type: Date,
+      select: false,
+    },
   },
   {
     timestamps: true,
     collection: "users",
   }
 );
+
+// Changing the password signs the user out everywhere
+userSchema.pre("save", async function bumpTokenVersionOnPasswordChange() {
+  if (!this.isNew && this.isModified("passwordHash")) {
+    this.tokenVersion = (this.tokenVersion || 0) + 1;
+  }
+});
 
 // Indexes
 userSchema.index({ username: 1 }, { unique: true, sparse: true });

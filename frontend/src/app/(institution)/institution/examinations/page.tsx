@@ -368,9 +368,8 @@ export default function InstitutionExaminationsPage() {
                   {filteredRegistrations.map((reg) => {
                     const ex = (reg.examId as any);
                     const stu = (reg.studentId as any);
-                    const payment = (reg.paymentId as any);
-                    const isPaid = payment?.status === 'SUCCESS' || reg.registrationStatus === 'HALL_TICKET_ISSUED';
-                    const isPending = payment?.status === 'PENDING';
+                    const fee = Number(ex?.fee ?? ex?.examFee ?? 0) || 0;
+                    const isPaid = fee === 0 || reg.feePayment?.isPaid === true;
 
                     return (
                       <tr key={reg._id} className="hover:bg-slate-50/70 transition-colors">
@@ -392,15 +391,11 @@ export default function InstitutionExaminationsPage() {
                         <td className="p-4">
                           {isPaid ? (
                             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                              Fee Paid {payment?.amount ? `(₹${payment.amount})` : ''}
-                            </span>
-                          ) : isPending ? (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                              Payment Pending
+                              {fee === 0 ? 'No Fee' : `Paid at Office (₹${reg.feePayment?.amount ?? fee})`}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
-                              Fee Unpaid
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                              Pending at Office (₹{fee})
                             </span>
                           )}
                         </td>

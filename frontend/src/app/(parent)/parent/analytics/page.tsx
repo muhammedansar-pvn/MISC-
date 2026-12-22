@@ -175,7 +175,7 @@ export default function ParentAnalyticsPage() {
             <KpiCard
               title="Exam Registrations"
               value={child.academics.examRegistrations.length}
-              subtitle={child.alerts.unpaidFees ? 'Action: Fee payment required' : 'All registrations complete'}
+              subtitle={child.alerts.unpaidFees ? 'Action: Pay exam fee at the office' : 'All registrations complete'}
               icon={FileCheck}
               variant={child.alerts.unpaidFees ? 'amber' : 'teal'}
               badge={child.alerts.unpaidFees ? 'Pending Fee' : 'Complete'}
@@ -206,7 +206,7 @@ export default function ParentAnalyticsPage() {
                     Pending Examination Fee
                   </h3>
                   <p className="text-xs text-amber-800 mt-0.5">
-                    An examination registration fee payment is currently pending verification.
+                    An examination fee is still to be paid at the office. The hall ticket unlocks once the office confirms it.
                   </p>
                 </div>
               </div>
@@ -278,12 +278,12 @@ export default function ParentAnalyticsPage() {
                         </span>
                         <span
                           className={`font-bold px-2 py-0.5 rounded text-[11px] ${
-                            reg.paymentStatus === 'SUCCESS'
+                            reg.feeStatus === 'PAID'
                               ? 'bg-teal-50 text-portal-secondary border border-teal-200'
                               : 'bg-amber-50 text-amber-800 border border-amber-200'
                           }`}
                         >
-                          {reg.paymentStatus === 'SUCCESS' ? 'FEE PAID' : 'FEE UNPAID'}
+                          {reg.feeStatus === 'PAID' ? 'FEE PAID' : 'PAY AT OFFICE'}
                         </span>
                       </div>
                     </div>

@@ -9,7 +9,6 @@ function getPeerModels() {
   let ExamRegistration = null;
   let ExamResult = null;
   let MarkEntry = null;
-  let Payment = null;
 
   try {
     ExamRegistration = require("../exams/exam-registration.model");
@@ -23,11 +22,7 @@ function getPeerModels() {
     MarkEntry = require("../exams/mark-entry.model");
   } catch (e) {}
 
-  try {
-    Payment = require("../payments/payment.model");
-  } catch (e) {}
-
-  return { ExamRegistration, ExamResult, MarkEntry, Payment };
+  return { ExamRegistration, ExamResult, MarkEntry };
 }
 
 /**
@@ -82,10 +77,10 @@ const findStudentAndUser = async (identifier) => {
 
 /**
  * Checks whether the student has any historical academic or financial records
- * (ExamRegistrations, ExamResults, MarkEntries, Payments).
+ * (ExamRegistrations, ExamResults, MarkEntries).
  */
 const hasHistoricalRecords = async (studentProfileId, userId) => {
-  const { ExamRegistration, ExamResult, MarkEntry, Payment } = getPeerModels();
+  const { ExamRegistration, ExamResult, MarkEntry } = getPeerModels();
   const checks = [];
 
   if (studentProfileId) {
@@ -97,12 +92,6 @@ const hasHistoricalRecords = async (studentProfileId, userId) => {
     }
     if (MarkEntry) {
       checks.push(MarkEntry.exists({ studentId: studentProfileId }));
-    }
-  }
-
-  if (userId) {
-    if (Payment) {
-      checks.push(Payment.exists({ userId }));
     }
   }
 
@@ -220,7 +209,7 @@ const deleteStudentLifecycle = async (identifier, options = {}) => {
   if (hardDelete) {
     if (hasHistory) {
       const error = new Error(
-        "Cannot permanently delete student with existing academic or financial history (Exam Registrations, Results, or Payments). Deactivate or archive the student instead."
+        "Cannot permanently delete student with existing academic or financial history (Exam Registrations or Results). Deactivate or archive the student instead."
       );
       error.statusCode = 400;
       throw error;

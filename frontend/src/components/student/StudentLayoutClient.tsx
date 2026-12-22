@@ -14,7 +14,6 @@ import {
   FileText,
   Calendar,
   Award,
-  CreditCard,
   LogOut,
   Menu,
   X,
@@ -108,7 +107,6 @@ const toggleCategory = (title: string) => {
     {
       title: 'FINANCE',
       items: [
-        { label: 'Payments & Fees', path: '/student/payments', icon: CreditCard },
       ],
     },
   ];

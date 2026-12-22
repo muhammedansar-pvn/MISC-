@@ -8,7 +8,6 @@ const { sendEventEmail } = require("../../shared/services/email.service");
 const {
   getExamPublishedEmail,
   getExamRegistrationEmail,
-  getPaymentSuccessEmail,
   getHallTicketEmail,
   getLeaveSubmittedEmail,
   getLeaveApprovedEmail,
@@ -434,147 +433,6 @@ const notifyExamRegistration = async (registration, exam) => {
     }
   } catch (err) {
     console.error("Non-fatal error in notifyExamRegistration:", err.message);
-  }
-};
-
-/**
- * C. PAYMENT SUCCESSFUL
- * Notifies the paying student / parent via In-App & Email.
- */
-const notifyPaymentSuccess = async (payment) => {
-  try {
-    if (!payment) return;
-    if (payment.status && payment.status !== "SUCCESS") return;
-
-    const paymentDocId = payment._id || payment.paymentId || new mongoose.Types.ObjectId();
-
-    let studentUserId = null;
-    let studentProfileId = payment.studentId;
-    let studentUser = null;
-    let studentName = "Student";
-
-    if (studentProfileId) {
-      const student = await StudentProfile.findById(studentProfileId)
-        .populate("userId", "name email status isDeleted")
-        .lean();
-      if (student) {
-        studentName = student.nameEnglish || "Student";
-        studentUserId = student.userId?._id || student.userId;
-        studentUser = student.userId && typeof student.userId === "object" ? student.userId : null;
-      }
-    } else if (payment.userId) {
-      const payingUser = await User.findById(payment.userId).lean();
-      if (payingUser?.role === "STUDENT") {
-        studentUserId = payingUser._id;
-        studentUser = payingUser;
-        studentName = payingUser.name || "Student";
-        const student = await StudentProfile.findOne({ userId: payingUser._id }).select("_id").lean();
-        studentProfileId = student?._id;
-      }
-    }
-
-    const parentUserIds = studentProfileId ? await getParentUserIdsForStudents([studentProfileId]) : [];
-    const amountStr = `₹${payment.amount}`;
-    const txId = payment.transactionId || "N/A";
-    const purpose = payment.paymentType === "EXAM_FEE" ? "Exam Registration Fee" : "Institution Fee";
-
-    const notifications = [];
-
-    // Notify Student (In-App)
-    if (studentUserId) {
-      notifications.push({
-        userId: studentUserId,
-        title: "Payment Successful",
-        message: `Your payment of ${amountStr} for ${purpose} was successful (Ref: ${txId}).`,
-        type: "PAYMENT_SUCCESS",
-        link: "/student/examinations/registrations",
-        metadata: {
-          paymentId: paymentDocId,
-          transactionId: txId,
-          amount: payment.amount,
-          dedupKey: `PAYMENT_SUCCESS_${paymentDocId}_${studentUserId}`,
-        },
-      });
-    }
-
-    // Notify Parents (In-App)
-    for (const pId of parentUserIds) {
-      notifications.push({
-        userId: pId,
-        title: "Payment Successful",
-        message: `Payment of ${amountStr} for ${purpose} was confirmed successfully (Ref: ${txId}).`,
-        type: "PAYMENT_SUCCESS",
-        link: "/parent/payments",
-        metadata: {
-          paymentId: paymentDocId,
-          transactionId: txId,
-          amount: payment.amount,
-          dedupKey: `PAYMENT_SUCCESS_${paymentDocId}_${pId}`,
-        },
-      });
-    }
-
-    await createManyNotifications(notifications);
-
-    // Email Dispatch
-    try {
-      const emailPromises = [];
-
-      if (studentUser && studentUser.email && studentUser.status === "ACTIVE" && !studentUser.isDeleted) {
-        const emailContent = getPaymentSuccessEmail({
-          recipientName: studentName,
-          amount: payment.amount,
-          transactionId: txId,
-          paymentType: payment.paymentType,
-          date: payment.createdAt || new Date(),
-          portalUrl: "/student/examinations/registrations",
-        });
-        emailPromises.push(
-          sendEventEmail({
-            eventType: "PAYMENT_SUCCESS",
-            to: studentUser.email,
-            subject: emailContent.subject,
-            html: emailContent.html,
-            text: emailContent.text,
-            userId: studentUser._id,
-            dedupKey: `EMAIL_PAYMENT_${paymentDocId}_${studentUser._id}`,
-            metadata: { paymentId: paymentDocId, transactionId: txId, amount: payment.amount },
-          }).catch((e) => console.error("Non-fatal email error in notifyPaymentSuccess:", e.message))
-        );
-      }
-
-      if (studentProfileId) {
-        const linkedParents = await getLinkedParentsForStudents([studentProfileId]);
-        for (const pUser of linkedParents) {
-          const emailContent = getPaymentSuccessEmail({
-            recipientName: pUser.name || "Parent",
-            amount: payment.amount,
-            transactionId: txId,
-            paymentType: payment.paymentType,
-            date: payment.createdAt || new Date(),
-            portalUrl: "/parent/payments",
-          });
-          emailPromises.push(
-            sendEventEmail({
-              eventType: "PAYMENT_SUCCESS",
-              to: pUser.email,
-              subject: emailContent.subject,
-              html: emailContent.html,
-              text: emailContent.text,
-              userId: pUser._id,
-              dedupKey: `EMAIL_PAYMENT_${paymentDocId}_${pUser._id}`,
-              metadata: { paymentId: paymentDocId, transactionId: txId, amount: payment.amount },
-            }).catch((e) => console.error("Non-fatal email error in notifyPaymentSuccess:", e.message))
-          );
-        }
-      }
-
-      await Promise.allSettled(emailPromises);
-    } catch (emailErr) {
-      console.error("Non-fatal: email dispatch failed in notifyPaymentSuccess:", emailErr.message);
-    }
-  } catch (err) {
-    console.error("Non-fatal error in notifyPaymentSuccess:", err.message);
   }
 };
 
@@ -1456,7 +1314,6 @@ module.exports = {
   markAllAsRead,
   notifyExamPublished,
   notifyExamRegistration,
-  notifyPaymentSuccess,
   notifyHallTicketIssued,
   notifyLeaveSubmitted,
   notifyLeaveApproved,

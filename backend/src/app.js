@@ -6,62 +6,52 @@ const helmet = require("helmet");
 const corsMiddleware = require("./config/cors");
 const apiRoutes = require("./routes/index");
 const mongoSanitize = require("express-mongo-sanitize");
-const { validateEmailConfig } = require("./config/mail");
 const { notFoundHandler, globalErrorHandler } = require("./middleware/error.middleware");
 const { globalApiLimiter } = require("./middleware/rate-limit.middleware");
 const { servePrivateUploads } = require("./middleware/private-upload.middleware");
+const { sanitizeServerErrors } = require("./middleware/response-sanitizer.middleware");
 
 const app = express();
 
-// Trust reverse proxy (e.g., Nginx, Render, Vercel, AWS ALB) for accurate client IP identification
+// Behind one reverse proxy (Render, Nginx, ALB): trust exactly one hop for client IPs
 app.set("trust proxy", 1);
+app.disable("x-powered-by");
 
-// Security HTTP Headers
+// Security HTTP headers
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 
-// Global Middleware
+// CORS
 app.use(corsMiddleware);
 app.options("*", corsMiddleware);
+
+// Body parsing: JSON only, small payloads (files are uploaded as multipart through multer)
+app.use(express.json({ limit: process.env.JSON_BODY_LIMIT || "1mb" }));
+app.use(express.urlencoded({ extended: false, limit: "100kb" }));
+
+// Strip MongoDB operators ($, .) from user input to prevent NoSQL injection
+app.use(mongoSanitize());
+
+// Public uploads (logos, CMS public downloads)
 app.use(
-  express.json({
-    limit: "25mb",
-    verify: (req, res, buf) => {
-      req.rawBody = buf ? buf.toString() : "";
+  "/uploads/public",
+  express.static(path.resolve(__dirname, "../uploads/public"), {
+    setHeaders: (res) => {
+      res.setHeader("X-Content-Type-Options", "nosniff");
+      res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
     },
   })
 );
 
-// Prevent NoSQL Injection attacks by stripping MongoDB operators ($ and .) from inputs
-app.use(mongoSanitize());
-
-// Public Uploads Serving (unauthenticated assets like logos, CMS public downloads)
-app.use("/uploads/public", express.static(path.resolve(__dirname, "../uploads/public"), {
-  setHeaders: (res) => {
-    res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
-  },
-}));
-
-// Protected Private File Storage Serving (requires authentication or signed URL)
+// Private uploads require a signed file-access token
 app.use("/uploads", servePrivateUploads);
 
-// Initialize & Validate Email Config
-validateEmailConfig();
+// Liveness probe for hosting platforms (no /api prefix)
+app.get("/health", (req, res) => res.status(200).json({ success: true, status: "UP" }));
 
-// Global API Rate Limiter
-app.use("/api", globalApiLimiter);
-app.use(globalApiLimiter);
+// API (rate limited once per request)
+app.use("/api", globalApiLimiter, sanitizeServerErrors, apiRoutes);
 
-// Mount Central API Router under canonical /api prefix
-app.use("/api", apiRoutes);
-
-// Direct root-level mount compatibility (handles clients configured without /api, e.g. /auth/*, /admin/*)
-app.use(apiRoutes);
-
-// Catch-all 404 for unknown endpoints
 app.use(notFoundHandler);
-
-// Global Error Handling Middleware
 app.use(globalErrorHandler);
 
 module.exports = app;

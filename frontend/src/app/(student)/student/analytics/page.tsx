@@ -145,7 +145,7 @@ export default function StudentAnalyticsPage() {
             <KpiCard
               title="Upcoming Exams"
               value={data.actionable.upcomingExams.length}
-              subtitle={`${data.actionable.pendingPayments.length} pending exam fees`}
+              subtitle={`${data.actionable.pendingFees.length} pending exam fees`}
               icon={FileCheck}
               variant="amber"
               badge="Schedules"
